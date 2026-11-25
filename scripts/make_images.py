@@ -307,10 +307,49 @@ def launchpad(u):
     return base(s, u)
 
 
+def devdesk(u):
+    s = win(70, 90, 700, 500, "tickets / DD-1042")
+    s += t(100, 160, "Printer on fire", 26, TXT, 800) + chip(100, 182, "urgent", C, 13, 84) + chip(196, 182, "SLA 12m left", Y, 13, 130)
+    for i, (nm, col) in enumerate([("open", V), ("in_progress", C), ("resolved", P), ("closed", DIM)]):
+        x = 100 + i * 158
+        s += rect(x, 270, 140, 56, "#fff", 0.07, 14, col, 0.7) + t(x + 70, 305, nm, 16, col, 700, True, "middle")
+        if i < 3:
+            s += f'<path d="M{x+142} 298L{x+156} 298" stroke="{col}" stroke-width="2.5" stroke-linecap="round"/>'
+    s += t(100, 380, "reopen: resolved | closed  ->  open", 15, DIM, 500, True)
+    for i in range(3):
+        s += rect(100, 410 + i * 54, 640, 40, "#fff", 0.05, 10, "#fff") + bar(120, 426 + i * 54, 200 - i * 30, DIM, 0.4, 8) + bar(560, 426 + i * 54, 140, V, 0.35, 8)
+    s += win(810, 90, 320, 250, "TicketVoter")
+    for i, (r, ok, col) in enumerate([("customer", "own only", V), ("agent", "assigned/open", C), ("admin", "all", P)]):
+        s += chip(834, 160 + i * 52, r, col, 14, 110) + t(960, 183 + i * 52, ok, 15, TXT, 500, True)
+    s += win(810, 370, 320, 220, "phpstan level 8")
+    s += t(834, 450, "[OK] No errors", 18, G, 700, True) + t(834, 490, "PHPUnit: passing", 16, G, 500, True) + t(834, 524, "CI: GitHub Actions", 16, DIM, 500, True)
+    s += chip(70, 36, "Symfony 7.4 / PHP 8.4", C, 15)
+    return base(s, u)
+
+
+def growth_engine(u):
+    s = win(70, 90, 1060, 220, "pipeline")
+    steps = [("Discover", V), ("Scan", C), ("Match", P), ("Score", G), ("Review", V), ("SendGate", C)]
+    for i, (n, col) in enumerate(steps):
+        x = 100 + i * 170
+        s += rect(x, 170, 150, 70, "#fff", 0.07, 14, col, 0.7) + t(x + 75, 214, n, 18, col, 700, True, "middle")
+        if i < len(steps) - 1:
+            s += f'<path d="M{x+152} 205L{x+168} 205" stroke="{col}" stroke-width="2.5" stroke-linecap="round"/>'
+    s += t(100, 280, "human approves every draft  |  dry-run by default", 15, DIM, 500, True)
+    s += win(70, 340, 520, 250, "SendGate::check()")
+    for i, (n, col) in enumerate([("kill switch", C), ("suppression", V), ("send window", P), ("daily limits", G), ("compliance", V)]):
+        s += chip(96 + (i % 2) * 230, 400 + (i // 2) * 56, n, col, 14, 200)
+    s += win(620, 340, 510, 250, "pest")
+    s += t(646, 420, "610 passed", 30, G, 800, True) + t(646, 462, "3,084 assertions", 18, DIM, 500, True)
+    s += chip(646, 500, "SSRF guard", C, 14) + chip(790, 500, "IMAP sync", V, 14) + chip(918, 500, "queues", P, 14)
+    s += chip(70, 36, "Laravel 13 / PHP 8.4", C, 15)
+    return base(s, u)
+
+
 IMAGES = {
     "fincore-ledger": ledger, "my-store-ecommerce": store, "practical-subscriptions": practical,
     "wordpress-revamp": wordpress, "shopify-store": shopify, "payment-gateways": payments,
-    "laravel-code": code, "rest-api": api, "database-schema": db, "pulseboard": pulseboard, "taskflow": taskflow, "n8n-flow": n8nflow, "launchpad": launchpad, "about": about,
+    "laravel-code": code, "rest-api": api, "database-schema": db, "pulseboard": pulseboard, "taskflow": taskflow, "n8n-flow": n8nflow, "launchpad": launchpad, "about": about, "devdesk": devdesk, "growth-engine": growth_engine,
 }
 
 if __name__ == "__main__":

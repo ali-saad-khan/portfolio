@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP</title>
+  <meta name="description" content="Fetching user-supplied URLs is an SSRF risk. Allow only public IPs, re-check every redirect and pin the resolved address with CURLOPT_RESOLVE.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP">
+  <meta property="og:description" content="Fetching user-supplied URLs is an SSRF risk. Allow only public IPs, re-check every redirect and pin the resolved address with CURLOPT_RESOLVE.">
+  <meta property="og:url" content="https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/blog-ssrf-safe-url-fetching-php.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP">
+  <meta name="twitter:title" content="SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP">
+  <meta name="twitter:description" content="Fetching user-supplied URLs is an SSRF risk. Allow only public IPs, re-check every redirect and pin the resolved address with CURLOPT_RESOLVE.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/blog-ssrf-safe-url-fetching-php.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saadconsulting.tech/blog"}, {"@type": "ListItem", "position": 3, "name": "SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP", "item": "https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP", "description": "Fetching user-supplied URLs is an SSRF risk. Allow only public IPs, re-check every redirect and pin the resolved address with CURLOPT_RESOLVE.", "url": "https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php", "mainEntityOfPage": "https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php", "image": "https://saadconsulting.tech/assets/images/og/blog-ssrf-safe-url-fetching-php.png", "inLanguage": "en", "datePublished": "2026-11-25", "dateModified": "2026-11-25", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "publisher": {"@id": "https://saadconsulting.tech/#person"}, "copyrightHolder": {"@id": "https://saadconsulting.tech/#person"}, "copyrightYear": 2026, "isPartOf": {"@type": "Blog", "url": "https://saadconsulting.tech/blog"}}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link">Services</a><a href="/projects" class="nav-link">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link active">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog">Blog</a><span class="sep">/</span><span aria-current="page">Security article</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// SECURITY</span>
+            <h1 class="page-title">SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP</h1>
+            <p class="page-lead">The moment your app fetches a URL that a user typed, it becomes a proxy into your own network. Here is the guard I use in a Laravel website scanner: strict URL rules, a public-IP-only check, manual redirects and DNS pinning.</p>
+            <div class="chip-row"><span class="badge badge-cyan">8 min read</span><span class="badge badge-cyan">By Saad Ali Khan</span><span class="badge badge-cyan">Nov 2026</span></div>
+            
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/growth-engine.svg" width="1200" height="675" alt="SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+
+<h2>What SSRF is, in one paragraph</h2>
+<p>Server-side request forgery (SSRF) happens when an attacker makes your server request a URL of their choosing. If your code fetches <code>http://169.254.169.254/latest/meta-data/</code> for them, you may hand over cloud credentials. If it fetches <code>http://localhost:6379</code>, you may let them poke an internal service. Any feature that fetches a URL, such as link previews, webhooks, importers or a website scanner, needs a guard.</p>
+<p>I built one for the scanner inside my Freelance Growth Engine, which fetches the public websites of businesses. It is a single class, <code>SafeUrlGuard</code>, plus a fetcher that refuses to trust anything the guard has not just approved.</p>
+<h2>Step 1: be strict about the URL itself</h2>
+<p>Reject what you do not need before you resolve anything. The guard allows only <code>http</code> and <code>https</code>, ports 80 and 443, no embedded credentials, no control characters and a sane length:</p>
+<pre><code>$scheme = strtolower($p['scheme']);
+if (! in_array($scheme, ['http', 'https'], true)) {
+    throw new UnsafeUrlException('Only http and https URLs are allowed.');
+}
+if (isset($p['user']) || isset($p['pass'])) {
+    throw new UnsafeUrlException('URLs with credentials are not allowed.');
+}
+$port = $p['port'] ?? ($scheme === 'https' ? 443 : 80);
+if (! in_array($port, [80, 443], true)) {
+    throw new UnsafeUrlException('Only ports 80 and 443 are allowed.');
+}</code></pre>
+<p>Hostnames get the same treatment: <code>localhost</code>, suffixes like <code>.local</code>, <code>.internal</code> and <code>.lan</code>, and anything that is not a well-formed domain are refused.</p>
+<h2>Step 2: resolve the host and require public IPs only</h2>
+<p>Checking the hostname string is not enough, because an attacker can register <code>evil.example</code> and point it at <code>10.0.0.5</code>. Resolve it yourself (A and AAAA records) and check <strong>every</strong> address it returns:</p>
+<pre><code>foreach ($ips as $ip) {
+    if (! self::isPublicIp($ip)) {
+        throw new UnsafeUrlException('Host resolves to a non-public address.');
+    }
+}
+
+public static function isPublicIp(string $ip): bool
+{
+    if (! filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+        return false;
+    }
+    foreach (self::EXTRA_BLOCKED as $cidr) {
+        if (self::inCidr($ip, $cidr)) {
+            return false;
+        }
+    }
+    return true;
+}</code></pre>
+<p>PHP's <code>FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE</code> does most of the work, but not all of it. I add an explicit list of ranges it does not reliably cover:</p>
+<pre><code>'100.64.0.0/10',   // carrier-grade NAT
+'::ffff:0:0/96',   // IPv4-mapped IPv6
+'64:ff9b::/96',    // NAT64
+'2002::/16',       // 6to4
+'fc00::/7',        // unique local
+'fe80::/10',       // link-local
+'224.0.0.0/4', 'ff00::/8', // multicast</code></pre>
+<p>The IPv4-mapped entry matters: <code>http://[::ffff:127.0.0.1]/</code> is loopback wearing an IPv6 costume.</p>
+<h2>Step 3: pin the resolved IP so DNS cannot change its mind</h2>
+<p>There is still a gap. You resolved <code>example.com</code> to a public IP and approved it, then your HTTP client resolves it again to connect. A hostile DNS server can answer differently the second time (DNS rebinding) and send you to <code>127.0.0.1</code>. The fix is to make the client connect to the IP you already checked. With cURL that is <code>CURLOPT_RESOLVE</code>:</p>
+<pre><code>$info = $this-&gt;guard-&gt;check($current); // returns host, port and the approved ip
+
+$response = Http::withOptions([
+    'allow_redirects' =&gt; false,
+    'curl' =&gt; [CURLOPT_RESOLVE =&gt; ["{$info['host']}:{$info['port']}:{$info['ip']}"]],
+])-&gt;timeout((int) config('scanner.timeout'))-&gt;get($current);</code></pre>
+<p>One practical gotcha from building this: do not set Guzzle's <code>stream</code> option. It switches to the stream handler, which cannot pin DNS, and the pinning silently stops working.</p>
+<h2>Step 4: follow redirects by hand</h2>
+<p>A public URL can answer with <code>302 Location: http://127.0.0.1/admin</code>. That is why the code above sets <code>allow_redirects</code> to false. The fetcher follows redirects in its own loop, runs the full guard on every hop, and gives up after a configured number of hops:</p>
+<pre><code>for ($hop = 0; $hop &lt;= (int) config('scanner.max_redirects'); $hop++) {
+    $info = $this-&gt;guard-&gt;check($current);   // every hop is re-validated
+    // ... pinned request, capped download ...
+    // if the response is a redirect: resolve the Location, loop again
+}
+return new FetchResult($url, $current, error: 'connection', errorDetail: 'too_many_redirects');</code></pre>
+<h2>Step 5: bound everything else</h2>
+<ul class="check-list">
+<li><strong>Size:</strong> download into a capped sink so a multi-gigabyte response cannot fill memory or disk.</li>
+<li><strong>Time:</strong> set both a connect timeout and a total timeout.</li>
+<li><strong>Politeness:</strong> a per-host throttle, and respect <code>robots.txt</code>.</li>
+<li><strong>Read-only:</strong> the scanner only issues GET requests and never submits forms.</li>
+</ul>
+<h2>Test the ugly cases</h2>
+<p>A guard is only as good as the inputs you tried to break it with. The unit test uses a Pest dataset of hostile URLs and asserts that each one throws:</p>
+<pre><code>it('blocks unsafe URLs', function (string $url) {
+    (new SafeUrlGuard(fn () =&gt; ['93.184.216.34']))-&gt;check($url);
+})-&gt;throws(UnsafeUrlException::class)-&gt;with([
+    'file scheme'       =&gt; 'file:///etc/passwd',
+    'credentials'       =&gt; 'http://user:pass@example.com/',
+    'odd port'          =&gt; 'http://example.com:8080/',
+    'metadata'          =&gt; 'http://169.254.169.254/latest/meta-data/',
+    'cgnat'             =&gt; 'http://100.64.0.1/',
+    'ipv6 loopback'     =&gt; 'http://[::1]/',
+    'ipv4-mapped ipv6'  =&gt; 'http://[::ffff:127.0.0.1]/',
+    'decimal ip'        =&gt; 'http://2130706433/',
+    'newline injection' =&gt; "http://example.com/\r\nHost: evil",
+]);</code></pre>
+<p>Note the resolver is injected as a closure, so the tests never touch real DNS. That keeps them fast and deterministic.</p>
+<h2>Checklist</h2>
+<ul class="check-list">
+<li>Allow-list schemes and ports; refuse credentials and control characters</li>
+<li>Resolve the host yourself and require every address to be public</li>
+<li>Block the ranges PHP's filter flags miss (CGNAT, IPv4-mapped, NAT64, 6to4)</li>
+<li>Pin the approved IP so DNS rebinding cannot swap it</li>
+<li>Follow redirects manually and re-validate each hop</li>
+<li>Cap download size and time, and test with a dataset of hostile URLs</li>
+</ul>
+<p>This guard is part of a larger system, described in the <a href="/projects/freelance-growth-engine-laravel">Freelance Growth Engine case study</a>. If you need features that fetch URLs built safely, see my <a href="/services/laravel-development">Laravel development service</a>.</p>
+
+          <p class="post-note">Original article written by Saad Ali Khan. Code samples are illustrative and free to adapt in your own projects.</p>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card side-cta"><h3>Need help with this?</h3><p>Freelance full stack development (React, Laravel and PHP), remote and worldwide.</p><a href="/contact" class="btn btn-primary btn-sm">Start a Project</a></div>
+          <div class="side-card"><h3>Related</h3><ul class="link-list"><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/projects/freelance-growth-engine-laravel">Case study: Growth Engine</a></li></ul></div>
+          <div class="side-card"><h3>More articles</h3><ul class="link-list"><li><a href="/blog/idempotent-payment-webhooks-laravel">How to Handle Payment Webhooks in Laravel Without Double-Processing</a></li><li><a href="/blog/wallet-ledger-design-mysql-laravel">Designing a Wallet Ledger in MySQL and Laravel: Integers, Transactions and Locks</a></li><li><a href="/blog/laravel-rest-api-design-checklist">A Practical Checklist for Designing a Laravel REST API</a></li><li><a href="/blog/fix-n-plus-one-queries-laravel">How to Find and Fix N+1 Queries in Laravel</a></li><li><a href="/blog/how-to-hire-a-laravel-developer">How to Hire a Freelance Laravel Developer: What to Check Before You Commit</a></li><li><a href="/blog/optimistic-ui-react-rollback-laravel">Optimistic UI in React With Rollback (Against a Laravel API)</a></li><li><a href="/blog/kanban-ordering-laravel-transactions">Keeping Kanban Card Positions Consistent in Laravel</a></li><li><a href="/blog/accessible-sortable-table-react">Building an Accessible, Sortable Data Table in React</a></li><li><a href="/blog/react-api-adapters-mock-laravel">One Typed API Interface, Two Adapters: Developing React Against a Mock or Laravel</a></li><li><a href="/blog/single-send-gate-automated-email">One Send Gate: Making Automated Email Safe by Design in Laravel</a></li><li><a href="/blog/symfony-workflow-state-machine-sla-helpdesk">A Symfony State Machine and SLA Clock for Helpdesk Tickets</a></li></ul></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Want this done right in your project?</h2>
+          <p>Send a short description and I&#x27;ll reply by email with questions or a suggested approach.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

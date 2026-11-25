@@ -9,10 +9,12 @@
 - [Projects and case studies](https://saadconsulting.tech/projects)
 - [Shopify storefronts](https://saadconsulting.tech/shopify): four original custom Shopify themes
 - [Certifications](https://saadconsulting.tech/certifications): 24 verified certificates (AI agents, Claude Code, MCP, RAG, prompt engineering, n8n)
-- [Blog](https://saadconsulting.tech/blog): articles on Laravel, React, payments, wallet ledgers, API design and accessibility
+- [Blog](https://saadconsulting.tech/blog): articles on Laravel, Symfony, React, payments, wallet ledgers, API design, SSRF-safe fetching, safe automated email and accessibility
 - [Contact](https://saadconsulting.tech/contact)
 
 ## Projects
+- DevDesk: open-source Symfony 7.4 helpdesk (voters, ticket state machine, SLA tracking, token API, Messenger, PHPStan level 8, CI), live demo: https://saadconsulting.tech/projects/devdesk-symfony-helpdesk | code: https://github.com/ali-saad-khan/devdesk-symfony
+- Freelance Growth Engine: private Laravel 13 platform with an SSRF-safe website scanner, a single send gate for all email, IMAP reply sync, queues and 610 passing Pest tests: https://saadconsulting.tech/projects/freelance-growth-engine-laravel
 - Pulseboard: React + TypeScript dashboard with live demo: https://saadconsulting.tech/projects/pulseboard-react-dashboard
 - scroll-buddy: open-source npm package, a scroll-driven mascot for any website (zero dependencies, MIT): https://saadconsulting.tech/projects/scroll-buddy-npm-package | npm: https://www.npmjs.com/package/scroll-buddy | code: https://github.com/ali-saad-khan/scroll-buddy
 - Shopify storefronts (four original custom themes): https://saadconsulting.tech/shopify
@@ -20,6 +22,11 @@
   - Tidemark (cinematic beverage, build-your-case cart widget): https://saadconsulting.tech/projects/tidemark-shopify-theme
   - Arcline (performance gear, fit quiz and surface slider): https://saadconsulting.tech/projects/arcline-shopify-theme
   - Pith (playful drinks brand, slice game and scroll mascot): https://saadconsulting.tech/projects/pith-shopify-theme
+
+## Articles
+- SSRF-safe URL fetching in PHP: https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php
+- One send gate for automated email in Laravel: https://saadconsulting.tech/blog/single-send-gate-automated-email
+- Symfony state machine and SLA clock for helpdesk tickets: https://saadconsulting.tech/blog/symfony-workflow-state-machine-sla-helpdesk
 
 ## Contact
 - Email: saadalikhan0210@gmail.com

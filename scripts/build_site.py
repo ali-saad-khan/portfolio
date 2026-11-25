@@ -9,7 +9,8 @@ import certs as C
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-TODAY = "2026-11-03"
+TODAY = "2026-11-25"
+OLD = "2026-11-03"  # pages untouched since the November redesign keep this lastmod
 PMAP = {p["slug"]: p for p in PROJECTS}
 SMAP = {s["slug"]: s for s in SERVICES}
 BRAND = "Saad Ali Khan"
@@ -17,6 +18,14 @@ BRAND = "Saad Ali Khan"
 
 def e(s):
     return _html.escape(s, quote=True)
+
+
+def _trim(d, limit=160):
+    """Search snippets cut meta descriptions at about 160 characters; end on a word boundary instead of mid-word."""
+    if len(d) <= limit:
+        return d
+    cut = d[:limit].rsplit(" ", 1)[0].rstrip(",;:- ")
+    return cut + "."
 
 
 def cover_src(cover):
@@ -47,15 +56,29 @@ PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": BRAND, "url": SIT
           "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": EMAIL,
           "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"},
           "sameAs": [GITHUB, LINKEDIN],
-          "knowsAbout": ["Laravel", "PHP", "MySQL", "REST APIs", "Payment integrations", "WordPress", "Shopify", "Next.js", "React", "TypeScript", "Tailwind CSS", "n8n", "Workflow automation"]}
+          "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}
 
 NAV = [("Home", "/"), ("About", "/about"), ("Services", "/services"), ("Projects", "/projects"), ("Shopify", "/shopify"), ("Certifications", "/certifications"), ("Blog", "/blog"), ("Contact", "/contact")]
+
+
+SEO_TITLE = {
+    "/blog/how-to-hire-a-laravel-developer": "How to Hire a Freelance Laravel Developer",
+    "/blog/idempotent-payment-webhooks-laravel": "Idempotent Payment Webhooks in Laravel",
+    "/blog/react-api-adapters-mock-laravel": "React API Adapters: Mock a Laravel Backend",
+    "/blog/wallet-ledger-design-mysql-laravel": "Wallet Ledger Design in MySQL and Laravel",
+    "/contact": "Hire a Full Stack Developer (React, Laravel, PHP)",
+    "/projects": "Projects and Case Studies: Laravel, Symfony, React",
+    "/projects/devdesk-symfony-helpdesk": "DevDesk: Symfony 7.4 Helpdesk with SLA Tracking",
+    "/projects/freelance-growth-engine-laravel": "Freelance Growth Engine: Queue-Driven Laravel 13",
+}
 
 
 def page(path, title, desc, body, active, schema=(), og=None, robots=None):
     og_img = f"{SITE}/assets/images/og/{og}.png" if og else f"{SITE}/assets/images/og-image.png"
     url = SITE + path
-    full = f"{title} | {BRAND}"
+    title = SEO_TITLE.get(path, title)
+    full = f"{title} | {BRAND}" if len(title) + len(BRAND) + 3 <= 66 else title
+    desc = _trim(desc)
     nav = "".join(f'<a href="{u}" class="nav-link{" active" if n == active else ""}">{n}</a>' for n, u in NAV)
     svc = "".join(f'<li><a href="/services/{s["slug"]}">{e(s["name"])}</a></li>' for s in SERVICES)
     cs = "".join(f'<li><a href="/projects/{p["slug"]}">{e(p["short"])}</a></li>' for p in PROJECTS if p["kind"] != "showcase") + '<li><a href="/shopify">Shopify storefronts</a></li>'
@@ -192,6 +215,8 @@ def cta(title="Have a project like this in mind?", text="Tell me what you're bui
 
 def project_card(p, size=""):
     badge = {"open": '<span class="badge badge-green">Open Source</span>', "showcase": '<span class="badge badge-green">Shopify Showcase</span>'}.get(p["kind"], '<span class="badge badge-cyan">Production · Private</span>')
+    if p.get("badge"):
+        badge = f'<span class="badge badge-cyan">{e(p["badge"])}</span>'
     code = p["kind"] == "open"
     npm_btn = f'<a href="{p["npm"]}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">npm package</a>' if p.get("npm") else ""
     return f'''<article class="project-card media-card reveal">
@@ -226,6 +251,7 @@ def build_case_study(p):
     path = f"/projects/{p['slug']}"
     items = [("Home", "/"), ("Projects", "/projects"), (p["short"], path)]
     badge_text = {"open": "Open source", "showcase": "Original Shopify showcase"}.get(p["kind"], "Production work (private code)")
+    badge_text = p.get("badge") or badge_text
     actions = ""
     if p["kind"] == "showcase":
         code = f'<a href="{p["store"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View store</a>' if p.get("store") else ""
@@ -570,14 +596,14 @@ def build_about():
             <li>Keep production systems reliable, fast and secure.</li>
           </ul>
           <h2>Experience</h2>
-          <p><strong>Software Engineer, Technyx (Karachi, Pakistan), August 2023 to present.</strong> Developing and maintaining Laravel and PHP backends for production applications; designing MySQL schemas including user accounts, meal plans and transactional ledgers; building REST APIs for web, mobile and external integrations; integrating payment gateways with request signing and webhook verification; restructuring a 800+ page WordPress site; customizing Shopify themes; and troubleshooting production servers.</p>
+          <p><strong>Software Engineer, Technyx (Karachi, Pakistan), January 2024 to present</strong> (joined as a Software Engineer Intern in August 2023). Developing and maintaining Laravel and PHP backends for production applications; designing MySQL schemas including user accounts, meal plans and transactional ledgers; building REST APIs for web, mobile and external integrations; integrating payment gateways with request signing and webhook verification; restructuring a 800+ page WordPress site; customizing Shopify themes; and troubleshooting production servers.</p>
           {certs}<h2>Don't take my word for it</h2>
-          <p>Six of my projects are public with tests and docs, and four have live demos: <a href="/projects/fincore-wallet-ledger-api">FinCore</a> (Laravel ledger API), <a href="/projects/my-store-ecommerce-platform">my-store</a> (Next.js store), <a href="/projects/taskflow-laravel-react-app">TaskFlow</a> (Laravel + React), <a href="/projects/pulseboard-react-dashboard">Pulseboard</a> (React dashboard), <a href="/projects/launchpad-nextjs-saas">Launchpad</a> (Next.js SaaS) and the <a href="/projects/n8n-automation-showcase">n8n workflows</a>. Read the code before you decide to hire me.</p>
+          <p>Most of my projects are public with tests and docs, and several have live demos: <a href="/projects/fincore-wallet-ledger-api">FinCore</a> (Laravel ledger API), <a href="/projects/devdesk-symfony-helpdesk">DevDesk</a> (Symfony helpdesk), <a href="/projects/my-store-ecommerce-platform">my-store</a> (Next.js store), <a href="/projects/taskflow-laravel-react-app">TaskFlow</a> (Laravel + React), <a href="/projects/pulseboard-react-dashboard">Pulseboard</a> (React dashboard), <a href="/projects/launchpad-nextjs-saas">Launchpad</a> (Next.js SaaS) and the <a href="/projects/n8n-automation-showcase">n8n workflows</a>. My largest project, the <a href="/projects/freelance-growth-engine-laravel">Freelance Growth Engine</a>, is private but documented in a case study and two articles on its scanner and send gate. Read the code before you decide to hire me.</p>
         </article>
         <aside class="side-card-wrap">
           <div class="side-card"><h3>At a glance</h3>
-            <ul class="link-list plain"><li><strong>3+</strong> years professional experience</li><li><strong>800+</strong> WordPress pages restructured</li><li><strong>150+</strong> automated tests in public projects</li><li><strong>6</strong> open-source case studies</li><li><strong>{C.TOTAL}</strong> verified certificates</li></ul></div>
-          <div class="side-card"><h3>Core stack</h3><div class="project-tags">{''.join(f'<span class="project-tag">{x}</span>' for x in ["React", "Next.js", "TypeScript", "Tailwind CSS", "PHP", "Laravel", "MySQL", "REST APIs", "PostgreSQL", "n8n", "WordPress", "Shopify", "Linux", "Nginx"])}</div></div>
+            <ul class="link-list plain"><li><strong>3+</strong> years professional experience</li><li><strong>800+</strong> WordPress pages restructured</li><li><strong>150+</strong> automated tests in public projects</li><li><strong>{len([q for q in PROJECTS if q["kind"] == "open"])}</strong> open-source case studies</li><li><strong>610</strong> tests in my largest project</li><li><strong>{C.TOTAL}</strong> verified certificates</li></ul></div>
+          <div class="side-card"><h3>Core stack</h3><div class="project-tags">{''.join(f'<span class="project-tag">{x}</span>' for x in ["React", "Next.js", "TypeScript", "Tailwind CSS", "PHP", "Laravel", "Symfony", "MySQL", "REST APIs", "PostgreSQL", "Docker", "Node.js", "n8n", "WordPress", "Shopify", "Linux", "Nginx"])}</div></div>
           <div class="side-card"><h3>Services</h3><ul class="link-list">{''.join(f'<li><a href="/services/{s["slug"]}">{e(s["name"])}</a></li>' for s in SERVICES)}</ul></div>
           <div class="side-card side-cta"><h3>Let's work together</h3><p>Freelance and contract projects, remote.</p><a href="/contact" class="btn btn-primary btn-sm">Contact me</a></div>
         </aside>
@@ -639,8 +665,8 @@ def post_card(b):
 def build_blog_index():
     path = "/blog"
     items = [("Home", "/"), ("Blog", path)]
-    body = hero(items, "// BLOG", "Full Stack Engineering Notes: Laravel, APIs & Payments",
-                "Practical, original write-ups from a full stack developer on building secure Laravel backends and the interfaces on top: payment webhooks, wallet ledgers, REST API design and performance. Written by me, from how I build software.", None)
+    body = hero(items, "// BLOG", "Full Stack Engineering Notes: Laravel, Symfony, APIs & Security",
+                "Practical, original write-ups on building secure PHP backends and the interfaces on top: payment webhooks, wallet ledgers, REST API design, SSRF-safe fetching, safe automated email and Symfony workflows. Written by me, with code from projects I built.", None)
     body += f'''
     <section class="section tight">
       <div class="container"><div class="projects-grid">{"".join(post_card(b) for b in POSTS)}</div></div>
@@ -650,8 +676,8 @@ def build_blog_index():
               {"@context": "https://schema.org", "@type": "Blog", "name": "Saad Ali Khan: Full Stack Engineering Blog", "url": SITE + path,
                "author": {"@id": SITE + "/#person"}, "inLanguage": "en",
                "blogPost": [{"@type": "BlogPosting", "headline": b["title"], "url": f"{SITE}/blog/{b['slug']}"} for b in POSTS]}]
-    return path, page(path, "Full Stack Engineering Blog: Laravel, APIs & Payments",
-                      "Original articles by a full stack developer on payment webhooks, wallet ledgers, REST API design, performance and hiring a Laravel developer.",
+    return path, page(path, "Engineering Blog: Laravel, Symfony, APIs & Security",
+                      "Original articles on payment webhooks, wallet ledgers, REST API design, SSRF-safe fetching, safe automated email, Symfony workflows and hiring a Laravel developer.",
                       body, "Blog", schema, og="blog")
 
 
@@ -660,7 +686,7 @@ def build_post(b):
     items = [("Home", "/"), ("Blog", "/blog"), (b["tag"], path)]
     items[2] = (b["title"], path)
     body = hero(items[:2] + [(b["tag"] + " article", path)], "// " + b["tag"].upper(), b["title"], b["lead"], b["cover"], b["title"],
-                "", meta_chips=(f"{b['read']} min read", "By Saad Ali Khan", "Oct 2026"))
+                "", meta_chips=(f"{b['read']} min read", "By Saad Ali Khan", "Nov 2026" if b.get("date") else "Oct 2026"))
     svc, case = SMAP[b["related_service"]], PMAP[b["related_case"]]
     others = "".join(f'<li><a href="/blog/{o["slug"]}">{e(o["title"])}</a></li>' for o in POSTS if o["slug"] != b["slug"])
     body += f'''
@@ -682,7 +708,7 @@ def build_post(b):
     schema = [crumbs(items),
               {"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["meta"],
                "url": SITE + path, "mainEntityOfPage": SITE + path, "image": img, "inLanguage": "en",
-               "datePublished": TODAY, "dateModified": TODAY, "author": PERSON, "publisher": {"@id": SITE + "/#person"},
+               "datePublished": b.get("date", OLD), "dateModified": b.get("date", OLD), "author": PERSON, "publisher": {"@id": SITE + "/#person"},
                "copyrightHolder": {"@id": SITE + "/#person"}, "copyrightYear": 2026, "isPartOf": {"@type": "Blog", "url": SITE + "/blog"}}]
     return path, page(path, b["title"], b["meta"], body, "Blog", schema, og="blog-" + b["slug"])
 
@@ -696,9 +722,13 @@ def write(path, content):
     return f
 
 
+FRESH = {"/blog/ssrf-safe-url-fetching-php", "/blog/single-send-gate-automated-email", "/blog/symfony-workflow-state-machine-sla-helpdesk",
+         "/projects/devdesk-symfony-helpdesk", "/projects/freelance-growth-engine-laravel"}
+
+
 def sitemap(paths):
     prio = {"/": "1.0", "/about": "0.8", "/projects": "0.9", "/shopify": "0.9", "/services": "0.9", "/contact": "0.7", "/blog": "0.8", "/certifications": "0.9"}
-    rows = "".join(f"  <url>\n    <loc>{SITE}{p if p != '/' else '/'}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio.get(p, '0.8')}</priority>\n  </url>\n" for p in paths)
+    rows = "".join(f"  <url>\n    <loc>{SITE}{p if p != '/' else '/'}</loc>\n    <lastmod>{TODAY if p in FRESH or p in ("/", "/about", "/projects", "/blog") else OLD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio.get(p, '0.8')}</priority>\n  </url>\n" for p in paths)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg">\n'.replace("http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9") + rows + "</urlset>\n"
 
 

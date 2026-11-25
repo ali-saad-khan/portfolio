@@ -231,3 +231,5 @@ Model::preventLazyLoading(! $this-&gt;app-&gt;isProduction());</code></pre>
 
 from blog_fullstack import POSTS as _FULLSTACK  # noqa: E402
 POSTS += _FULLSTACK
+from blog_backend import POSTS as _BACKEND  # noqa: E402
+POSTS += _BACKEND
