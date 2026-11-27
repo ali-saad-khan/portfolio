@@ -263,7 +263,8 @@ def build_case_study(p):
     elif p["kind"] == "open":
         demo = f'<a href="{p["demo"]}" class="btn btn-primary">{"See it in use" if p.get("npm") else "Live demo"}</a>' if p.get("demo") else ""
         npmb = f'<a href="{p["npm"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on npm</a>' if p.get("npm") else ""
-        actions = f'<div class="hero-actions">{npmb}{demo}<a href="{p["repo"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a><a href="/contact" class="btn btn-secondary">Start a Project</a></div>'
+        apkb = f'<a href="{p["apk"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download the Android APK</a>' if p.get("apk") else ""
+        actions = f'<div class="hero-actions">{apkb}{npmb}{demo}<a href="{p["repo"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a><a href="/contact" class="btn btn-secondary">Start a Project</a></div>'
     else:
         actions = '<div class="hero-actions"><a href="/contact" class="btn btn-primary">Start a Project</a><a href="/projects" class="btn btn-secondary">All case studies</a></div>'
     facts = "".join(f'<div class="stat-card"><div class="stat-number" style="font-size:1.6rem">{e(a)}</div><div class="stat-label">{e(b)}</div></div>' for a, b in p["facts"])
@@ -279,7 +280,7 @@ def build_case_study(p):
     svcs = "".join(f'<li><a href="/services/{s}">{e(SMAP[s]["name"])}</a></li>' for s in p["services"])
     media = ""
     if p.get("media"):
-        media = '<section class="section tight"><div class="container"><div class="media-pair reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem">' + "".join(
+        media = '<section class="section tight"><div class="container"><div class="media-pair reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(' + str(220 if len(p["media"]) >= 4 else 300) + 'px,1fr));gap:1.5rem">' + "".join(
             f'<figure style="margin:0"><img src="{e(src)}" alt="{e(alt)}" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-md)"><figcaption class="section-subtitle" style="margin-top:.6rem;font-size:.9rem">{e(cap)}</figcaption></figure>' for src, alt, cap in p["media"]) + "</div></div></section>"
     body = hero(items, "// CASE STUDY", p["title"], p["lead"], p["cover"], f"Illustration of the {p['short']} project", actions, [badge_text, p["cat"].split(" / ")[0]])
     body += f'''

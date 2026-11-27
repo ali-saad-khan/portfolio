@@ -495,11 +495,12 @@ PROJECTS = [
     dict(
         slug="jamaat-tracker-mobile-app",
         cover="jamaat-tracker", short="Jamaat Tracker (mobile)", title="Jamaat Tracker: An Offline-First React Native App for Daily Prayers",
-        kind="open", repo=GITHUB + "/jamaat-tracker-app",
+        kind="open", repo=GITHUB + "/jamaat-tracker-app", apk=GITHUB + "/jamaat-tracker-app/releases/latest",
         cat="React Native / Expo / TypeScript / SQLite",
         meta="Case study: Jamaat Tracker, an offline-first React Native and Expo app with SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode and 72 tests.",
         lead="A private, offline-first mobile app I built to track the five daily prayers, with a focus on praying in congregation. It keeps a personal record, shows streaks and statistics, fetches prayer times for your city and reminds you at prayer time. It has no account and no server: everything stays on the phone.",
         facts=[("72", "automated tests, all passing"), ("6", "phases, each a pull request with CI"), ("2", "languages, with right-to-left layout"), ("0", "accounts, servers or trackers")],
+        media=[("/assets/images/jamaat-tracker/01-today.png", "Jamaat Tracker Today screen with five prayers, their times and congregation status", "Today: tap a prayer to cycle its status"), ("/assets/images/jamaat-tracker/03-stats.png", "Stats screen with streaks, a seven-day chart and summaries", "Stats: streaks and a seven-day chart"), ("/assets/images/jamaat-tracker/05-urdu-today.png", "Today screen in Urdu with right-to-left layout", "Urdu with right-to-left layout"), ("/assets/images/jamaat-tracker/07-dark-history.png", "History calendar in dark mode", "Dark mode: the month calendar")],
         challenge=[
             "I run a daily WhatsApp poll in a family group asking who prayed in congregation. It works as a reminder but leaves nothing for the individual: no personal record, no streak, no reminder at prayer time. I wanted a private version on my phone, and a real project to show that a full stack developer can ship mobile too.",
             "The constraints made it interesting: no backend, so it has to work offline; free to build and run; and the rules that matter (what counts as today, what keeps a streak alive, when a reminder fires) have to be right across time zones, midnight and daylight saving.",
@@ -513,7 +514,7 @@ PROJECTS = [
             ("Urdu, right-to-left and dark mode", "A typed English and Urdu dictionary is tested for matching keys and placeholders. The right-to-left layout switches instantly through the root <code>direction</code> style, with no restart, and reminders are worded in the chosen language."),
             ("Shipped in small, reviewed phases", "Six phases, each a branch and a pull request with a plan, tests and a CI run (format, lint, type-check, tests). A decisions log records why each choice was made."),
         ],
-        stack=["React Native", "Expo SDK 58", "Expo Router", "TypeScript (strict)", "SQLite (expo-sqlite)", "expo-notifications", "Aladhan API", "Jest (jest-expo)", "better-sqlite3 (tests)", "GitHub Actions", "EAS Build (configured)"],
+        stack=["React Native", "Expo SDK 58", "Expo Router", "TypeScript (strict)", "SQLite (expo-sqlite)", "expo-notifications", "Aladhan API", "Jest (jest-expo)", "better-sqlite3 (tests)", "GitHub Actions", "Gradle (signed APK)"],
         tradeoffs=[
             "Reminders are best-effort local notifications. Android battery rules can delay them, so background reliability needs confirming on an installed build rather than in Expo Go.",
             "Times use the phone's time zone. If the phone is in a different zone from the saved city they can be off until the city is changed.",
@@ -525,12 +526,12 @@ PROJECTS = [
             "Built the SQLite layer with migrations, a prayer-time cache and a typed settings store.",
             "Wrote the Aladhan client with strict parsing and the reminder planner and scheduler.",
             "Added English and Urdu with right-to-left layout, light and dark themes, accessibility labels and 48 dp touch targets.",
-            "Designed the app icon in code and set up CI and an EAS Build configuration for an Android APK.",
+            "Designed the app icon in code, set up CI, and built, signed and published an Android APK on GitHub Releases.",
         ],
         proves=["Shipping a complete mobile app with React Native, Expo and TypeScript", "Offline-first design with SQLite, migrations and caching", "Local notifications, permissions and Android channels", "Internationalisation with right-to-left layout and dark mode", "Test-driven business logic and disciplined, documented delivery"],
         related=["scroll-buddy-npm-package", "pulseboard-react-dashboard"],
         services=["mobile-app-development", "frontend-development"],
-        note="Tested on a real Android phone in Expo Go. The installable Android build and on-device checks of background reminders are the next steps, listed in the repository's release guide.",
+        note="Download the signed Android APK from the GitHub release (screenshots show sample data from the release build in an emulator). Tested on a real Android phone in Expo Go; how reliably reminders fire after hours in the background or under battery saver is still being confirmed on real phones.",
     ),
 
     # ---- Shopify showroom: four original storefronts (generated art, demo content) ----
@@ -742,7 +743,7 @@ SERVICES = [
         lead="I build mobile apps with React Native and Expo in TypeScript, and the Laravel or Node.js API behind them, so the app and the backend are designed together.",
         body=[
             "A good mobile app has to work when the signal does not: it keeps its data on the device, shows what it knows while it refreshes, and fails in a way the user can understand. I design for that first, then build the screens. Business rules such as dates, totals and schedules live in plain, unit-tested TypeScript, separate from the interface, so they stay correct as the app grows.",
-            "My <a href=\"/projects/jamaat-tracker-mobile-app\">Jamaat Tracker</a> app is a complete example: SQLite storage with migrations, a cached prayer-time API, local notifications, streaks and statistics, English and Urdu with right-to-left layout and a dark theme, 72 tests and CI. I am a Software Engineer at Technyx in Karachi with 3+ years of production backend experience, including REST APIs for mobile clients, and I take on freelance and contract projects remotely.",
+            "My <a href=\"/projects/jamaat-tracker-mobile-app\">Jamaat Tracker</a> app is a complete example: SQLite storage with migrations, a cached prayer-time API, local notifications, streaks and statistics, English and Urdu with right-to-left layout and a dark theme, 72 tests, CI and a signed Android release. I am a Software Engineer at Technyx in Karachi with 3+ years of production backend experience, including REST APIs for mobile clients, and I take on freelance and contract projects remotely.",
         ],
         points=["React Native and Expo (Router) apps in strict TypeScript, Android and iOS from one codebase", "Offline-first design: SQLite, caching and clear states for loading, empty and error", "Local notifications, permissions and Android notification channels", "REST APIs and authentication for the app (Laravel or Node.js)", "Right-to-left languages, dark mode and accessibility labels", "Unit-tested business logic, CI and cloud builds with EAS"],
         cases=["jamaat-tracker-mobile-app", "taskflow-laravel-react-app"],
