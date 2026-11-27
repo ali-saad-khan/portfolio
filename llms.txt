@@ -1,6 +1,6 @@
 # Saad Ali Khan
 
-> Freelance full stack developer based in Karachi, Pakistan. Builds React, Next.js and TypeScript front ends on secure Laravel and PHP backends: REST APIs, payment and wallet systems, e-commerce, and n8n automation.
+> Freelance full stack developer based in Karachi, Pakistan. Builds React, Next.js, React Native and TypeScript front ends on secure Laravel and PHP backends: REST APIs, payment and wallet systems, e-commerce, and n8n automation.
 
 ## Pages
 - [Home](https://saadconsulting.tech/): overview, skills, experience
@@ -16,6 +16,7 @@
 - DevDesk: open-source Symfony 7.4 helpdesk (voters, ticket state machine, SLA tracking, token API, Messenger, PHPStan level 8, CI), live demo: https://saadconsulting.tech/projects/devdesk-symfony-helpdesk | code: https://github.com/ali-saad-khan/devdesk-symfony
 - Freelance Growth Engine: private Laravel 13 platform with an SSRF-safe website scanner, a single send gate for all email, IMAP reply sync, queues and 610 passing Pest tests: https://saadconsulting.tech/projects/freelance-growth-engine-laravel
 - Pulseboard: React + TypeScript dashboard with live demo: https://saadconsulting.tech/projects/pulseboard-react-dashboard
+- Jamaat Tracker: offline-first React Native and Expo mobile app (SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode, 72 tests): https://saadconsulting.tech/projects/jamaat-tracker-mobile-app | code: https://github.com/ali-saad-khan/jamaat-tracker-app
 - scroll-buddy: open-source npm package, a scroll-driven mascot for any website (zero dependencies, MIT): https://saadconsulting.tech/projects/scroll-buddy-npm-package | npm: https://www.npmjs.com/package/scroll-buddy | code: https://github.com/ali-saad-khan/scroll-buddy
 - Shopify storefronts (four original custom themes): https://saadconsulting.tech/shopify
   - KAIROS (editorial fashion): https://saadconsulting.tech/projects/kairos-fashion-shopify-theme

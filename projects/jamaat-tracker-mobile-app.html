@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jamaat Tracker: An Offline-First React Native App for Daily Prayers</title>
+  <meta name="description" content="Case study: Jamaat Tracker, an offline-first React Native and Expo app with SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode and 72.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/projects/jamaat-tracker-mobile-app">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/projects/jamaat-tracker-mobile-app">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/projects/jamaat-tracker-mobile-app">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="Jamaat Tracker: An Offline-First React Native App for Daily Prayers">
+  <meta property="og:description" content="Case study: Jamaat Tracker, an offline-first React Native and Expo app with SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode and 72.">
+  <meta property="og:url" content="https://saadconsulting.tech/projects/jamaat-tracker-mobile-app">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/jamaat-tracker-mobile-app.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Jamaat Tracker: An Offline-First React Native App for Daily Prayers">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Jamaat Tracker: An Offline-First React Native App for Daily Prayers">
+  <meta name="twitter:title" content="Jamaat Tracker: An Offline-First React Native App for Daily Prayers">
+  <meta name="twitter:description" content="Case study: Jamaat Tracker, an offline-first React Native and Expo app with SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode and 72.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/jamaat-tracker-mobile-app.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://saadconsulting.tech/projects"}, {"@type": "ListItem", "position": 3, "name": "Jamaat Tracker (mobile)", "item": "https://saadconsulting.tech/projects/jamaat-tracker-mobile-app"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Jamaat Tracker: An Offline-First React Native App for Daily Prayers", "description": "Case study: Jamaat Tracker, an offline-first React Native and Expo app with SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode and 72 tests.", "image": "https://saadconsulting.tech/assets/images/og/jamaat-tracker-mobile-app.png", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "datePublished": "2026-11-25", "dateModified": "2026-11-25", "mainEntityOfPage": "https://saadconsulting.tech/projects/jamaat-tracker-mobile-app", "publisher": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "Jamaat Tracker (mobile)", "codeRepository": "https://github.com/ali-saad-khan/jamaat-tracker-app", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "description": "A private, offline-first mobile app I built to track the five daily prayers, with a focus on praying in congregation. It keeps a personal record, shows streaks and statistics, fetches prayer times for your city and reminds you at prayer time. It has no account and no server: everything stays on the phone.", "programmingLanguage": "React Native", "url": "https://saadconsulting.tech/projects/jamaat-tracker-mobile-app"}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link">Services</a><a href="/projects" class="nav-link active">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/projects">Projects</a><span class="sep">/</span><span aria-current="page">Jamaat Tracker (mobile)</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// CASE STUDY</span>
+            <h1 class="page-title">Jamaat Tracker: An Offline-First React Native App for Daily Prayers</h1>
+            <p class="page-lead">A private, offline-first mobile app I built to track the five daily prayers, with a focus on praying in congregation. It keeps a personal record, shows streaks and statistics, fetches prayer times for your city and reminds you at prayer time. It has no account and no server: everything stays on the phone.</p>
+            <div class="chip-row"><span class="badge badge-cyan">Open source</span><span class="badge badge-cyan">React Native</span></div>
+            <div class="hero-actions"><a href="https://github.com/ali-saad-khan/jamaat-tracker-app" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a><a href="/contact" class="btn btn-secondary">Start a Project</a></div>
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/jamaat-tracker.jpg" width="1200" height="675" alt="Illustration of the Jamaat Tracker (mobile) project" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container">
+        <div class="fact-grid reveal"><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">72</div><div class="stat-label">automated tests, all passing</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">6</div><div class="stat-label">phases, each a pull request with CI</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">2</div><div class="stat-label">languages, with right-to-left layout</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">0</div><div class="stat-label">accounts, servers or trackers</div></div></div>
+      </div>
+    </section>
+    
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+          <h2>The challenge</h2>
+          <p>I run a daily WhatsApp poll in a family group asking who prayed in congregation. It works as a reminder but leaves nothing for the individual: no personal record, no streak, no reminder at prayer time. I wanted a private version on my phone, and a real project to show that a full stack developer can ship mobile too.</p><p>The constraints made it interesting: no backend, so it has to work offline; free to build and run; and the rules that matter (what counts as today, what keeps a streak alive, when a reminder fires) have to be right across time zones, midnight and daylight saving.</p>
+          <h2>How I approached it</h2>
+          <ol class="approach-list"><li class="approach-item"><span class="approach-num">01</span><div><h3>Logic first, screens second</h3><p>Dates, statuses, streaks, statistics and reminder planning are plain TypeScript with no React or Expo imports. They are unit-tested in milliseconds, including month and year ends, leap days and daylight-saving changes, run under four time zones.</p></div></li><li class="approach-item"><span class="approach-num">02</span><div><h3>Real SQL in tests</h3><p>The data layer talks to SQLite through a small interface, so the same repository code runs on the phone (<code>expo-sqlite</code>) and in tests against a real in-memory SQLite. Migrations are versioned with <code>PRAGMA user_version</code>.</p></div></li><li class="approach-item"><span class="approach-num">03</span><div><h3>Local calendar days, not timestamps</h3><p>A day is stored as the user's local calendar date. Storing UTC timestamps would put a late Isha on the wrong day near midnight. The Today screen rolls over by itself at local midnight and when the app returns to the foreground.</p></div></li><li class="approach-item"><span class="approach-num">04</span><div><h3>Prayer times that survive being offline</h3><p>Times come from the free Aladhan API one month at a time and are cached by city, method and Asr school. If a download fails the app shows the last known times and says so. I checked the API first: the Asr time differs by 44 minutes between the Hanafi and Shafi schools in Karachi, so it is a visible setting, not a hidden default.</p></div></li><li class="approach-item"><span class="approach-num">05</span><div><h3>Reminders on a rolling window</h3><p>A pure function plans the next seven days of reminders (optionally 5, 10 or 15 minutes early) with stable ids, and a thin wrapper replaces the scheduled notifications whenever the app opens, the settings change or the day changes.</p></div></li><li class="approach-item"><span class="approach-num">06</span><div><h3>Urdu, right-to-left and dark mode</h3><p>A typed English and Urdu dictionary is tested for matching keys and placeholders. The right-to-left layout switches instantly through the root <code>direction</code> style, with no restart, and reminders are worded in the chosen language.</p></div></li><li class="approach-item"><span class="approach-num">07</span><div><h3>Shipped in small, reviewed phases</h3><p>Six phases, each a branch and a pull request with a plan, tests and a CI run (format, lint, type-check, tests). A decisions log records why each choice was made.</p></div></li></ol>
+          <h2>Deliberate trade-offs</h2><ul class="check-list"><li>Reminders are best-effort local notifications. Android battery rules can delay them, so background reliability needs confirming on an installed build rather than in Expo Go.</li><li>Times use the phone's time zone. If the phone is in a different zone from the saved city they can be off until the city is changed.</li><li>The native tab bar does not reverse its order in Urdu; layouts and text do.</li></ul>
+          <h2>What I built</h2>
+          <ul class="check-list"><li>Planned the app in phases with a written scope, data model, risks and acceptance criteria before writing code.</li><li>Built the check-in screen, a month calendar with past-day editing, streaks, a seven-day chart and week and 30-day summaries.</li><li>Built the SQLite layer with migrations, a prayer-time cache and a typed settings store.</li><li>Wrote the Aladhan client with strict parsing and the reminder planner and scheduler.</li><li>Added English and Urdu with right-to-left layout, light and dark themes, accessibility labels and 48 dp touch targets.</li><li>Designed the app icon in code and set up CI and an EAS Build configuration for an Android APK.</li></ul>
+          <div class="callout">Tested on a real Android phone in Expo Go. The installable Android build and on-device checks of background reminders are the next steps, listed in the repository's release guide.</div>
+          <h2>What this project demonstrates</h2>
+          <ul class="check-list"><li>Shipping a complete mobile app with React Native, Expo and TypeScript</li><li>Offline-first design with SQLite, migrations and caching</li><li>Local notifications, permissions and Android channels</li><li>Internationalisation with right-to-left layout and dark mode</li><li>Test-driven business logic and disciplined, documented delivery</li></ul>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card"><h3>Tech stack</h3><div class="project-tags"><span class="project-tag">React Native</span><span class="project-tag">Expo SDK 58</span><span class="project-tag">Expo Router</span><span class="project-tag">TypeScript (strict)</span><span class="project-tag">SQLite (expo-sqlite)</span><span class="project-tag">expo-notifications</span><span class="project-tag">Aladhan API</span><span class="project-tag">Jest (jest-expo)</span><span class="project-tag">better-sqlite3 (tests)</span><span class="project-tag">GitHub Actions</span><span class="project-tag">EAS Build</span></div></div>
+          <div class="side-card"><h3>Related services</h3><ul class="link-list"><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/rest-api-development">REST API Development</a></li></ul></div>
+          <div class="side-card side-cta"><h3>Need something similar?</h3><p>I take on freelance and contract projects.</p><a href="/contact" class="btn btn-primary btn-sm">Get in touch</a></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag">// MORE WORK</span><h2 class="section-title">Related case studies</h2></div>
+        <div class="projects-grid"><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/scroll-buddy-npm-package" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/scroll-buddy.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">JavaScript / SVG / npm package</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/scroll-buddy-npm-package">scroll-buddy: A Scroll-Driven Mascot Library on npm</a></h3>
+    <p class="project-description">An open-source npm package I published: a tiny mascot that follows a zig-zag trace down the page as you scroll. It walks, climbs, waves when you pause, drops a trail and makes elements react as it passes. It runs on this portfolio (Bit, a server bot) and on my Pith Shopify storefront (Pip, a citrus slice).</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/scroll-buddy-npm-package" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/scroll-buddy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    <a href="https://www.npmjs.com/package/scroll-buddy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">npm package</a>
+    
+    <a href="/shopify" class="btn btn-secondary btn-sm">See it live</a>
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/pulseboard-react-dashboard" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/pulseboard.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">React / TypeScript / Tailwind CSS</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/pulseboard-react-dashboard">Pulseboard: React + TypeScript Analytics Dashboard</a></h3>
+    <p class="project-description">A front-end showcase I built to show how I approach UI work: a fast, accessible analytics dashboard where the filtering, sorting and number crunching are plain tested functions and the interface is a thin, readable React layer on top. Try the live demo.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/pulseboard-react-dashboard" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/pulseboard" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    
+    
+    <a href="/demos/pulseboard/" class="btn btn-secondary btn-sm">Live demo</a>
+  </div>
+</article></div>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Have a project like this in mind?</h2>
+          <p>Tell me what you&#x27;re building. I&#x27;ll reply by email with questions or a suggested approach.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

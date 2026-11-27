@@ -56,7 +56,7 @@ PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": BRAND, "url": SIT
           "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": EMAIL,
           "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"},
           "sameAs": [GITHUB, LINKEDIN],
-          "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}
+          "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}
 
 NAV = [("Home", "/"), ("About", "/about"), ("Services", "/services"), ("Projects", "/projects"), ("Shopify", "/shopify"), ("Certifications", "/certifications"), ("Blog", "/blog"), ("Contact", "/contact")]
 
@@ -603,7 +603,7 @@ def build_about():
         <aside class="side-card-wrap">
           <div class="side-card"><h3>At a glance</h3>
             <ul class="link-list plain"><li><strong>3+</strong> years professional experience</li><li><strong>800+</strong> WordPress pages restructured</li><li><strong>150+</strong> automated tests in public projects</li><li><strong>{len([q for q in PROJECTS if q["kind"] == "open"])}</strong> open-source case studies</li><li><strong>610</strong> tests in my largest project</li><li><strong>{C.TOTAL}</strong> verified certificates</li></ul></div>
-          <div class="side-card"><h3>Core stack</h3><div class="project-tags">{''.join(f'<span class="project-tag">{x}</span>' for x in ["React", "Next.js", "TypeScript", "Tailwind CSS", "PHP", "Laravel", "Symfony", "MySQL", "REST APIs", "PostgreSQL", "Docker", "Node.js", "n8n", "WordPress", "Shopify", "Linux", "Nginx"])}</div></div>
+          <div class="side-card"><h3>Core stack</h3><div class="project-tags">{''.join(f'<span class="project-tag">{x}</span>' for x in ["React", "Next.js", "React Native", "Expo", "TypeScript", "Tailwind CSS", "PHP", "Laravel", "Symfony", "MySQL", "REST APIs", "PostgreSQL", "Docker", "Node.js", "n8n", "WordPress", "Shopify", "Linux", "Nginx"])}</div></div>
           <div class="side-card"><h3>Services</h3><ul class="link-list">{''.join(f'<li><a href="/services/{s["slug"]}">{e(s["name"])}</a></li>' for s in SERVICES)}</ul></div>
           <div class="side-card side-cta"><h3>Let's work together</h3><p>Freelance and contract projects, remote.</p><a href="/contact" class="btn btn-primary btn-sm">Contact me</a></div>
         </aside>

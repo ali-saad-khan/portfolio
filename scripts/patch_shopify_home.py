@@ -42,6 +42,14 @@ if "<!-- scroll-buddy-card:start -->" in s:
 else:
     i = s.index('<section id="projects"'); j = s.index('<div class="projects-grid">', i) + len('<div class="projects-grid">') + 1
     s = s[:j] + card + s[j:]
+# jamaat-card: the mobile app, first in the Featured Engineering Work grid
+jam = next(p for p in PROJECTS if p["slug"] == "jamaat-tracker-mobile-app")
+jcard = "<!-- jamaat-card:start -->\n" + project_card(jam) + "\n<!-- jamaat-card:end -->\n"
+if "<!-- jamaat-card:start -->" in s:
+    s = re.sub(r"<!-- jamaat-card:start -->.*?<!-- jamaat-card:end -->\n", lambda m: jcard, s, flags=re.S)
+else:
+    i = s.index('<section id="projects"'); j = s.index('<div class="projects-grid">', i) + len('<div class="projects-grid">') + 1
+    s = s[:j] + jcard + s[j:]
 s = s.replace("Two open-source builds you can read line by line, plus production work delivered at Technyx.", "Open-source builds and an npm package you can read line by line, plus production work delivered at Technyx.")
 open(ROOT + "/index.html", "w").write(s)
 print("index.html updated")
