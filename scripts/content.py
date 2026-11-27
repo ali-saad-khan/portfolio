@@ -513,7 +513,7 @@ PROJECTS = [
             ("Urdu, right-to-left and dark mode", "A typed English and Urdu dictionary is tested for matching keys and placeholders. The right-to-left layout switches instantly through the root <code>direction</code> style, with no restart, and reminders are worded in the chosen language."),
             ("Shipped in small, reviewed phases", "Six phases, each a branch and a pull request with a plan, tests and a CI run (format, lint, type-check, tests). A decisions log records why each choice was made."),
         ],
-        stack=["React Native", "Expo SDK 58", "Expo Router", "TypeScript (strict)", "SQLite (expo-sqlite)", "expo-notifications", "Aladhan API", "Jest (jest-expo)", "better-sqlite3 (tests)", "GitHub Actions", "EAS Build"],
+        stack=["React Native", "Expo SDK 58", "Expo Router", "TypeScript (strict)", "SQLite (expo-sqlite)", "expo-notifications", "Aladhan API", "Jest (jest-expo)", "better-sqlite3 (tests)", "GitHub Actions", "EAS Build (configured)"],
         tradeoffs=[
             "Reminders are best-effort local notifications. Android battery rules can delay them, so background reliability needs confirming on an installed build rather than in Expo Go.",
             "Times use the phone's time zone. If the phone is in a different zone from the saved city they can be off until the city is changed.",
