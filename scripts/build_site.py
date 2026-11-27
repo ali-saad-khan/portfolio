@@ -36,7 +36,10 @@ def cover_src(cover):
 def h(s):
     """Escape text but keep <code> tags from the content files."""
     out = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    return out.replace("&lt;code&gt;", "<code>").replace("&lt;/code&gt;", "</code>")
+    out = out.replace("&lt;code&gt;", "<code>").replace("&lt;/code&gt;", "</code>")
+    # Internal links only (href must start with "/"), so content files can link to other pages safely.
+    out = re.sub(r'&lt;a href="(/[A-Za-z0-9_\-/#.]*)"&gt;', r'<a href="\1">', out)
+    return out.replace("&lt;/a&gt;", "</a>")
 
 
 def plain(s):

@@ -6,6 +6,7 @@
 - [Home](https://saadconsulting.tech/): overview, skills, experience
 - [About](https://saadconsulting.tech/about)
 - [Services](https://saadconsulting.tech/services)
+- [Mobile app development](https://saadconsulting.tech/services/mobile-app-development): React Native and Expo apps in TypeScript, offline-first, with the API behind them
 - [Projects and case studies](https://saadconsulting.tech/projects)
 - [Shopify storefronts](https://saadconsulting.tech/shopify): four original custom Shopify themes
 - [Certifications](https://saadconsulting.tech/certifications): 24 verified certificates (AI agents, Claude Code, MCP, RAG, prompt engineering, n8n)

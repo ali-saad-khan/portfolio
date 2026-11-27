@@ -529,7 +529,7 @@ PROJECTS = [
         ],
         proves=["Shipping a complete mobile app with React Native, Expo and TypeScript", "Offline-first design with SQLite, migrations and caching", "Local notifications, permissions and Android channels", "Internationalisation with right-to-left layout and dark mode", "Test-driven business logic and disciplined, documented delivery"],
         related=["scroll-buddy-npm-package", "pulseboard-react-dashboard"],
-        services=["frontend-development", "rest-api-development"],
+        services=["mobile-app-development", "frontend-development"],
         note="Tested on a real Android phone in Expo Go. The installable Android build and on-device checks of background reminders are the next steps, listed in the repository's release guide.",
     ),
 
@@ -730,6 +730,27 @@ SERVICES = [
             ("Which Laravel and PHP versions do you use?", "Current ones: my public FinCore project runs on Laravel 12 and PHP 8.3. I also maintain older production applications and can plan a safe upgrade path."),
             ("Can you build only the backend and API?", "Yes. I regularly build the backend and REST API for web and mobile clients and work alongside a separate frontend or mobile team."),
             ("How do we get started?", "Send me a short description of the project through the contact page. I'll reply by email with questions or a proposed approach."),
+        ],
+    ),
+    dict(
+        slug="mobile-app-development",
+        cover="jamaat-tracker",
+        name="Mobile App Development",
+        title="React Native & Expo Mobile App Development (Karachi & Remote)",
+        meta="Freelance mobile app development with React Native, Expo and TypeScript: offline-first apps, local notifications and a solid API behind them. Android and iOS from one codebase.",
+        short="React Native and Expo apps in TypeScript: offline-first storage, notifications, right-to-left languages and a solid API behind them.",
+        lead="I build mobile apps with React Native and Expo in TypeScript, and the Laravel or Node.js API behind them, so the app and the backend are designed together.",
+        body=[
+            "A good mobile app has to work when the signal does not: it keeps its data on the device, shows what it knows while it refreshes, and fails in a way the user can understand. I design for that first, then build the screens. Business rules such as dates, totals and schedules live in plain, unit-tested TypeScript, separate from the interface, so they stay correct as the app grows.",
+            "My <a href=\"/projects/jamaat-tracker-mobile-app\">Jamaat Tracker</a> app is a complete example: SQLite storage with migrations, a cached prayer-time API, local notifications, streaks and statistics, English and Urdu with right-to-left layout and a dark theme, 72 tests and CI. I am a Software Engineer at Technyx in Karachi with 3+ years of production backend experience, including REST APIs for mobile clients, and I take on freelance and contract projects remotely.",
+        ],
+        points=["React Native and Expo (Router) apps in strict TypeScript, Android and iOS from one codebase", "Offline-first design: SQLite, caching and clear states for loading, empty and error", "Local notifications, permissions and Android notification channels", "REST APIs and authentication for the app (Laravel or Node.js)", "Right-to-left languages, dark mode and accessibility labels", "Unit-tested business logic, CI and cloud builds with EAS"],
+        cases=["jamaat-tracker-mobile-app", "taskflow-laravel-react-app"],
+        faqs=[
+            ("Android or iOS?", "Both can come from one React Native codebase. I develop and test on Android here, so tell me early if iOS matters and I will plan the extra testing it needs."),
+            ("Can you also build the backend?", "Yes. I build the REST API and authentication in Laravel or Node.js, so the app and the API are designed together. I can also work with a backend you already have."),
+            ("Do you publish to the app stores?", "I can prepare release builds with Expo's EAS Build and walk through the store listing. The Google Play and Apple Developer accounts need to be yours, and store review times are outside my control."),
+            ("How do we get started?", "Send me a short description of the app through the contact page: who it is for, the three things it must do and any deadline. I will reply by email with questions or a proposed approach."),
         ],
     ),
     dict(
