@@ -50,6 +50,15 @@ if "<!-- jamaat-card:start -->" in s:
 else:
     i = s.index('<section id="projects"'); j = s.index('<div class="projects-grid">', i) + len('<div class="projects-grid">') + 1
     s = s[:j] + jcard + s[j:]
+# oss-cards: versereel and oauth-token-doctor, first in the Featured Engineering Work grid
+for _slug, _tag in (("oauth-token-doctor-claude-skill", "otd-card"), ("versereel-poem-video-toolkit", "versereel-card")):
+    _p = next(p for p in PROJECTS if p["slug"] == _slug)
+    _c = f"<!-- {_tag}:start -->\n" + project_card(_p) + f"\n<!-- {_tag}:end -->\n"
+    if f"<!-- {_tag}:start -->" in s:
+        s = re.sub(rf"<!-- {_tag}:start -->.*?<!-- {_tag}:end -->\n", lambda m: _c, s, flags=re.S)
+    else:
+        i = s.index('<section id="projects"'); j = s.index('<div class="projects-grid">', i) + len('<div class="projects-grid">') + 1
+        s = s[:j] + _c + s[j:]
 s = s.replace("Two open-source builds you can read line by line, plus production work delivered at Technyx.", "Open-source builds and an npm package you can read line by line, plus production work delivered at Technyx.")
 open(ROOT + "/index.html", "w").write(s)
 print("index.html updated")

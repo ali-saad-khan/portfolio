@@ -578,6 +578,82 @@ PROJECTS = [
 
     # ---- Shopify showroom: four original storefronts (generated art, demo content) ----
     dict(
+        slug="versereel-poem-video-toolkit",
+        cover="versereel", short="versereel (PyPI)", title="versereel: Poem Videos With Original Ambient Music, as a CLI, MCP Server and Claude Skill",
+        kind="open", repo=GITHUB + "/versereel", pypi="https://pypi.org/project/versereel/",
+        cat="Python / MCP / ffmpeg / Pillow / numpy",
+        meta="Case study: versereel, an MIT-licensed Python package that turns poems into calm vertical videos with synthesised ambient music, right-to-left and Urdu Nastaliq support, an MCP server and a Claude Code skill.",
+        lead="An open-source Python package I published to PyPI. It turns a poem or quote into a calm text-only vertical video (Shorts, Reels, TikTok) with an ambient music bed that is synthesised from scratch, so there is nothing to license. It handles Urdu Nastaliq and other right-to-left scripts, and ships as a CLI, a Python API, an MCP server and a Claude Code skill. It grew out of my own poetry Shorts channel, where the same code produced over a hundred videos.",
+        facts=[("10", "automated tests, CI on Python 3.10 and 3.12"), ("5", "MCP tools"), ("0", "GPUs or API keys needed"), ("1", "command to install: pip install versereel")],
+        media=[("/assets/images/versereel/three-videos.jpg", "Three vertical poem videos side by side: an Urdu couplet in Nastaliq, Emily Dickinson's Hope and Tagore's Gitanjali, text over a soft paper background", "Frames from three videos rendered by versereel: Urdu, Dickinson and Tagore")],
+        challenge=[
+            "Poetry Shorts are cheap to make but awkward to publish: stock music raises licensing questions, and most video tools mishandle right-to-left scripts, so Urdu letters arrive disconnected or reversed.",
+            "I wanted one small tool that makes a finished, calm video from plain text, runs on a laptop or a free server, and can be driven by a person, a script or an AI assistant.",
+        ],
+        approach=[
+            ("Music built from sine waves", "A seeded generator layers slow detuned pad chords, sparse pentatonic bell notes and an FFT-convolved reverb, then low-passes the result. The same seed always gives the same piece, so a channel can have variety without any sample library."),
+            ("Right-to-left done properly", "Text is laid out word by word with Pillow and Raqm so Nastaliq shaping, joining and spacing come out right, and the font size shrinks until the longest line fits."),
+            ("Timing from the text", "Stanzas fade in one after another, grouped into pages of at most six lines, with hold times that scale with line count. The planner checks the result fits a 60 second Short before any rendering happens."),
+            ("Fast compositing", "Each text layer is cropped to its bounding box so ffmpeg composites small images instead of full frames. A typical render went from about a minute to about 30 seconds."),
+            ("One engine, four interfaces", "The CLI, the Python API, an MCP server (check_environment, plan_poem, render_poem, make_music_bed, fetch_poem) and a Claude Code skill all call the same functions."),
+            ("Honest about rights", "The Wikisource fetcher returns a licence credit line, the skill makes the assistant check public-domain status first, and the README puts responsibility for what gets published on the user."),
+        ],
+        stack=["Python", "numpy", "Pillow + Raqm", "ffmpeg", "soundfile", "MCP (stdio server)", "pytest", "GitHub Actions", "hatchling + PyPI"],
+        did=[
+            "Extracted and rewrote the rendering and music code from scripts that had hard-coded paths, into a tested installable package.",
+            "Replaced the background image dependency with a procedural paper and watercolour generator.",
+            "Wrote a Wikisource fetcher that reads rendered HTML, because raw wikitext fails on transcluded pages, and fixed stanza and drop-cap handling after testing it on a real poem.",
+            "Added the CLI, the MCP server (compatible with both mcp 1.x and 2.x) and the skill, with 10 tests and CI.",
+            "Published to PyPI and verified a clean install in a fresh virtual environment.",
+        ],
+        tradeoffs=[
+            "Fonts are looked up on the system, not bundled. Urdu needs Noto Nastaliq Urdu installed.",
+            "The music is deliberately simple background ambience, not a composition tool.",
+            "Output is a still-text video. There is no voice-over or per-word highlighting yet.",
+            "Public-domain status of a text is the user's job to confirm. The tool only helps with credit lines.",
+        ],
+        proves=["Designing and publishing a Python package and MCP server end to end", "Audio synthesis and ffmpeg pipeline work", "Right-to-left and Urdu text rendering", "Turning a working internal script into a documented, tested open-source tool"],
+        related=["n8n-automation-showcase", "scroll-buddy-npm-package"],
+        services=["workflow-automation"],
+        note="MIT licensed. Install it with pip install versereel.",
+    ),
+
+    dict(
+        slug="oauth-token-doctor-claude-skill",
+        cover="oauth-token-doctor", short="oauth-token-doctor", title="oauth-token-doctor: A Claude Code Skill for Google OAuth Tokens That Expire After 7 Days",
+        kind="open", repo=GITHUB + "/oauth-token-doctor",
+        cat="Claude Code skill / Python / Google OAuth",
+        meta="Case study: oauth-token-doctor, an MIT-licensed Claude Code skill and checker script that fixes Google OAuth refresh tokens that stop working after about a week.",
+        lead="A small open-source skill and script for a very common Google API headache: refresh tokens that die after about 7 days. The cause is an OAuth app left in Testing status. I hit it myself on a YouTube upload pipeline, fixed it, and turned the walk-through into a reusable skill.",
+        facts=[("4", "automated tests"), ("0", "dependencies, standard library only"), ("1", "command to diagnose a token"), ("7 days", "the expiry it explains and fixes")],
+        challenge=[
+            "A scheduled upload job on a server silently stopped authenticating every week. The error, invalid_grant, says little, and the Publish app button in Google Cloud stays disabled until several branding fields are filled in.",
+            "The fix is a handful of clicks, but nothing in the console connects the symptom to the cause.",
+        ],
+        approach=[
+            ("Diagnose without leaking secrets", "A checker reads the token file locally, reports scopes, whether a refresh token exists and whether the access token has expired, and with a flag makes one refresh call. It never prints secrets, and a test enforces that."),
+            ("Name the cause", "On invalid_grant the checker prints the likely cause (an app in Testing status) and the exact fix path."),
+            ("A skill, not just a script", "The skill walks an assistant through publishing the app, including the free way to host the home page and privacy policy that Google requires, re-authorizing once, and copying the token to a server."),
+            ("Tested where it counts", "The analysis is a pure function, covered by tests for healthy, missing-refresh-token and expired tokens."),
+        ],
+        stack=["Python (standard library)", "Claude Code skills", "Google OAuth 2.0", "pytest", "GitHub Actions"],
+        did=[
+            "Diagnosed the real weekly token failure on a production upload pipeline and fixed it by publishing the OAuth app.",
+            "Wrote the checker and tests, and verified it against a live refresh token.",
+            "Wrote the skill from the steps that actually worked, including the Branding fields the Publish button needs.",
+        ],
+        tradeoffs=[
+            "Google renames console menus from time to time, so the click path may drift.",
+            "It guides the console steps but does not automate them, because publishing an app needs the owner's own sign-in.",
+            "Unverified apps in production still show a warning screen and have a 100 user lifetime cap, which is fine for a personal tool.",
+        ],
+        proves=["Debugging an unclear production auth failure to its root cause", "Turning a fix into reusable documentation and tooling", "Careful handling of secrets in diagnostic tools"],
+        related=["versereel-poem-video-toolkit", "n8n-automation-showcase"],
+        services=["production-debugging", "workflow-automation"],
+        note="MIT licensed. It is a Claude Code skill: copy the skill folder from the repository into your skills directory.",
+    ),
+
+    dict(
         slug="kairos-fashion-shopify-theme",
         cover="shopify-kairos", short="KAIROS Fashion Store", title="KAIROS: Editorial Fashion Storefront on Shopify",
         kind="showcase", store="https://showroom-fashion.myshopify.com/", store_pw="doffai", repo=SHOWROOM_REPO + "/tree/main/themes/fashion",

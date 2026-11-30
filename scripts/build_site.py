@@ -222,6 +222,7 @@ def project_card(p, size=""):
         badge = f'<span class="badge badge-cyan">{e(p["badge"])}</span>'
     code = p["kind"] == "open"
     npm_btn = f'<a href="{p["npm"]}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">npm package</a>' if p.get("npm") else ""
+    npm_btn = npm_btn or (f'<a href="{p["pypi"]}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>' if p.get("pypi") else "")
     return f'''<article class="project-card media-card reveal">
   <a class="card-media" href="/projects/{p["slug"]}" tabindex="-1" aria-hidden="true"><img src="{cover_src(p["cover"])}" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
   <div class="project-top">
@@ -263,6 +264,7 @@ def build_case_study(p):
     elif p["kind"] == "open":
         demo = f'<a href="{p["demo"]}" class="btn btn-primary">{"See it in use" if p.get("npm") else "Live demo"}</a>' if p.get("demo") else ""
         npmb = f'<a href="{p["npm"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on npm</a>' if p.get("npm") else ""
+        npmb = npmb or (f'<a href="{p["pypi"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on PyPI</a>' if p.get("pypi") else "")
         apkb = f'<a href="{p["apk"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download the Android APK</a>' if p.get("apk") else ""
         actions = f'<div class="hero-actions">{apkb}{npmb}{demo}<a href="{p["repo"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a><a href="/contact" class="btn btn-secondary">Start a Project</a></div>'
     else:
