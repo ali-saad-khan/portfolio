@@ -74,7 +74,7 @@
     <section class="section tight">
       <div class="container article-grid">
         <article class="prose">
-          <p>A good mobile app has to work when the signal does not: it keeps its data on the device, shows what it knows while it refreshes, and fails in a way the user can understand. I design for that first, then build the screens. Business rules such as dates, totals and schedules live in plain, unit-tested TypeScript, separate from the interface, so they stay correct as the app grows.</p><p>My <a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker</a> app is a complete example: SQLite storage with migrations, a cached prayer-time API, local notifications, streaks and statistics, English and Urdu with right-to-left layout and a dark theme, 72 tests, CI and a signed Android release. I am a Software Engineer at Technyx in Karachi with 3+ years of production backend experience, including REST APIs for mobile clients, and I take on freelance and contract projects remotely.</p>
+          <p>A good mobile app has to work when the signal does not: it keeps its data on the device, shows what it knows while it refreshes, and fails in a way the user can understand. I design for that first, then build the screens. Business rules such as dates, totals and schedules live in plain, unit-tested TypeScript, separate from the interface, so they stay correct as the app grows.</p><p>My <a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker</a> app is a complete example: SQLite storage with migrations, a cached prayer-time API, local notifications, streaks and statistics, English and Urdu with right-to-left layout and a dark theme, 72 tests, CI and a signed Android release. <a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a> adds an offline write queue on top of a Laravel API, tested against the real API in CI. I am a Software Engineer at Technyx in Karachi with 3+ years of production backend experience, including REST APIs for mobile clients, and I take on freelance and contract projects remotely.</p>
           <h2>What you get</h2>
           <ul class="check-list"><li>React Native and Expo (Router) apps in strict TypeScript, Android and iOS from one codebase</li><li>Offline-first design: SQLite, caching and clear states for loading, empty and error</li><li>Local notifications, permissions and Android notification channels</li><li>REST APIs and authentication for the app (Laravel or Node.js)</li><li>Right-to-left languages, dark mode and accessibility labels</li><li>Unit-tested business logic, CI and cloud builds with EAS</li></ul>
           <h2>Frequently asked questions</h2>
@@ -105,19 +105,19 @@
     
   </div>
 </article><article class="project-card media-card reveal">
-  <a class="card-media" href="/projects/taskflow-laravel-react-app" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/taskflow.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <a class="card-media" href="/projects/taskflow-mobile-app" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/taskflow.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
   <div class="project-top">
-    <div class="project-meta"><span class="project-category">Laravel / React / TypeScript</span><span class="badge badge-green">Open Source</span></div>
-    <h3 class="project-title"><a href="/projects/taskflow-laravel-react-app">TaskFlow: Laravel API + React Kanban App</a></h3>
-    <p class="project-description">A complete full stack app in one repository: a tested Laravel 12 REST API and a React and TypeScript Kanban board that talks to it. The live demo runs the same front end against an in-browser mock of the API.</p>
+    <div class="project-meta"><span class="project-category">React Native / Expo / TypeScript / Laravel API</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/taskflow-mobile-app">TaskFlow Mobile: A React Native Client With an Offline Write Queue</a></h3>
+    <p class="project-description">An Android app for my TaskFlow Kanban API. It works with no server in demo mode, or against a real Laravel instance, and it keeps working when the connection drops: boards are cached and task changes made offline are queued and replayed in order when the server is back.</p>
   </div>
   <div class="project-bottom">
-    <a href="/projects/taskflow-laravel-react-app" class="btn btn-primary btn-sm">Read case study</a>
-    <a href="https://github.com/ali-saad-khan/taskflow-fullstack" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    <a href="/projects/taskflow-mobile-app" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/taskflow-fullstack/tree/main/mobile" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
     
     
     
-    <a href="/demos/taskflow/" class="btn btn-secondary btn-sm">Live demo</a>
+    
   </div>
 </article></div>
       </div>
@@ -146,7 +146,7 @@
         </div>
         <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
         <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
-        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
       </div>
       <div class="footer-bottom">
         <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>

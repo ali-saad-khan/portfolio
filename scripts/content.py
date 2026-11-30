@@ -534,6 +534,48 @@ PROJECTS = [
         note="Download the signed Android APK from the GitHub release (screenshots show sample data from the release build in an emulator). Tested on a real Android phone in Expo Go; how reliably reminders fire after hours in the background or under battery saver is still being confirmed on real phones.",
     ),
 
+    dict(
+        slug="taskflow-mobile-app",
+        cover="taskflow", short="TaskFlow Mobile", title="TaskFlow Mobile: A React Native Client With an Offline Write Queue",
+        kind="open", repo=GITHUB + "/taskflow-fullstack/tree/main/mobile", apk=GITHUB + "/taskflow-fullstack/releases/tag/mobile-v1.0.0",
+        cat="React Native / Expo / TypeScript / Laravel API",
+        meta="Case study: TaskFlow Mobile, a React Native and Expo Android client for a Laravel Kanban API, with a demo mode, an offline cache and write queue, accessible reordering and 66 tests.",
+        lead="An Android app for my TaskFlow Kanban API. It works with no server in demo mode, or against a real Laravel instance, and it keeps working when the connection drops: boards are cached and task changes made offline are queued and replayed in order when the server is back.",
+        facts=[("66", "automated tests, all passing"), ("5", "phases, each a pull request with CI"), ("12/12", "shared API contract checks pass against the real Laravel API"), ("0", "backend needed to try it (demo mode)")],
+        media=[("/assets/images/taskflow-mobile/projects.png", "TaskFlow Mobile project list in demo mode", "Projects in demo mode"), ("/assets/images/taskflow-mobile/board.png", "Kanban board with To do, In progress and Done tabs and task cards", "Board: tabs, priority, due dates, Up, Down and Move to"), ("/assets/images/taskflow-mobile/task-form.png", "Task form with title, description, priority, column and due date", "Task form"), ("/assets/images/taskflow-mobile/offline.png", "Offline banner with two changes waiting to sync and Waiting to sync badges on cards", "Offline: banner and Waiting to sync badges")],
+        challenge=[
+            "TaskFlow already had a tested Laravel API and a React web app. I wanted to prove I could add a native-feeling mobile client on top of the same contract: reachable by anyone with no server, honest about connectivity, and tested against the real API rather than only against mocks.",
+            "The interesting part was the unglamorous middle: what happens to a change made on a train with no signal, and what the app does when the server later disagrees.",
+        ],
+        approach=[
+            ("One interface, three backends", "Screens only see an <code>Api</code> interface. A demo backend inside the app, an HTTP adapter and an offline wrapper all implement it, so the same contract suite proves each of them and no screen knows which one it uses."),
+            ("Proved against the real API in CI", "A CI job starts Laravel on SQLite and runs the shared contract through the mobile HTTP adapter, so drift between the API and the app fails the build."),
+            ("Offline as a decorator", "Reads fall back to a cache. Task create, update, move and delete are applied locally, queued and replayed in order. A change the server rejects is dropped (the server wins); a lost connection or a 5xx keeps it queued."),
+            ("Reordering without drag and drop", "Up, Down and a Move to dialog with 44 dp targets and screen-reader labels. Moves are optimistic and roll back from a snapshot if the server refuses."),
+            ("Secure by default", "The bearer token lives in the Android keystore through <code>expo-secure-store</code>. Plain HTTP is allowed only so a local server works, and the Connect screen warns when the address is not HTTPS."),
+            ("Delivered in reviewed phases", "Five phases, each a branch and pull request with a plan, tests and CI, plus a decisions log that records why each choice was made."),
+        ],
+        stack=["React Native", "Expo SDK 58", "Expo Router", "TypeScript (strict)", "expo-secure-store", "expo-sqlite", "Jest (jest-expo)", "Laravel 12 + Sanctum", "GitHub Actions", "Gradle (signed APK)"],
+        tradeoffs=[
+            "Offline covers task changes only. Project changes and sign in need the network.",
+            "Conflicts are last-write-wins. There is no merge screen.",
+            "Replaying the queue after reconnecting is covered by unit tests but I did not watch it against a live server on a device.",
+            "Android only so far, and reordering is button based rather than drag and drop.",
+        ],
+        did=[
+            "Planned the app in phases with a written scope, decisions log and risks before writing code.",
+            "Built session handling, server URL validation with a connection test, sign in and register, and project and task screens.",
+            "Wrote the HTTP adapter, the demo backend and the offline cache and write queue, with 66 unit tests.",
+            "Added a CI job that runs the contract suite against the real Laravel API.",
+            "Fixed a release-only bug (Android blocks plain HTTP in built apps) and a queue bug (a server error must not discard queued changes) before publishing.",
+            "Built, signed and published an Android APK with a published checksum.",
+        ],
+        proves=["Shipping a second client for an existing API with a shared, tested contract", "Offline-first design with a queue, ordering and conflict rules", "React Native, Expo and strict TypeScript", "Testing against the real backend in CI, not only mocks", "Finding and fixing bugs that only appear in release builds"],
+        related=["taskflow-laravel-react-app", "jamaat-tracker-mobile-app"],
+        services=["mobile-app-development", "rest-api-development"],
+        note="Download the signed Android APK from the GitHub release (screenshots show sample data from the release build in an emulator). Demo mode needs no server.",
+    ),
+
     # ---- Shopify showroom: four original storefronts (generated art, demo content) ----
     dict(
         slug="kairos-fashion-shopify-theme",
@@ -743,10 +785,10 @@ SERVICES = [
         lead="I build mobile apps with React Native and Expo in TypeScript, and the Laravel or Node.js API behind them, so the app and the backend are designed together.",
         body=[
             "A good mobile app has to work when the signal does not: it keeps its data on the device, shows what it knows while it refreshes, and fails in a way the user can understand. I design for that first, then build the screens. Business rules such as dates, totals and schedules live in plain, unit-tested TypeScript, separate from the interface, so they stay correct as the app grows.",
-            "My <a href=\"/projects/jamaat-tracker-mobile-app\">Jamaat Tracker</a> app is a complete example: SQLite storage with migrations, a cached prayer-time API, local notifications, streaks and statistics, English and Urdu with right-to-left layout and a dark theme, 72 tests, CI and a signed Android release. I am a Software Engineer at Technyx in Karachi with 3+ years of production backend experience, including REST APIs for mobile clients, and I take on freelance and contract projects remotely.",
+            "My <a href=\"/projects/jamaat-tracker-mobile-app\">Jamaat Tracker</a> app is a complete example: SQLite storage with migrations, a cached prayer-time API, local notifications, streaks and statistics, English and Urdu with right-to-left layout and a dark theme, 72 tests, CI and a signed Android release. <a href=\"/projects/taskflow-mobile-app\">TaskFlow Mobile</a> adds an offline write queue on top of a Laravel API, tested against the real API in CI. I am a Software Engineer at Technyx in Karachi with 3+ years of production backend experience, including REST APIs for mobile clients, and I take on freelance and contract projects remotely.",
         ],
         points=["React Native and Expo (Router) apps in strict TypeScript, Android and iOS from one codebase", "Offline-first design: SQLite, caching and clear states for loading, empty and error", "Local notifications, permissions and Android notification channels", "REST APIs and authentication for the app (Laravel or Node.js)", "Right-to-left languages, dark mode and accessibility labels", "Unit-tested business logic, CI and cloud builds with EAS"],
-        cases=["jamaat-tracker-mobile-app", "taskflow-laravel-react-app"],
+        cases=["jamaat-tracker-mobile-app", "taskflow-mobile-app", "taskflow-laravel-react-app"],
         faqs=[
             ("Android or iOS?", "Both can come from one React Native codebase. I develop and test on Android here, so tell me early if iOS matters and I will plan the extra testing it needs."),
             ("Can you also build the backend?", "Yes. I build the REST API and authentication in Laravel or Node.js, so the app and the API are designed together. I can also work with a backend you already have."),

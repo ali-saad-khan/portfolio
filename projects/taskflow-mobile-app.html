@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Mobile: A React Native Client With an Offline Write Queue</title>
+  <meta name="description" content="Case study: TaskFlow Mobile, a React Native and Expo Android client for a Laravel Kanban API, with a demo mode, an offline cache and write queue, accessible.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/projects/taskflow-mobile-app">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/projects/taskflow-mobile-app">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/projects/taskflow-mobile-app">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="TaskFlow Mobile: A React Native Client With an Offline Write Queue">
+  <meta property="og:description" content="Case study: TaskFlow Mobile, a React Native and Expo Android client for a Laravel Kanban API, with a demo mode, an offline cache and write queue, accessible.">
+  <meta property="og:url" content="https://saadconsulting.tech/projects/taskflow-mobile-app">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/taskflow-mobile-app.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="TaskFlow Mobile: A React Native Client With an Offline Write Queue">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="TaskFlow Mobile: A React Native Client With an Offline Write Queue">
+  <meta name="twitter:title" content="TaskFlow Mobile: A React Native Client With an Offline Write Queue">
+  <meta name="twitter:description" content="Case study: TaskFlow Mobile, a React Native and Expo Android client for a Laravel Kanban API, with a demo mode, an offline cache and write queue, accessible.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/taskflow-mobile-app.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://saadconsulting.tech/projects"}, {"@type": "ListItem", "position": 3, "name": "TaskFlow Mobile", "item": "https://saadconsulting.tech/projects/taskflow-mobile-app"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "TaskFlow Mobile: A React Native Client With an Offline Write Queue", "description": "Case study: TaskFlow Mobile, a React Native and Expo Android client for a Laravel Kanban API, with a demo mode, an offline cache and write queue, accessible reordering and 66 tests.", "image": "https://saadconsulting.tech/assets/images/og/taskflow-mobile-app.png", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "datePublished": "2026-11-25", "dateModified": "2026-11-25", "mainEntityOfPage": "https://saadconsulting.tech/projects/taskflow-mobile-app", "publisher": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "TaskFlow Mobile", "codeRepository": "https://github.com/ali-saad-khan/taskflow-fullstack/tree/main/mobile", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "description": "An Android app for my TaskFlow Kanban API. It works with no server in demo mode, or against a real Laravel instance, and it keeps working when the connection drops: boards are cached and task changes made offline are queued and replayed in order when the server is back.", "programmingLanguage": "React Native", "url": "https://saadconsulting.tech/projects/taskflow-mobile-app"}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link">Services</a><a href="/projects" class="nav-link active">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/projects">Projects</a><span class="sep">/</span><span aria-current="page">TaskFlow Mobile</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// CASE STUDY</span>
+            <h1 class="page-title">TaskFlow Mobile: A React Native Client With an Offline Write Queue</h1>
+            <p class="page-lead">An Android app for my TaskFlow Kanban API. It works with no server in demo mode, or against a real Laravel instance, and it keeps working when the connection drops: boards are cached and task changes made offline are queued and replayed in order when the server is back.</p>
+            <div class="chip-row"><span class="badge badge-cyan">Open source</span><span class="badge badge-cyan">React Native</span></div>
+            <div class="hero-actions"><a href="https://github.com/ali-saad-khan/taskflow-fullstack/releases/tag/mobile-v1.0.0" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download the Android APK</a><a href="https://github.com/ali-saad-khan/taskflow-fullstack/tree/main/mobile" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a><a href="/contact" class="btn btn-secondary">Start a Project</a></div>
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/taskflow.svg" width="1200" height="675" alt="Illustration of the TaskFlow Mobile project" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container">
+        <div class="fact-grid reveal"><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">66</div><div class="stat-label">automated tests, all passing</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">5</div><div class="stat-label">phases, each a pull request with CI</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">12/12</div><div class="stat-label">shared API contract checks pass against the real Laravel API</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">0</div><div class="stat-label">backend needed to try it (demo mode)</div></div></div>
+      </div>
+    </section>
+    <section class="section tight"><div class="container"><div class="media-pair reveal" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem"><figure style="margin:0"><img src="/assets/images/taskflow-mobile/projects.png" alt="TaskFlow Mobile project list in demo mode" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-md)"><figcaption class="section-subtitle" style="margin-top:.6rem;font-size:.9rem">Projects in demo mode</figcaption></figure><figure style="margin:0"><img src="/assets/images/taskflow-mobile/board.png" alt="Kanban board with To do, In progress and Done tabs and task cards" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-md)"><figcaption class="section-subtitle" style="margin-top:.6rem;font-size:.9rem">Board: tabs, priority, due dates, Up, Down and Move to</figcaption></figure><figure style="margin:0"><img src="/assets/images/taskflow-mobile/task-form.png" alt="Task form with title, description, priority, column and due date" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-md)"><figcaption class="section-subtitle" style="margin-top:.6rem;font-size:.9rem">Task form</figcaption></figure><figure style="margin:0"><img src="/assets/images/taskflow-mobile/offline.png" alt="Offline banner with two changes waiting to sync and Waiting to sync badges on cards" loading="lazy" decoding="async" style="width:100%;height:auto;border:1px solid var(--border);border-radius:var(--radius-md)"><figcaption class="section-subtitle" style="margin-top:.6rem;font-size:.9rem">Offline: banner and Waiting to sync badges</figcaption></figure></div></div></section>
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+          <h2>The challenge</h2>
+          <p>TaskFlow already had a tested Laravel API and a React web app. I wanted to prove I could add a native-feeling mobile client on top of the same contract: reachable by anyone with no server, honest about connectivity, and tested against the real API rather than only against mocks.</p><p>The interesting part was the unglamorous middle: what happens to a change made on a train with no signal, and what the app does when the server later disagrees.</p>
+          <h2>How I approached it</h2>
+          <ol class="approach-list"><li class="approach-item"><span class="approach-num">01</span><div><h3>One interface, three backends</h3><p>Screens only see an <code>Api</code> interface. A demo backend inside the app, an HTTP adapter and an offline wrapper all implement it, so the same contract suite proves each of them and no screen knows which one it uses.</p></div></li><li class="approach-item"><span class="approach-num">02</span><div><h3>Proved against the real API in CI</h3><p>A CI job starts Laravel on SQLite and runs the shared contract through the mobile HTTP adapter, so drift between the API and the app fails the build.</p></div></li><li class="approach-item"><span class="approach-num">03</span><div><h3>Offline as a decorator</h3><p>Reads fall back to a cache. Task create, update, move and delete are applied locally, queued and replayed in order. A change the server rejects is dropped (the server wins); a lost connection or a 5xx keeps it queued.</p></div></li><li class="approach-item"><span class="approach-num">04</span><div><h3>Reordering without drag and drop</h3><p>Up, Down and a Move to dialog with 44 dp targets and screen-reader labels. Moves are optimistic and roll back from a snapshot if the server refuses.</p></div></li><li class="approach-item"><span class="approach-num">05</span><div><h3>Secure by default</h3><p>The bearer token lives in the Android keystore through <code>expo-secure-store</code>. Plain HTTP is allowed only so a local server works, and the Connect screen warns when the address is not HTTPS.</p></div></li><li class="approach-item"><span class="approach-num">06</span><div><h3>Delivered in reviewed phases</h3><p>Five phases, each a branch and pull request with a plan, tests and CI, plus a decisions log that records why each choice was made.</p></div></li></ol>
+          <h2>Deliberate trade-offs</h2><ul class="check-list"><li>Offline covers task changes only. Project changes and sign in need the network.</li><li>Conflicts are last-write-wins. There is no merge screen.</li><li>Replaying the queue after reconnecting is covered by unit tests but I did not watch it against a live server on a device.</li><li>Android only so far, and reordering is button based rather than drag and drop.</li></ul>
+          <h2>What I built</h2>
+          <ul class="check-list"><li>Planned the app in phases with a written scope, decisions log and risks before writing code.</li><li>Built session handling, server URL validation with a connection test, sign in and register, and project and task screens.</li><li>Wrote the HTTP adapter, the demo backend and the offline cache and write queue, with 66 unit tests.</li><li>Added a CI job that runs the contract suite against the real Laravel API.</li><li>Fixed a release-only bug (Android blocks plain HTTP in built apps) and a queue bug (a server error must not discard queued changes) before publishing.</li><li>Built, signed and published an Android APK with a published checksum.</li></ul>
+          <div class="callout">Download the signed Android APK from the GitHub release (screenshots show sample data from the release build in an emulator). Demo mode needs no server.</div>
+          <h2>What this project demonstrates</h2>
+          <ul class="check-list"><li>Shipping a second client for an existing API with a shared, tested contract</li><li>Offline-first design with a queue, ordering and conflict rules</li><li>React Native, Expo and strict TypeScript</li><li>Testing against the real backend in CI, not only mocks</li><li>Finding and fixing bugs that only appear in release builds</li></ul>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card"><h3>Tech stack</h3><div class="project-tags"><span class="project-tag">React Native</span><span class="project-tag">Expo SDK 58</span><span class="project-tag">Expo Router</span><span class="project-tag">TypeScript (strict)</span><span class="project-tag">expo-secure-store</span><span class="project-tag">expo-sqlite</span><span class="project-tag">Jest (jest-expo)</span><span class="project-tag">Laravel 12 + Sanctum</span><span class="project-tag">GitHub Actions</span><span class="project-tag">Gradle (signed APK)</span></div></div>
+          <div class="side-card"><h3>Related services</h3><ul class="link-list"><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/rest-api-development">REST API Development</a></li></ul></div>
+          <div class="side-card side-cta"><h3>Need something similar?</h3><p>I take on freelance and contract projects.</p><a href="/contact" class="btn btn-primary btn-sm">Get in touch</a></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag">// MORE WORK</span><h2 class="section-title">Related case studies</h2></div>
+        <div class="projects-grid"><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/taskflow-laravel-react-app" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/taskflow.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Laravel / React / TypeScript</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/taskflow-laravel-react-app">TaskFlow: Laravel API + React Kanban App</a></h3>
+    <p class="project-description">A complete full stack app in one repository: a tested Laravel 12 REST API and a React and TypeScript Kanban board that talks to it. The live demo runs the same front end against an in-browser mock of the API.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/taskflow-laravel-react-app" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/taskflow-fullstack" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    
+    
+    <a href="/demos/taskflow/" class="btn btn-secondary btn-sm">Live demo</a>
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/jamaat-tracker-mobile-app" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/jamaat-tracker.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">React Native / Expo / TypeScript / SQLite</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker: An Offline-First React Native App for Daily Prayers</a></h3>
+    <p class="project-description">A private, offline-first mobile app I built to track the five daily prayers, with a focus on praying in congregation. It keeps a personal record, shows streaks and statistics, fetches prayer times for your city and reminds you at prayer time. It has no account and no server: everything stays on the phone.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/jamaat-tracker-mobile-app" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/jamaat-tracker-app" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    
+    
+    
+  </div>
+</article></div>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Have a project like this in mind?</h2>
+          <p>Tell me what you&#x27;re building. I&#x27;ll reply by email with questions or a suggested approach.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
