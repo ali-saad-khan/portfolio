@@ -2607,3 +2607,7 @@ h1 { font-weight: 600; letter-spacing: -0.02em; }
 .store-pass { flex-basis: 100%; margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--text-muted, inherit); opacity: 0.85; }
 .store-pass code { padding: 0.1rem 0.45rem; border-radius: 0.35rem; background: rgba(127,127,127,0.18); font-weight: 600; letter-spacing: 0.04em; user-select: all; }
 .hero-actions + .store-pass { margin-top: 1rem; }
+
+/* Contact page cards: label above value, link styled like the homepage cards */
+.contact-details a.contact-value { text-decoration: none; }
+.contact-details a.contact-value:hover { color: var(--accent); text-decoration: underline; }
