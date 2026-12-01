@@ -19,12 +19,20 @@
 - Pulseboard: React + TypeScript dashboard with live demo: https://saadconsulting.tech/projects/pulseboard-react-dashboard
 - Jamaat Tracker: offline-first React Native and Expo mobile app (SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode, 72 tests): https://saadconsulting.tech/projects/jamaat-tracker-mobile-app | code: https://github.com/ali-saad-khan/jamaat-tracker-app
 - TaskFlow Mobile: React Native and Expo Android client for a Laravel Kanban API with a demo mode, offline cache and write queue, 66 tests and a live-API contract check in CI: https://saadconsulting.tech/projects/taskflow-mobile-app | code: https://github.com/ali-saad-khan/taskflow-fullstack/tree/main/mobile
+- versereel: open-source Python package on PyPI and Glama, a CLI, MCP server and Claude Code skill that turns poems into text-only vertical videos with synthesised music (Urdu Nastaliq supported): https://saadconsulting.tech/projects/versereel-poem-video-toolkit
+- oauth-token-doctor: open-source Claude Code skill and checker for Google OAuth refresh tokens that expire after 7 days: https://saadconsulting.tech/projects/oauth-token-doctor-claude-skill
 - scroll-buddy: open-source npm package, a scroll-driven mascot for any website (zero dependencies, MIT): https://saadconsulting.tech/projects/scroll-buddy-npm-package | npm: https://www.npmjs.com/package/scroll-buddy | code: https://github.com/ali-saad-khan/scroll-buddy
 - Shopify storefronts (four original custom themes): https://saadconsulting.tech/shopify
   - KAIROS (editorial fashion): https://saadconsulting.tech/projects/kairos-fashion-shopify-theme
   - Tidemark (cinematic beverage, build-your-case cart widget): https://saadconsulting.tech/projects/tidemark-shopify-theme
   - Arcline (performance gear, fit quiz and surface slider): https://saadconsulting.tech/projects/arcline-shopify-theme
   - Pith (playful drinks brand, slice game and scroll mascot): https://saadconsulting.tech/projects/pith-shopify-theme
+
+## Skills from private company work (no public links)
+- AI: retrieval-augmented (RAG) chatbot with embeddings, pgvector retrieval, guardrails and fact-checking; LoRA and QLoRA fine-tuning experiments; Hugging Face Transformers; FastAPI
+- Laravel 12 production backend: OAuth2 (Passport), feature flags (Pennant), audit logging, queues, Redis, Stripe and Paymob payments, Telescope, Pulse and Sentry observability, Excel and PDF import/export
+- Front end: Next.js with Redux Saga, Material UI, Formik and Yup, right-to-left layouts
+- TypeScript services: Fastify, BullMQ, Prisma, Zod, Microsoft Graph
 
 ## Articles
 - SSRF-safe URL fetching in PHP: https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php
