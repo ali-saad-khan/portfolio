@@ -266,7 +266,8 @@ def build_case_study(p):
         npmb = f'<a href="{p["npm"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on npm</a>' if p.get("npm") else ""
         npmb = npmb or (f'<a href="{p["pypi"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View on PyPI</a>' if p.get("pypi") else "")
         apkb = f'<a href="{p["apk"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Download the Android APK</a>' if p.get("apk") else ""
-        actions = f'<div class="hero-actions">{apkb}{npmb}{demo}<a href="{p["repo"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a><a href="/contact" class="btn btn-secondary">Start a Project</a></div>'
+        listb = f'<a href="{p["listing"]}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Listed in the MCP directory</a>' if p.get("listing") else ""
+        actions = f'<div class="hero-actions">{apkb}{npmb}{demo}<a href="{p["repo"]}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a>{listb}<a href="/contact" class="btn btn-secondary">Start a Project</a></div>'
     else:
         actions = '<div class="hero-actions"><a href="/contact" class="btn btn-primary">Start a Project</a><a href="/projects" class="btn btn-secondary">All case studies</a></div>'
     facts = "".join(f'<div class="stat-card"><div class="stat-number" style="font-size:1.6rem">{e(a)}</div><div class="stat-label">{e(b)}</div></div>' for a, b in p["facts"])

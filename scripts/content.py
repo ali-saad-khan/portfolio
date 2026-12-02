@@ -580,7 +580,7 @@ PROJECTS = [
     dict(
         slug="versereel-poem-video-toolkit",
         cover="versereel", short="versereel (PyPI)", title="versereel: Poem Videos With Original Ambient Music, as a CLI, MCP Server and Claude Skill",
-        kind="open", repo=GITHUB + "/versereel", pypi="https://pypi.org/project/versereel/",
+        kind="open", repo=GITHUB + "/versereel", pypi="https://pypi.org/project/versereel/", listing="https://mcpservers.org/servers/ali-saad-khan/versereel",
         cat="Python / MCP / ffmpeg / Pillow / numpy",
         meta="Case study: versereel, an MIT-licensed Python package that turns poems into calm vertical videos with synthesised ambient music, right-to-left and Urdu Nastaliq support, an MCP server and a Claude Code skill.",
         lead="An open-source Python package I published to PyPI. It turns a poem or quote into a calm text-only vertical video (Shorts, Reels, TikTok) with an ambient music bed that is synthesised from scratch, so there is nothing to license. It handles Urdu Nastaliq and other right-to-left scripts, and ships as a CLI, a Python API, an MCP server and a Claude Code skill. It grew out of my own poetry Shorts channel, where the same code produced over a hundred videos.",
@@ -615,7 +615,7 @@ PROJECTS = [
         proves=["Designing and publishing a Python package and MCP server end to end", "Audio synthesis and ffmpeg pipeline work", "Right-to-left and Urdu text rendering", "Turning a working internal script into a documented, tested open-source tool"],
         related=["n8n-automation-showcase", "scroll-buddy-npm-package"],
         services=["workflow-automation"],
-        note="MIT licensed. Install it with pip install versereel.",
+        note="MIT licensed. Install it with pip install versereel. It is listed in the Awesome MCP Servers directory (mcpservers.org) and on Glama.",
     ),
 
     dict(
