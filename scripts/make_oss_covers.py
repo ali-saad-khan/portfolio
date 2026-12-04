@@ -60,6 +60,28 @@ def oauth():
     img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets/images/covers/oauth-token-doctor.jpg"), quality=88)
 
 
+def shipcheck():
+    img, d = base()
+    x, y, w, h = 150, 80, 900, 450
+    rr(d, (x + 12, y + 12, x + w + 12, y + h + 12), 18, fill=INK)
+    rr(d, (x, y, x + w, y + h), 18, fill=(15, 31, 24), outline=INK, width=4)
+    for i, c in enumerate((RUST, AMBER, GREEN)):
+        d.ellipse([(x + 28 + i * 30) * S, (y + 24) * S, (x + 44 + i * 30) * S, (y + 40) * S], fill=c)
+    lines = [("$ mcp-ship-check versereel --live", (200, 210, 200)),
+             ("PASS  stdio initialize and tools/list succeed", (110, 220, 150)),
+             ("PASS  all four annotation hints on every tool", (110, 220, 150)),
+             ("WARN  every parameter is described", (240, 190, 90)),
+             ("      17/17 parameters have no description", (150, 160, 150)),
+             ("", (200, 210, 200)),
+             ("score 95/100 (grade A)   fix, re-run:  98/100", (110, 220, 150))]
+    for i, (t, c) in enumerate(lines):
+        d.text(((x + 34) * S, (y + 80 + i * 46) * S), t, font=font(23, mono=True), fill=c)
+    d.text((x * S, 560 * S), "mcp-ship-check  ·  is your MCP server ready to ship?", font=font(26, True), fill=INK)
+    d.text((x * S, 598 * S), "pip install mcp-ship-check", font=font(22, mono=True), fill=RUST)
+    img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets/images/covers/mcp-ship-check.jpg"), quality=88)
+
+
 versereel()
 oauth()
+shipcheck()
 print("covers written")

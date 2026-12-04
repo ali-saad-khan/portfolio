@@ -51,7 +51,7 @@ else:
     i = s.index('<section id="projects"'); j = s.index('<div class="projects-grid">', i) + len('<div class="projects-grid">') + 1
     s = s[:j] + jcard + s[j:]
 # oss-cards: versereel and oauth-token-doctor, first in the Featured Engineering Work grid
-for _slug, _tag in (("oauth-token-doctor-claude-skill", "otd-card"), ("versereel-poem-video-toolkit", "versereel-card")):
+for _slug, _tag in (("oauth-token-doctor-claude-skill", "otd-card"), ("versereel-poem-video-toolkit", "versereel-card"), ("mcp-ship-check-mcp-server", "shipcheck-card")):
     _p = next(p for p in PROJECTS if p["slug"] == _slug)
     _c = f"<!-- {_tag}:start -->\n" + project_card(_p) + f"\n<!-- {_tag}:end -->\n"
     if f"<!-- {_tag}:start -->" in s:

@@ -584,7 +584,7 @@ PROJECTS = [
         cat="Python / MCP / ffmpeg / Pillow / numpy",
         meta="Case study: versereel, an MIT-licensed Python package that turns poems into calm vertical videos with synthesised ambient music, right-to-left and Urdu Nastaliq support, an MCP server and a Claude Code skill.",
         lead="An open-source Python package I published to PyPI. It turns a poem or quote into a calm text-only vertical video (Shorts, Reels, TikTok) with an ambient music bed that is synthesised from scratch, so there is nothing to license. It handles Urdu Nastaliq and other right-to-left scripts, and ships as a CLI, a Python API, an MCP server and a Claude Code skill. It grew out of my own poetry Shorts channel, where the same code produced over a hundred videos.",
-        facts=[("10", "automated tests, CI on Python 3.10 and 3.12"), ("5", "MCP tools"), ("0", "GPUs or API keys needed"), ("1", "command to install: pip install versereel")],
+        facts=[("13", "automated tests, CI on Python 3.10 and 3.12"), ("5", "MCP tools"), ("0", "GPUs or API keys needed"), ("1", "command to install: pip install versereel")],
         media=[("/assets/images/versereel/three-videos.jpg", "Three vertical poem videos side by side: an Urdu couplet in Nastaliq, Emily Dickinson's Hope and Tagore's Gitanjali, text over a soft paper background", "Frames from three videos rendered by versereel: Urdu, Dickinson and Tagore")],
         challenge=[
             "Poetry Shorts are cheap to make but awkward to publish: stock music raises licensing questions, and most video tools mishandle right-to-left scripts, so Urdu letters arrive disconnected or reversed.",
@@ -603,7 +603,7 @@ PROJECTS = [
             "Extracted and rewrote the rendering and music code from scripts that had hard-coded paths, into a tested installable package.",
             "Replaced the background image dependency with a procedural paper and watercolour generator.",
             "Wrote a Wikisource fetcher that reads rendered HTML, because raw wikitext fails on transcluded pages, and fixed stanza and drop-cap handling after testing it on a real poem.",
-            "Added the CLI, the MCP server (compatible with both mcp 1.x and 2.x) and the skill, with 10 tests and CI.",
+            "Added the CLI, the MCP server (compatible with both mcp 1.x and 2.x) and the skill, with 13 tests and CI.",
             "Published to PyPI and verified a clean install in a fresh virtual environment.",
         ],
         tradeoffs=[
@@ -616,6 +616,45 @@ PROJECTS = [
         related=["n8n-automation-showcase", "scroll-buddy-npm-package"],
         services=["workflow-automation"],
         note="MIT licensed. Install it with pip install versereel. It is listed in the Awesome MCP Servers directory (mcpservers.org) and on Glama.",
+    ),
+
+    dict(
+        slug="mcp-ship-check-mcp-server",
+        cover="mcp-ship-check", short="mcp-ship-check (PyPI)", title="mcp-ship-check: A Pre-Flight Checker for MCP Servers, as a CLI, MCP Server and Claude Skill",
+        kind="open", repo=GITHUB + "/mcp-ship-check", pypi="https://pypi.org/project/mcp-ship-check/",
+        cat="Python / MCP / Developer tooling / CI",
+        meta="Case study: mcp-ship-check, an MIT-licensed, dependency-free Python tool that checks whether an MCP server is ready to publish: annotations, tests, packaging, secrets and a live stdio handshake.",
+        lead="An open-source checker I built after shipping my own MCP server and losing a day to avoidable problems: missing tool annotations, a directory build that could not start the server, no release, no test per tool. One command now reports what is wrong and how to fix it. It is a CLI with no dependencies, an MCP server and a Claude Code skill, and it checks itself in CI.",
+        facts=[("23", "checks, 6 of them live against the running server"), ("17", "automated tests, CI on Python 3.11 and 3.13"), ("0", "runtime dependencies for the CLI"), ("3", "MCP tools: check_repo, check_live, list_checks")],
+        media=[("/assets/images/mcp-ship-check/demo.gif", "Terminal recording: mcp-ship-check reports three warnings on versereel, then passes after the fix", "A real run on versereel: three findings, fixed in v0.1.3, score 95 to 98")],
+        challenge=[
+            "Most MCP servers listed in directories are abandoned or break on first run, and the reasons are mundane: missing tool annotations that some directories reject, a README that does not name the tools, a default build that cannot start the server, no test per tool.",
+            "I wanted the checklist from my own release as one command that works in CI, on a laptop and inside an AI assistant.",
+        ],
+        approach=[
+            ("Static checks that never run your code", "The scanner reads the repository with Python's ast module: it finds tool decorators, checks that all four annotation hints are explicit booleans, compares tool names against the README and the tests, and scans for key patterns. Documented placeholder keys are ignored, so it does not cry wolf."),
+            ("A live check with no SDK dependency", "An opt-in mode starts the server and speaks raw JSON-RPC over stdio: initialize, tools/list, then inspects the real tool list for descriptions, hints and parameter docs. It also catches stray print calls that corrupt the protocol. Because it is plain standard library, it works with any MCP SDK version."),
+            ("Fixes, not just failures", "Every warning carries a one-line fix, including the traps I hit: an extra that a default install does not get, an entry point missing from PATH, and a ready-to-paste build spec for Glama."),
+            ("Safe by design", "The MCP wrapper splits the tools: check_repo is read-only, check_live runs a command and is annotated destructive. A score from 0 to 100 and an exit code make it usable in CI."),
+            ("It checks itself", "CI runs the tool against its own MCP server on every push, which caught three of its own bugs before the first release."),
+        ],
+        stack=["Python (standard library)", "ast", "JSON-RPC over stdio", "MCP (stdio server)", "pytest", "GitHub Actions", "hatchling + PyPI"],
+        did=[
+            "Designed the check list from the real problems of my first release and wrote a phased plan before coding.",
+            "Built the scanner, the live stdio client, scoring, text, Markdown and JSON reports, and the CLI.",
+            "Wrote tests with a fake stdio server, so live-mode behaviour (noise on stdout, crashes, bad schemas) is covered without any SDK.",
+            "Ran it on my own versereel package, fixed what it found (v0.1.3) and recorded the before and after.",
+            "Published to PyPI, tagged a release and submitted the listing to the MCP directories.",
+        ],
+        tradeoffs=[
+            "Static tool discovery understands Python decorators and simple TypeScript calls. Tools registered other ways are only seen in live mode.",
+            "The checks are heuristics, not a security audit.",
+            "Live mode executes the server, so it should only be used on code you trust.",
+        ],
+        proves=["Shipping a developer tool end to end: design, tests, CI, PyPI, listings", "Working at the protocol level (MCP over stdio) instead of through an SDK", "Static analysis with Python's ast module", "Writing tools that are safe by default"],
+        related=["versereel-poem-video-toolkit", "oauth-token-doctor-claude-skill"],
+        services=["workflow-automation"],
+        note="MIT licensed. Install it with pip install mcp-ship-check.",
     ),
 
     dict(
@@ -648,7 +687,7 @@ PROJECTS = [
             "Unverified apps in production still show a warning screen and have a 100 user lifetime cap, which is fine for a personal tool.",
         ],
         proves=["Debugging an unclear production auth failure to its root cause", "Turning a fix into reusable documentation and tooling", "Careful handling of secrets in diagnostic tools"],
-        related=["versereel-poem-video-toolkit", "n8n-automation-showcase"],
+        related=["versereel-poem-video-toolkit", "mcp-ship-check-mcp-server"],
         services=["production-debugging", "workflow-automation"],
         note="MIT licensed. It is a Claude Code skill: copy the skill folder from the repository into your skills directory.",
     ),
