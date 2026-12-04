@@ -217,6 +217,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://saadconsulting.tech/projects/quote-vetter-mcp-server</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://saadconsulting.tech/projects/mcp-ship-check-mcp-server</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>

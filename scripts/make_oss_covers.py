@@ -81,7 +81,29 @@ def shipcheck():
     img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets/images/covers/mcp-ship-check.jpg"), quality=88)
 
 
+def quotevetter():
+    img, d = base()
+    x, y, w, h = 150, 80, 900, 450
+    rr(d, (x + 12, y + 12, x + w + 12, y + h + 12), 18, fill=INK)
+    rr(d, (x, y, x + w, y + h), 18, fill=(15, 31, 24), outline=INK, width=4)
+    for i, c in enumerate((RUST, AMBER, GREEN)):
+        d.ellipse([(x + 28 + i * 30) * S, (y + 24) * S, (x + 44 + i * 30) * S, (y + 40) * S], fill=c)
+    lines = [("$ quote-vetter \"Be the change you wish...\"", (200, 210, 200)),
+             ("AVOID   misattributed: credited to Gandhi", (240, 110, 90)),
+             ("         no record he said it", (150, 160, 150)),
+             ("", (200, 210, 200)),
+             ("$ quote-vetter \"Hope is the thing...\"", (200, 210, 200)),
+             ("SAFE    public domain, source checked", (110, 220, 150)),
+             ("credit: Emily Dickinson (1830-1886)", (150, 160, 150))]
+    for i, (t, c) in enumerate(lines):
+        d.text(((x + 34) * S, (y + 70 + i * 46) * S), t, font=font(23, mono=True), fill=c)
+    d.text((x * S, 560 * S), "quote-vetter  ·  is the quote real, and free to use?", font=font(26, True), fill=INK)
+    d.text((x * S, 598 * S), "pip install quote-vetter", font=font(22, mono=True), fill=RUST)
+    img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets/images/covers/quote-vetter.jpg"), quality=88)
+
+
 versereel()
 oauth()
 shipcheck()
+quotevetter()
 print("covers written")
