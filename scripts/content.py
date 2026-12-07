@@ -700,7 +700,7 @@ PROJECTS = [
         cat="Python / MCP / Developer tooling / CI",
         meta="Case study: mcp-ship-check, an MIT-licensed, dependency-free Python tool that checks whether an MCP server is ready to publish: annotations, tests, packaging, secrets and a live stdio handshake.",
         lead="An open-source checker I built after shipping my own MCP server and losing a day to avoidable problems: missing tool annotations, a directory build that could not start the server, no release, no test per tool. One command now reports what is wrong and how to fix it. It is a CLI with no dependencies, an MCP server and a Claude Code skill, and it checks itself in CI.",
-        facts=[("23", "checks, 6 of them live against the running server"), ("17", "automated tests, CI on Python 3.11 and 3.13"), ("0", "runtime dependencies for the CLI"), ("3", "MCP tools: check_repo, check_live, list_checks")],
+        facts=[("23", "checks, 6 of them live against the running server"), ("25", "automated tests, CI on Python 3.11 and 3.13"), ("0", "runtime dependencies for the CLI"), ("3", "MCP tools: check_repo, check_live, list_checks")],
         media=[("/assets/images/mcp-ship-check/demo.gif", "Terminal recording: mcp-ship-check reports three warnings on versereel, then passes after the fix", "A real run on versereel: three findings, fixed in v0.1.3, score 95 to 98")],
         challenge=[
             "Most MCP servers listed in directories are abandoned or break on first run, and the reasons are mundane: missing tool annotations that some directories reject, a README that does not name the tools, a default build that cannot start the server, no test per tool.",
@@ -712,6 +712,7 @@ PROJECTS = [
             ("Fixes, not just failures", "Every warning carries a one-line fix, including the traps I hit: an extra that a default install does not get, an entry point missing from PATH, and a ready-to-paste build spec for Glama."),
             ("Safe by design", "The MCP wrapper splits the tools: check_repo is read-only, check_live runs a command and is annotated destructive. A score from 0 to 100 and an exit code make it usable in CI."),
             ("It checks itself", "CI runs the tool against its own MCP server on every push, which caught three of its own bugs before the first release."),
+            ("A GitHub Action, tested for real", "Version 0.2 adds a composite GitHub Action: one workflow step puts the report on every pull request as a single comment that updates in place, with a minimum-score gate. Its scripts are tested with a fake gh (create, update in place, skip for forks), a test proves action inputs are never run as shell code, and it was verified end to end on a real pull request. The first CI run failed because the package index lagged a minute behind the release, so the install step now retries."),
         ],
         stack=["Python (standard library)", "ast", "JSON-RPC over stdio", "MCP (stdio server)", "pytest", "GitHub Actions", "hatchling + PyPI"],
         did=[
@@ -720,6 +721,7 @@ PROJECTS = [
             "Wrote tests with a fake stdio server, so live-mode behaviour (noise on stdout, crashes, bad schemas) is covered without any SDK.",
             "Ran it on my own versereel package, fixed what it found (v0.1.3) and recorded the before and after.",
             "Published to PyPI, tagged a release and submitted the listing to the MCP directories.",
+            "Built the 0.2 GitHub Action, proved it on a throwaway pull request, and now run it on my other three repositories.",
         ],
         tradeoffs=[
             "Static tool discovery understands Python decorators and simple TypeScript calls. Tools registered other ways are only seen in live mode.",
