@@ -63,7 +63,7 @@
           <div class="page-hero-text">
             <span class="section-tag">// PROJECTS &amp; CASE STUDIES</span>
             <h1 class="page-title">Full Stack Case Studies: React, Laravel &amp; E-commerce</h1>
-            <p class="page-lead">Open-source builds you can read line by line (React, Next.js, Laravel and n8n), five original Shopify storefronts, and production work delivered at Technyx. Each case study explains the problem, the decisions and the result.</p>
+            <p class="page-lead">Five free MCP servers and Claude Code skills on PyPI and GitHub, open-source builds you can read line by line (React, Next.js, Laravel and n8n), five original Shopify storefronts, and production work delivered at Technyx. Each case study explains the problem, the decisions and the result.</p>
             
             
           </div>
@@ -72,6 +72,87 @@
       </div>
     </section>
     <section class="section tight">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag">// MCP SERVERS &amp; CLAUDE SKILLS</span><h2 class="section-title">Free tools for AI developers and creators</h2><p class="section-subtitle">Five MIT-licensed tools I built and ship on PyPI: a checker for MCP servers, a YouTube upload linter, a quote and public-domain vetter, a poem-video generator and a Google OAuth fixer. Each has tests, CI and a case study, and I fixed the bugs that testing them on real data exposed. <a href="https://github.com/ali-saad-khan">See them on GitHub</a>.</p></div>
+        <div class="projects-grid"><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/mcp-ship-check-mcp-server" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/mcp-ship-check.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Python / MCP / Developer tooling / CI</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/mcp-ship-check-mcp-server">mcp-ship-check: A Pre-Flight Checker for MCP Servers, as a CLI, MCP Server and Claude Skill</a></h3>
+    <p class="project-description">An open-source checker I built after shipping my own MCP server and losing a day to avoidable problems: missing tool annotations, a directory build that could not start the server, no release, no test per tool. One command now reports what is wrong and how to fix it. It is a CLI with no dependencies, an MCP server and a Claude Code skill, and it checks itself in CI.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/mcp-ship-check-mcp-server" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/mcp-ship-check" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    <a href="https://pypi.org/project/mcp-ship-check/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>
+    
+    
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/yt-preflight-youtube-upload-linter" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/yt-preflight.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Python / ffmpeg / MCP / Creator tooling</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight: A Pre-Upload Linter for YouTube Videos and Shorts, as a CLI, MCP Server and Claude Skill</a></h3>
+    <p class="project-description">An open-source linter I built for my own Shorts channel. Before an upload it checks the video file (length, vertical 9:16, resolution, loudness and true peak) and the metadata (title, description, tags, the made-for-kids and synthetic-content flags, scheduling), and it can check a whole upload queue at once. It is a CLI with no dependencies, an MCP server and a Claude Code skill.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/yt-preflight-youtube-upload-linter" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/yt-preflight" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    <a href="https://pypi.org/project/yt-preflight/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>
+    
+    
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/quote-vetter-mcp-server" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/quote-vetter.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Python / MCP / Claude skill / Copyright-safe publishing</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/quote-vetter-mcp-server">quote-vetter: Check a Quote Is Real and Public Domain Before You Publish It</a></h3>
+    <p class="project-description">An open-source tool I built for my own quote and poetry Shorts. Before a quote goes into a video it answers three questions: is it public domain where I publish, did that person really say it, and what credit line should I add. It returns safe, review or avoid with every reason, as a CLI, an MCP server and a Claude Code skill, and it reads versereel poem specs directly.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/quote-vetter-mcp-server" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/quote-vetter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    <a href="https://pypi.org/project/quote-vetter/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>
+    
+    
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/versereel-poem-video-toolkit" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/versereel.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Python / MCP / ffmpeg / Pillow / numpy</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/versereel-poem-video-toolkit">versereel: Poem Videos With Original Ambient Music, as a CLI, MCP Server and Claude Skill</a></h3>
+    <p class="project-description">An open-source Python package I published to PyPI. It turns a poem or quote into a calm text-only vertical video (Shorts, Reels, TikTok) with an ambient music bed that is synthesised from scratch, so there is nothing to license. It handles Urdu Nastaliq and other right-to-left scripts, and ships as a CLI, a Python API, an MCP server and a Claude Code skill. It grew out of my own poetry Shorts channel, where the same code produced over a hundred videos.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/versereel-poem-video-toolkit" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/versereel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    <a href="https://pypi.org/project/versereel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>
+    
+    
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/oauth-token-doctor-claude-skill" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/oauth-token-doctor.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Claude Code skill / Python / Google OAuth</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/oauth-token-doctor-claude-skill">oauth-token-doctor: A Claude Code Skill for Google OAuth Tokens That Expire After 7 Days</a></h3>
+    <p class="project-description">A small open-source skill and script for a very common Google API headache: refresh tokens that die after about 7 days. The cause is an OAuth app left in Testing status. I hit it myself on a YouTube upload pipeline, fixed it, and turned the walk-through into a reusable skill.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/oauth-token-doctor-claude-skill" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/oauth-token-doctor" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    
+    
+    
+  </div>
+</article></div>
+      </div>
+    </section>
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header reveal"><span class="section-tag">// OPEN SOURCE</span><h2 class="section-title">Code you can audit</h2><p class="section-subtitle">Public repositories with tests and architecture docs.</p></div>
         <div class="projects-grid"><article class="project-card media-card reveal">
@@ -219,81 +300,6 @@
   <div class="project-bottom">
     <a href="/projects/taskflow-mobile-app" class="btn btn-primary btn-sm">Read case study</a>
     <a href="https://github.com/ali-saad-khan/taskflow-fullstack/tree/main/mobile" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
-    
-    
-    
-    
-  </div>
-</article><article class="project-card media-card reveal">
-  <a class="card-media" href="/projects/versereel-poem-video-toolkit" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/versereel.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
-  <div class="project-top">
-    <div class="project-meta"><span class="project-category">Python / MCP / ffmpeg / Pillow / numpy</span><span class="badge badge-green">Open Source</span></div>
-    <h3 class="project-title"><a href="/projects/versereel-poem-video-toolkit">versereel: Poem Videos With Original Ambient Music, as a CLI, MCP Server and Claude Skill</a></h3>
-    <p class="project-description">An open-source Python package I published to PyPI. It turns a poem or quote into a calm text-only vertical video (Shorts, Reels, TikTok) with an ambient music bed that is synthesised from scratch, so there is nothing to license. It handles Urdu Nastaliq and other right-to-left scripts, and ships as a CLI, a Python API, an MCP server and a Claude Code skill. It grew out of my own poetry Shorts channel, where the same code produced over a hundred videos.</p>
-  </div>
-  <div class="project-bottom">
-    <a href="/projects/versereel-poem-video-toolkit" class="btn btn-primary btn-sm">Read case study</a>
-    <a href="https://github.com/ali-saad-khan/versereel" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
-    
-    <a href="https://pypi.org/project/versereel/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>
-    
-    
-  </div>
-</article><article class="project-card media-card reveal">
-  <a class="card-media" href="/projects/yt-preflight-youtube-upload-linter" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/yt-preflight.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
-  <div class="project-top">
-    <div class="project-meta"><span class="project-category">Python / ffmpeg / MCP / Creator tooling</span><span class="badge badge-green">Open Source</span></div>
-    <h3 class="project-title"><a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight: A Pre-Upload Linter for YouTube Videos and Shorts, as a CLI, MCP Server and Claude Skill</a></h3>
-    <p class="project-description">An open-source linter I built for my own Shorts channel. Before an upload it checks the video file (length, vertical 9:16, resolution, loudness and true peak) and the metadata (title, description, tags, the made-for-kids and synthetic-content flags, scheduling), and it can check a whole upload queue at once. It is a CLI with no dependencies, an MCP server and a Claude Code skill.</p>
-  </div>
-  <div class="project-bottom">
-    <a href="/projects/yt-preflight-youtube-upload-linter" class="btn btn-primary btn-sm">Read case study</a>
-    <a href="https://github.com/ali-saad-khan/yt-preflight" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
-    
-    <a href="https://pypi.org/project/yt-preflight/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>
-    
-    
-  </div>
-</article><article class="project-card media-card reveal">
-  <a class="card-media" href="/projects/quote-vetter-mcp-server" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/quote-vetter.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
-  <div class="project-top">
-    <div class="project-meta"><span class="project-category">Python / MCP / Claude skill / Copyright-safe publishing</span><span class="badge badge-green">Open Source</span></div>
-    <h3 class="project-title"><a href="/projects/quote-vetter-mcp-server">quote-vetter: Check a Quote Is Real and Public Domain Before You Publish It</a></h3>
-    <p class="project-description">An open-source tool I built for my own quote and poetry Shorts. Before a quote goes into a video it answers three questions: is it public domain where I publish, did that person really say it, and what credit line should I add. It returns safe, review or avoid with every reason, as a CLI, an MCP server and a Claude Code skill, and it reads versereel poem specs directly.</p>
-  </div>
-  <div class="project-bottom">
-    <a href="/projects/quote-vetter-mcp-server" class="btn btn-primary btn-sm">Read case study</a>
-    <a href="https://github.com/ali-saad-khan/quote-vetter" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
-    
-    <a href="https://pypi.org/project/quote-vetter/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>
-    
-    
-  </div>
-</article><article class="project-card media-card reveal">
-  <a class="card-media" href="/projects/mcp-ship-check-mcp-server" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/mcp-ship-check.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
-  <div class="project-top">
-    <div class="project-meta"><span class="project-category">Python / MCP / Developer tooling / CI</span><span class="badge badge-green">Open Source</span></div>
-    <h3 class="project-title"><a href="/projects/mcp-ship-check-mcp-server">mcp-ship-check: A Pre-Flight Checker for MCP Servers, as a CLI, MCP Server and Claude Skill</a></h3>
-    <p class="project-description">An open-source checker I built after shipping my own MCP server and losing a day to avoidable problems: missing tool annotations, a directory build that could not start the server, no release, no test per tool. One command now reports what is wrong and how to fix it. It is a CLI with no dependencies, an MCP server and a Claude Code skill, and it checks itself in CI.</p>
-  </div>
-  <div class="project-bottom">
-    <a href="/projects/mcp-ship-check-mcp-server" class="btn btn-primary btn-sm">Read case study</a>
-    <a href="https://github.com/ali-saad-khan/mcp-ship-check" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
-    
-    <a href="https://pypi.org/project/mcp-ship-check/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">PyPI package</a>
-    
-    
-  </div>
-</article><article class="project-card media-card reveal">
-  <a class="card-media" href="/projects/oauth-token-doctor-claude-skill" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/oauth-token-doctor.jpg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
-  <div class="project-top">
-    <div class="project-meta"><span class="project-category">Claude Code skill / Python / Google OAuth</span><span class="badge badge-green">Open Source</span></div>
-    <h3 class="project-title"><a href="/projects/oauth-token-doctor-claude-skill">oauth-token-doctor: A Claude Code Skill for Google OAuth Tokens That Expire After 7 Days</a></h3>
-    <p class="project-description">A small open-source skill and script for a very common Google API headache: refresh tokens that die after about 7 days. The cause is an OAuth app left in Testing status. I hit it myself on a YouTube upload pipeline, fixed it, and turned the walk-through into a reusable skill.</p>
-  </div>
-  <div class="project-bottom">
-    <a href="/projects/oauth-token-doctor-claude-skill" class="btn btn-primary btn-sm">Read case study</a>
-    <a href="https://github.com/ali-saad-khan/oauth-token-doctor" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
     
     
     

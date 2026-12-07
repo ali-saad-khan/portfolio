@@ -374,14 +374,23 @@ def build_service(s):
 def build_projects_index():
     path = "/projects"
     items = [("Home", "/"), ("Projects", path)]
-    openp = "".join(project_card(p) for p in PROJECTS if p["kind"] == "open")
+    TOOLS = ["mcp-ship-check-mcp-server", "yt-preflight-youtube-upload-linter", "quote-vetter-mcp-server", "versereel-poem-video-toolkit", "oauth-token-doctor-claude-skill"]
+    by_slug = {p["slug"]: p for p in PROJECTS}
+    tools = "".join(project_card(by_slug[t]) for t in TOOLS if t in by_slug)
+    openp = "".join(project_card(p) for p in PROJECTS if p["kind"] == "open" and p["slug"] not in TOOLS)
     priv = "".join(project_card(p) for p in PROJECTS if p["kind"] not in ("open", "showcase"))
     shop = "".join(project_card(p) for p in PROJECTS if p["kind"] == "showcase")
     body = hero(items, "// PROJECTS & CASE STUDIES", "Full Stack Case Studies: React, Laravel & E-commerce",
-                "Open-source builds you can read line by line (React, Next.js, Laravel and n8n), five original Shopify storefronts, and production work delivered at Technyx. Each case study explains the problem, the decisions and the result.",
+                "Five free MCP servers and Claude Code skills on PyPI and GitHub, open-source builds you can read line by line (React, Next.js, Laravel and n8n), five original Shopify storefronts, and production work delivered at Technyx. Each case study explains the problem, the decisions and the result.",
                 None)
     body += f'''
     <section class="section tight">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag">// MCP SERVERS &amp; CLAUDE SKILLS</span><h2 class="section-title">Free tools for AI developers and creators</h2><p class="section-subtitle">Five MIT-licensed tools I built and ship on PyPI: a checker for MCP servers, a YouTube upload linter, a quote and public-domain vetter, a poem-video generator and a Google OAuth fixer. Each has tests, CI and a case study, and I fixed the bugs that testing them on real data exposed. <a href="https://github.com/ali-saad-khan">See them on GitHub</a>.</p></div>
+        <div class="projects-grid">{tools}</div>
+      </div>
+    </section>
+    <section class="section section-alt">
       <div class="container">
         <div class="section-header reveal"><span class="section-tag">// OPEN SOURCE</span><h2 class="section-title">Code you can audit</h2><p class="section-subtitle">Public repositories with tests and architecture docs.</p></div>
         <div class="projects-grid">{openp}</div>

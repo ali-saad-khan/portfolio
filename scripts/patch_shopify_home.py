@@ -59,6 +59,7 @@ for _slug, _tag in (("oauth-token-doctor-claude-skill", "otd-card"), ("versereel
     else:
         i = s.index('<section id="projects"'); j = s.index('<div class="projects-grid">', i) + len('<div class="projects-grid">') + 1
         s = s[:j] + _c + s[j:]
-s = s.replace("Two open-source builds you can read line by line, plus production work delivered at Technyx.", "Open-source builds and an npm package you can read line by line, plus production work delivered at Technyx.")
+s = s.replace("Two open-source builds you can read line by line, plus production work delivered at Technyx.", "Five free MCP servers and Claude skills on PyPI, an npm package and open-source builds you can read line by line, plus production work delivered at Technyx.")
+s = s.replace("Open-source builds and an npm package you can read line by line, a private Laravel platform with 610 passing tests, plus production work delivered at Technyx.", "Five free MCP servers and Claude skills on PyPI, plus open-source builds and an npm package you can read line by line, a private Laravel platform with 610 passing tests, and production work delivered at Technyx.")
 open(ROOT + "/index.html", "w").write(s)
 print("index.html updated")
