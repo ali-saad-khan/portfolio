@@ -619,6 +619,43 @@ PROJECTS = [
     ),
 
     dict(
+        slug="yt-preflight-youtube-upload-linter",
+        cover="yt-preflight", short="yt-preflight (PyPI)", title="yt-preflight: A Pre-Upload Linter for YouTube Videos and Shorts, as a CLI, MCP Server and Claude Skill",
+        kind="open", repo=GITHUB + "/yt-preflight", pypi="https://pypi.org/project/yt-preflight/",
+        cat="Python / ffmpeg / MCP / Creator tooling",
+        meta="Case study: yt-preflight, an MIT-licensed, dependency-free Python tool that lints a YouTube video file and its metadata before upload: length, 9:16, loudness, title and tag limits, kids and synthetic flags, scheduling.",
+        lead="An open-source linter I built for my own Shorts channel. Before an upload it checks the video file (length, vertical 9:16, resolution, loudness and true peak) and the metadata (title, description, tags, the made-for-kids and synthetic-content flags, scheduling), and it can check a whole upload queue at once. It is a CLI with no dependencies, an MCP server and a Claude Code skill.",
+        facts=[("21", "checks across the file, the metadata and the batch"), ("18", "automated tests, CI on Python 3.10 and 3.13, using real ffmpeg clips"), ("0", "runtime dependencies for the CLI"), ("3", "read-only MCP tools: check_video, check_metadata, check_queue")],
+        challenge=[
+            "A small channel cannot afford avoidable problems, and the checks are tedious to do by hand for every upload: is it vertical, is the audio too hot, is the title too long, did I set the kids and synthetic-content flags, is the publish time valid.",
+            "I wanted the same checks to run over a whole queue of scheduled videos in one go, from a script, from CI or from an AI assistant.",
+        ],
+        approach=[
+            ("Rules in one table", "Every limit lives in a single file with the month it was last checked, because YouTube's limits change. The output says plainly that these are heuristics and that a pass is not a guarantee."),
+            ("Real measurements, not guesses", "File checks use ffprobe for the facts and ffmpeg's EBU R128 filter for integrated loudness and true peak. If ffmpeg is missing, those checks are skipped with a notice instead of failing."),
+            ("Tested with generated clips", "The video tests create tiny clips with ffmpeg inside the tests (landscape, too long, silent, deliberately hot audio), so the file checks are tested on real files and still run in CI."),
+            ("Batch mode that understands a queue", "It skips deleted items, treats already-uploaded items correctly, flags duplicate titles and summarises the most common findings across the batch."),
+            ("It tested itself on real data", "Running it on my own queue found a batch of voice-over Shorts that peaked at 0 dBFS because a loudness step had been switched off in the builder (now fixed with a final limiter), Shorts with no tags, and many over-long titles. It also exposed two mistakes in the checker itself, which I fixed: it flagged published videos for a past publish time, and a deleted item for a missing thumbnail."),
+        ],
+        stack=["Python (standard library)", "ffprobe and ffmpeg (EBU R128)", "MCP (stdio server)", "pytest", "GitHub Actions", "hatchling + PyPI"],
+        did=[
+            "Wrote the plan and the honesty limits first, then built metadata checks, video checks, batch mode, the CLI, the MCP server and the skill in phases.",
+            "Ran it over my real upload queue, separated true findings from checker mistakes, and fixed both sides.",
+            "Fixed the root cause in my own video builder and verified the limiter with a test signal.",
+            "Ran my mcp-ship-check against it in CI, published to PyPI and tagged a release.",
+        ],
+        tradeoffs=[
+            "The limits are heuristics from YouTube's published rules and will drift; they are centralised so they are easy to update.",
+            "It cannot detect copyrighted audio or footage, reused-content problems or monetisation eligibility, and it does not talk to YouTube.",
+            "Loudness decodes the whole file, so very long videos take a while.",
+        ],
+        proves=["Building a practical tool from my own recurring chore", "Working with ffprobe and ffmpeg audio analysis", "Testing media code with generated fixtures", "Validating a tool against real production data and fixing both the data and the tool"],
+        related=["quote-vetter-mcp-server", "mcp-ship-check-mcp-server"],
+        services=["workflow-automation"],
+        note="MIT licensed. Install it with pip install yt-preflight. Heuristics only, not a policy guarantee.",
+    ),
+
+    dict(
         slug="quote-vetter-mcp-server",
         cover="quote-vetter", short="quote-vetter (PyPI)", title="quote-vetter: Check a Quote Is Real and Public Domain Before You Publish It",
         kind="open", repo=GITHUB + "/quote-vetter", pypi="https://pypi.org/project/quote-vetter/",
@@ -651,7 +688,7 @@ PROJECTS = [
             "It is a screen, not legal advice: copyright terms vary by country and by work.",
         ],
         proves=["Designing a tool whose output must not overclaim", "Rights and attribution thinking for content creators", "Testing network code without the network", "Shipping a Python package, MCP server and skill end to end"],
-        related=["versereel-poem-video-toolkit", "mcp-ship-check-mcp-server"],
+        related=["versereel-poem-video-toolkit", "yt-preflight-youtube-upload-linter"],
         services=["workflow-automation"],
         note="MIT licensed. Install it with pip install quote-vetter. This is a screening tool, not legal advice.",
     ),

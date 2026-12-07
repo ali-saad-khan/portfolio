@@ -102,8 +102,30 @@ def quotevetter():
     img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets/images/covers/quote-vetter.jpg"), quality=88)
 
 
+def ytpreflight():
+    img, d = base()
+    x, y, w, h = 150, 80, 900, 450
+    rr(d, (x + 12, y + 12, x + w + 12, y + h + 12), 18, fill=INK)
+    rr(d, (x, y, x + w, y + h), 18, fill=(15, 31, 24), outline=INK, width=4)
+    for i, c in enumerate((RUST, AMBER, GREEN)):
+        d.ellipse([(x + 28 + i * 30) * S, (y + 24) * S, (x + 44 + i * 30) * S, (y + 40) * S], fill=c)
+    lines = [("$ yt-preflight --queue queue.json", (200, 210, 200)),
+             ("PASS  vertical 1080x1920, 53 s", (110, 220, 150)),
+             ("PASS  title, tags, flags set", (110, 220, 150)),
+             ("WARN  loudness: -14.4 LUFS, peak +0.1 dBTP", (240, 190, 90)),
+             ("WARN  title 81 chars, search cuts at ~70", (240, 190, 90)),
+             ("WARN  no tags set", (240, 190, 90)),
+             ("FAIL  landscape clip, Shorts must be vertical", (240, 110, 90))]
+    for i, (t, c) in enumerate(lines):
+        d.text(((x + 34) * S, (y + 62 + i * 42) * S), t, font=font(22, mono=True), fill=c)
+    d.text((x * S, 560 * S), "yt-preflight  ·  lint a YouTube upload before it goes out", font=font(26, True), fill=INK)
+    d.text((x * S, 598 * S), "pip install yt-preflight", font=font(22, mono=True), fill=RUST)
+    img.resize((W, H), Image.LANCZOS).save(os.path.join(ROOT, "assets/images/covers/yt-preflight.jpg"), quality=88)
+
+
 versereel()
 oauth()
 shipcheck()
 quotevetter()
+ytpreflight()
 print("covers written")
