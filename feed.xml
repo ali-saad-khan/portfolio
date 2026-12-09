@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Saad Ali Khan: Engineering Blog</title>
+  <link>https://saadconsulting.tech/blog</link>
+  <atom:link href="https://saadconsulting.tech/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Original articles on Laravel, Symfony, React, payments, APIs and security.</description>
+  <language>en</language>
+  <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP</title>
+    <link>https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php</guid>
+    <pubDate>Wed, 25 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Security</category>
+    <description>Fetching user-supplied URLs is an SSRF risk. Allow only public IPs, re-check every redirect and pin the resolved address with CURLOPT_RESOLVE.</description>
+  </item>
+  <item>
+    <title>One Send Gate: Making Automated Email Safe by Design in Laravel</title>
+    <link>https://saadconsulting.tech/blog/single-send-gate-automated-email</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/single-send-gate-automated-email</guid>
+    <pubDate>Wed, 25 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Architecture</category>
+    <description>Put every rule that can stop an email in one SendGate class, collect all reasons, default to dry-run and add a kill switch, and automated email stays safe.</description>
+  </item>
+  <item>
+    <title>A Symfony State Machine and SLA Clock for Helpdesk Tickets</title>
+    <link>https://saadconsulting.tech/blog/symfony-workflow-state-machine-sla-helpdesk</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/symfony-workflow-state-machine-sla-helpdesk</guid>
+    <pubDate>Wed, 25 Nov 2026 08:00:00 +0000</pubDate>
+    <category>Symfony</category>
+    <description>Model ticket status as a Symfony state machine, guard access with a Voter and run an SLA checker that notifies once. Code from the DevDesk helpdesk.</description>
+  </item>
+  <item>
+    <title>Optimistic UI in React With Rollback (Against a Laravel API)</title>
+    <link>https://saadconsulting.tech/blog/optimistic-ui-react-rollback-laravel</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/optimistic-ui-react-rollback-laravel</guid>
+    <pubDate>Fri, 30 Oct 2026 08:00:00 +0000</pubDate>
+    <category>React</category>
+    <description>Make a React Kanban board feel instant: apply changes optimistically with a reducer, keep a snapshot and roll back when the Laravel API rejects the request.</description>
+  </item>
+  <item>
+    <title>Keeping Kanban Card Positions Consistent in Laravel</title>
+    <link>https://saadconsulting.tech/blog/kanban-ordering-laravel-transactions</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/kanban-ordering-laravel-transactions</guid>
+    <pubDate>Fri, 30 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Laravel</category>
+    <description>How to reorder cards across columns in Laravel without gaps or duplicates: a TaskOrdering service, contiguous positions, a database transaction and a rollback test.</description>
+  </item>
+  <item>
+    <title>Building an Accessible, Sortable Data Table in React</title>
+    <link>https://saadconsulting.tech/blog/accessible-sortable-table-react</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/accessible-sortable-table-react</guid>
+    <pubDate>Fri, 30 Oct 2026 08:00:00 +0000</pubDate>
+    <category>React</category>
+    <description>Make a React data table usable with a keyboard and a screen reader: real table markup, aria-sort on headers, labelled filters, live-region counts and a chart text alternative.</description>
+  </item>
+  <item>
+    <title>One Typed API Interface, Two Adapters: Developing React Against a Mock or Laravel</title>
+    <link>https://saadconsulting.tech/blog/react-api-adapters-mock-laravel</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/react-api-adapters-mock-laravel</guid>
+    <pubDate>Fri, 30 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Architecture</category>
+    <description>Define a single TypeScript Api interface with an HTTP adapter for Laravel and an in-memory mock, run one contract test suite against both, and ship a static demo.</description>
+  </item>
+  <item>
+    <title>How to Handle Payment Webhooks in Laravel Without Double-Processing</title>
+    <link>https://saadconsulting.tech/blog/idempotent-payment-webhooks-laravel</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/idempotent-payment-webhooks-laravel</guid>
+    <pubDate>Tue, 13 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Payments</category>
+    <description>Payment gateways retry webhooks, so handlers must be idempotent. Verify signatures, store event IDs under a unique index and process inside one transaction.</description>
+  </item>
+  <item>
+    <title>Designing a Wallet Ledger in MySQL and Laravel: Integers, Transactions and Locks</title>
+    <link>https://saadconsulting.tech/blog/wallet-ledger-design-mysql-laravel</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/wallet-ledger-design-mysql-laravel</guid>
+    <pubDate>Tue, 13 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Database</category>
+    <description>How to design a safe wallet ledger: store money as integers, write append-only entries, lock rows inside transactions and reconcile balances with tests.</description>
+  </item>
+  <item>
+    <title>A Practical Checklist for Designing a Laravel REST API</title>
+    <link>https://saadconsulting.tech/blog/laravel-rest-api-design-checklist</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/laravel-rest-api-design-checklist</guid>
+    <pubDate>Tue, 13 Oct 2026 08:00:00 +0000</pubDate>
+    <category>APIs</category>
+    <description>A practical Laravel REST API checklist: versioning, validation, consistent errors, pagination, rate limiting, authentication, idempotency and tests.</description>
+  </item>
+  <item>
+    <title>How to Find and Fix N+1 Queries in Laravel</title>
+    <link>https://saadconsulting.tech/blog/fix-n-plus-one-queries-laravel</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/fix-n-plus-one-queries-laravel</guid>
+    <pubDate>Tue, 13 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Performance</category>
+    <description>N+1 queries silently slow Laravel apps. Learn how to spot them, fix them with eager loading and withCount, and block them in development.</description>
+  </item>
+  <item>
+    <title>How to Hire a Freelance Laravel Developer: What to Check Before You Commit</title>
+    <link>https://saadconsulting.tech/blog/how-to-hire-a-laravel-developer</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/how-to-hire-a-laravel-developer</guid>
+    <pubDate>Tue, 13 Oct 2026 08:00:00 +0000</pubDate>
+    <category>Hiring</category>
+    <description>Hiring a freelance Laravel developer? Check for real code, tests, payment and security experience, clear communication and a sensible scope before you start.</description>
+  </item>
+</channel>
+</rss>

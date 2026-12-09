@@ -38,6 +38,16 @@
 - TypeScript services: Fastify, BullMQ, Prisma, Zod, Microsoft Graph
 
 ## Articles
+All articles, also available as RSS: https://saadconsulting.tech/feed.xml
+- Idempotent payment webhooks in Laravel: https://saadconsulting.tech/blog/idempotent-payment-webhooks-laravel
+- Wallet ledger design in MySQL and Laravel: https://saadconsulting.tech/blog/wallet-ledger-design-mysql-laravel
+- Laravel REST API design checklist: https://saadconsulting.tech/blog/laravel-rest-api-design-checklist
+- Fixing N+1 queries in Laravel: https://saadconsulting.tech/blog/fix-n-plus-one-queries-laravel
+- How to hire a freelance Laravel developer: https://saadconsulting.tech/blog/how-to-hire-a-laravel-developer
+- Optimistic UI in React with rollback against a Laravel API: https://saadconsulting.tech/blog/optimistic-ui-react-rollback-laravel
+- Kanban ordering with Laravel transactions: https://saadconsulting.tech/blog/kanban-ordering-laravel-transactions
+- Accessible sortable table in React: https://saadconsulting.tech/blog/accessible-sortable-table-react
+- React API adapters that mock a Laravel backend: https://saadconsulting.tech/blog/react-api-adapters-mock-laravel
 - SSRF-safe URL fetching in PHP: https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php
 - One send gate for automated email in Laravel: https://saadconsulting.tech/blog/single-send-gate-automated-email
 - Symfony state machine and SLA clock for helpdesk tickets: https://saadconsulting.tech/blog/symfony-workflow-state-machine-sla-helpdesk

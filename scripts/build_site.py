@@ -9,11 +9,20 @@ import certs as C
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-TODAY = "2026-11-25"
+TODAY = "2026-12-09"
 OLD = "2026-11-03"  # pages untouched since the November redesign keep this lastmod
 PMAP = {p["slug"]: p for p in PROJECTS}
 SMAP = {s["slug"]: s for s in SERVICES}
 BRAND = "Saad Ali Khan"
+# Real first-publish dates (from git history). dateModified for posts is TODAY, the last SEO pass.
+POST_DATES = {
+    "idempotent-payment-webhooks-laravel": "2026-10-13", "wallet-ledger-design-mysql-laravel": "2026-10-13",
+    "laravel-rest-api-design-checklist": "2026-10-13", "fix-n-plus-one-queries-laravel": "2026-10-13",
+    "how-to-hire-a-laravel-developer": "2026-10-13", "optimistic-ui-react-rollback-laravel": "2026-10-30",
+    "kanban-ordering-laravel-transactions": "2026-10-30", "accessible-sortable-table-react": "2026-10-30",
+    "react-api-adapters-mock-laravel": "2026-10-30", "ssrf-safe-url-fetching-php": "2026-11-25",
+    "single-send-gate-automated-email": "2026-11-25", "symfony-workflow-state-machine-sla-helpdesk": "2026-11-25",
+}
 
 
 def e(s):
@@ -76,7 +85,7 @@ SEO_TITLE = {
 }
 
 
-def page(path, title, desc, body, active, schema=(), og=None, robots=None):
+def page(path, title, desc, body, active, schema=(), og=None, robots=None, og_type="website", extra_meta=""):
     og_img = f"{SITE}/assets/images/og/{og}.png" if og else f"{SITE}/assets/images/og-image.png"
     url = SITE + path
     title = SEO_TITLE.get(path, title)
@@ -101,9 +110,10 @@ def page(path, title, desc, body, active, schema=(), og=None, robots=None):
   <link rel="alternate" hreflang="en" href="{url}">
   <link rel="alternate" hreflang="x-default" href="{url}">
   <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Saad Ali Khan: Engineering Blog" href="/feed.xml">
   <link rel="me" href="https://github.com/ali-saad-khan">
   <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="{og_type}">{extra_meta}
   <meta property="og:site_name" content="{BRAND}">
   <meta property="og:title" content="{e(full)}">
   <meta property="og:description" content="{e(desc)}">
@@ -666,6 +676,11 @@ def build_contact():
                       body, "Contact", schema, og="contact")
 
 
+def _month(d):
+    y, m, _ = d.split("-")
+    return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][int(m) - 1] + " " + y
+
+
 def post_card(b):
     return f'''<article class="project-card media-card reveal">
   <a class="card-media" href="/blog/{b["slug"]}" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/{b["cover"]}.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
@@ -702,7 +717,7 @@ def build_post(b):
     items = [("Home", "/"), ("Blog", "/blog"), (b["tag"], path)]
     items[2] = (b["title"], path)
     body = hero(items[:2] + [(b["tag"] + " article", path)], "// " + b["tag"].upper(), b["title"], b["lead"], b["cover"], b["title"],
-                "", meta_chips=(f"{b['read']} min read", "By Saad Ali Khan", "Nov 2026" if b.get("date") else "Oct 2026"))
+                "", meta_chips=(f"{b['read']} min read", "By Saad Ali Khan", _month(POST_DATES[b["slug"]])))
     svc, case = SMAP[b["related_service"]], PMAP[b["related_case"]]
     others = "".join(f'<li><a href="/blog/{o["slug"]}">{e(o["title"])}</a></li>' for o in POSTS if o["slug"] != b["slug"])
     body += f'''
@@ -723,10 +738,14 @@ def build_post(b):
     img = f"{SITE}/assets/images/og/blog-{b['slug']}.png"
     schema = [crumbs(items),
               {"@context": "https://schema.org", "@type": "BlogPosting", "headline": b["title"], "description": b["meta"],
-               "url": SITE + path, "mainEntityOfPage": SITE + path, "image": img, "inLanguage": "en",
-               "datePublished": b.get("date", OLD), "dateModified": b.get("date", OLD), "author": PERSON, "publisher": {"@id": SITE + "/#person"},
+               "url": SITE + path, "mainEntityOfPage": SITE + path, "image": {"@type": "ImageObject", "url": img, "width": 1200, "height": 630}, "inLanguage": "en",
+               "datePublished": POST_DATES[b["slug"]], "dateModified": TODAY, "articleSection": b["tag"],
+               "wordCount": len(plain(b["body"]).split()), "keywords": ", ".join([b["tag"], "Laravel" if "laravel" in b["slug"] else "PHP", "Saad Ali Khan"]),
+               "author": PERSON, "publisher": {"@id": SITE + "/#person"},
                "copyrightHolder": {"@id": SITE + "/#person"}, "copyrightYear": 2026, "isPartOf": {"@type": "Blog", "url": SITE + "/blog"}}]
-    return path, page(path, b["title"], b["meta"], body, "Blog", schema, og="blog-" + b["slug"])
+    art = (f'\n  <meta property="article:published_time" content="{POST_DATES[b["slug"]]}">\n  <meta property="article:modified_time" content="{TODAY}">'
+           f'\n  <meta property="article:author" content="{SITE}/about">\n  <meta property="article:section" content="{e(b["tag"])}">')
+    return path, page(path, b["title"], b["meta"], body, "Blog", schema, og="blog-" + b["slug"], og_type="article", extra_meta=art)
 
 
 # ---------------------------------------------------------------- output
@@ -744,8 +763,35 @@ FRESH = {"/blog/ssrf-safe-url-fetching-php", "/blog/single-send-gate-automated-e
 
 def sitemap(paths):
     prio = {"/": "1.0", "/about": "0.8", "/projects": "0.9", "/shopify": "0.9", "/services": "0.9", "/contact": "0.7", "/blog": "0.8", "/certifications": "0.9"}
-    rows = "".join(f"  <url>\n    <loc>{SITE}{p if p != '/' else '/'}</loc>\n    <lastmod>{TODAY if p in FRESH or p in ("/", "/about", "/projects", "/blog") else OLD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio.get(p, '0.8')}</priority>\n  </url>\n" for p in paths)
+    rows = "".join(f"  <url>\n    <loc>{SITE}{p if p != '/' else '/'}</loc>\n    <lastmod>{TODAY if p in FRESH or p in ("/", "/about", "/projects", "/blog") or p.startswith("/blog/") else OLD}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>{prio.get(p, '0.8')}</priority>\n  </url>\n" for p in paths)
     return f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.w3.org/2000/svg">\n'.replace("http://www.w3.org/2000/svg", "http://www.sitemaps.org/schemas/sitemap/0.9") + rows + "</urlset>\n"
+
+
+def feed():
+    import email.utils, datetime
+    def rfc(d):
+        return email.utils.format_datetime(datetime.datetime.fromisoformat(d + "T08:00:00+00:00"))
+    items = "".join(f"""  <item>
+    <title>{e(b["title"])}</title>
+    <link>{SITE}/blog/{b["slug"]}</link>
+    <guid isPermaLink="true">{SITE}/blog/{b["slug"]}</guid>
+    <pubDate>{rfc(POST_DATES[b["slug"]])}</pubDate>
+    <category>{e(b["tag"])}</category>
+    <description>{e(b["meta"])}</description>
+  </item>
+""" for b in sorted(POSTS, key=lambda b: POST_DATES[b["slug"]], reverse=True))
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>Saad Ali Khan: Engineering Blog</title>
+  <link>{SITE}/blog</link>
+  <atom:link href="{SITE}/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>Original articles on Laravel, Symfony, React, payments, APIs and security.</description>
+  <language>en</language>
+  <lastBuildDate>{rfc(TODAY)}</lastBuildDate>
+{items}</channel>
+</rss>
+"""
 
 
 def render_og(slug, title, cover):
@@ -774,6 +820,8 @@ def main():
         write(path, content)
     with open(os.path.join(ROOT, "sitemap.xml"), "w") as fh:
         fh.write(sitemap(["/"] + [p for p, _ in pages]))
+    with open(os.path.join(ROOT, "feed.xml"), "w") as fh:
+        fh.write(feed())
     print("built", len(pages), "pages")
     if "--og" in sys.argv:
         jobs = [("certifications", f"{C.TOTAL} Verified AI, Claude Code & n8n Certifications", "certifications"), ("about", "About Saad Ali Khan", "about"), ("projects", "Projects & Case Studies", "fincore-ledger"),
