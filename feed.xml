@@ -8,6 +8,14 @@
   <language>en</language>
   <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0000</lastBuildDate>
   <item>
+    <title>Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite</title>
+    <link>https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook</guid>
+    <pubDate>Wed, 09 Dec 2026 08:00:00 +0000</pubDate>
+    <category>DevOps</category>
+    <description>A repeatable nginx, PHP-FPM and MySQL runbook for a Laravel app with an Angular admin on a small VPS, plus the env(), uploads, config cache and dump-import traps that break it.</description>
+  </item>
+  <item>
     <title>SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP</title>
     <link>https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php</link>
     <guid isPermaLink="true">https://saadconsulting.tech/blog/ssrf-safe-url-fetching-php</guid>

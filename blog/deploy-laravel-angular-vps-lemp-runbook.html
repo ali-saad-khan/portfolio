@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite</title>
+  <meta name="description" content="A repeatable nginx, PHP-FPM and MySQL runbook for a Laravel app with an Angular admin on a small VPS, plus the env(), uploads, config cache and dump-import.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Saad Ali Khan: Engineering Blog" href="/feed.xml">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-09">
+  <meta property="article:modified_time" content="2026-12-09">
+  <meta property="article:author" content="https://saadconsulting.tech/about">
+  <meta property="article:section" content="DevOps">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite">
+  <meta property="og:description" content="A repeatable nginx, PHP-FPM and MySQL runbook for a Laravel app with an Angular admin on a small VPS, plus the env(), uploads, config cache and dump-import.">
+  <meta property="og:url" content="https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/blog-deploy-laravel-angular-vps-lemp-runbook.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite">
+  <meta name="twitter:title" content="Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite">
+  <meta name="twitter:description" content="A repeatable nginx, PHP-FPM and MySQL runbook for a Laravel app with an Angular admin on a small VPS, plus the env(), uploads, config cache and dump-import.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/blog-deploy-laravel-angular-vps-lemp-runbook.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saadconsulting.tech/blog"}, {"@type": "ListItem", "position": 3, "name": "Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite", "item": "https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite", "description": "A repeatable nginx, PHP-FPM and MySQL runbook for a Laravel app with an Angular admin on a small VPS, plus the env(), uploads, config cache and dump-import traps that break it.", "url": "https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook", "mainEntityOfPage": "https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook", "image": {"@type": "ImageObject", "url": "https://saadconsulting.tech/assets/images/og/blog-deploy-laravel-angular-vps-lemp-runbook.png", "width": 1200, "height": 630}, "inLanguage": "en", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "articleSection": "DevOps", "wordCount": 1222, "keywords": "DevOps, Laravel, Saad Ali Khan", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "publisher": {"@id": "https://saadconsulting.tech/#person"}, "copyrightHolder": {"@id": "https://saadconsulting.tech/#person"}, "copyrightYear": 2026, "isPartOf": {"@type": "Blog", "url": "https://saadconsulting.tech/blog"}}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link">Services</a><a href="/projects" class="nav-link">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link active">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog">Blog</a><span class="sep">/</span><span aria-current="page">DevOps article</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// DEVOPS</span>
+            <h1 class="page-title">Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite</h1>
+            <p class="page-lead">A staging server does not need Kubernetes. A plain Ubuntu VPS with nginx, PHP-FPM and MySQL is enough, if you script it and know where Laravel apps quietly break. Here is the runbook I use and the seven traps it already handles.</p>
+            <div class="chip-row"><span class="badge badge-cyan">8 min read</span><span class="badge badge-cyan">By Saad Ali Khan</span><span class="badge badge-cyan">Dec 2026</span></div>
+            
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/laravel-code.svg" width="1200" height="675" alt="Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+
+<h2>The setup in one paragraph</h2>
+<p>The app is a Laravel backend that renders the public website with Blade and exposes a JSON API, plus an Angular admin panel that is built into <code>public/backend</code> and calls <code>/api</code> on the same origin. Because the admin is just static files, there is nothing to split: one server, one nginx site. The runbook targets a small Ubuntu 24.04 VPS (a 4 GB RAM budget) running nginx, PHP 8.3-FPM and MySQL 8. No Redis, because cache and sessions use files and the queue driver is <code>sync</code>. No Docker, because one app on one box does not need it. No CI pipeline either: I build the admin on my machine and rsync it.</p>
+<p>The generic version of these scripts is open source: <a href="https://github.com/ali-saad-khan/laravel-lemp-staging-kit" rel="noopener">laravel-lemp-staging-kit on GitHub</a> (MIT). Read the <a href="/projects/laravel-lemp-staging-kit">case study</a> for the short version.</p>
+<h2>Rehearse it before the server exists</h2>
+<p>Every step below is a script: provision, deploy, load data, TLS, smoke test. Before I had the VPS I ran all of them inside a fresh <code>ubuntu:24.04</code> container. That caught six real bugs in the scripts themselves, which would otherwise have cost an hour each on the live box. systemd, ufw, swap and certbot cannot be tested that way, so I kept those steps tiny and obvious.</p>
+<h2>Step 1: provision once</h2>
+<p>Install nginx, PHP 8.3 with the extensions Laravel needs, MySQL and Composer, create a non-root <code>deploy</code> user, open only ports 22, 80 and 443, add a 2 GB swap file, and create a database with a dedicated user rather than root. The PHP-FPM pool gets its own file, and this is where the first trap lives:</p>
+<pre><code>[app]
+user = www-data
+group = www-data
+listen = /run/php/php8.3-fpm-app.sock
+chdir = /var/www/app/public      ; see trap 3
+pm = dynamic
+pm.max_children = 8
+pm.max_requests = 500
+clear_env = no</code></pre>
+<p>Eight workers is plenty for a staging site on 4 GB. The distribution default is smaller and a copy-pasted production value is much larger, so set it on purpose.</p>
+<h2>Step 2: the nginx site</h2>
+<p>Standard Laravel <code>try_files</code>, a larger body size for uploads, and a rule that keeps the Angular router working on refresh:</p>
+<pre><code>client_max_body_size 64M;
+
+location = /backend { return 301 /backend/; }
+location /backend/ { try_files $uri /backend/index.html; }
+
+location / { try_files $uri $uri/ /index.php?$query_string; }
+
+location ~ \.php$ {
+    include snippets/fastcgi-php.conf;   # already contains try_files, do not repeat it
+    fastcgi_pass unix:/run/php/php8.3-fpm-app.sock;
+}
+location ~ /\.(?!well-known) { deny all; }   # .env must never be served</code></pre>
+<p>If you add your own <code>try_files</code> inside the PHP location on Ubuntu, <code>nginx -t</code> fails with a "duplicate" error, because the stock snippet already has one.</p>
+<h2>Step 3: deploy the code, not the machine state</h2>
+<p>I rsync from my machine and exclude everything that belongs to the server: <code>.env</code>, <code>vendor</code>, <code>storage</code> and the uploads folder (which is not in git and travels separately). Then, on the server, as the deploy user:</p>
+<pre><code>composer install --no-dev -o
+php artisan storage:link
+php artisan view:clear &amp;&amp; php artisan view:cache</code></pre>
+<p>Notice what is missing: <code>config:cache</code> and <code>optimize</code>. That is trap 1.</p>
+<h2>The seven traps</h2>
+<h3>1. Never cache config if any code calls env() directly</h3>
+<p>Laravel only reads <code>.env</code> while it builds the config. Once the config is cached, <code>env()</code> returns <code>null</code> everywhere outside the <code>config/</code> directory. This codebase has several helpers that call <code>env()</code> themselves, so <code>php artisan optimize</code> (which caches config) would silently break payments and integrations. Cache views, leave config alone, and note it in the README so the next person does not "optimise" it.</p>
+<h3>2. An empty value is not an unset value</h3>
+<p>The config defaulted the asset URL to the app URL plus <code>/resources</code>. A line <code>ASSET_URL=</code> in <code>.env</code> is an empty string, not null, so the default is skipped and every stylesheet and image 404s. Comment the line out, do not leave it blank.</p>
+<h3>3. Relative paths and the FPM working directory</h3>
+<p>The upload helper writes to <code>./uploads</code>, relative to the process working directory. PHP-FPM's default is <code>/</code>, so uploads would land outside the web root and vanish from the site. Setting <code>chdir</code> to the public folder in the pool fixes it without touching the code.</p>
+<h3>4. A missing trailing slash</h3>
+<p>One helper built URLs as <code>UPLOADS_URL . 'packages/pdf/file.pdf'</code>. Without a trailing slash in the env value you get <code>/uploadspackages/pdf/file.pdf</code>. The fix is a config value with a slash and a line in the runbook, not a code change in a client project.</p>
+<h3>5. Folders that git does not carry</h3>
+<p>The <code>storage/framework/cache</code>, <code>sessions</code> and <code>views</code> folders are ignored by git, and a fresh server does not have them. The symptom is a 500 with "Please provide a valid cache path". The deploy script creates them and sets group ownership plus the setgid bit, so files created by the CLI and by PHP-FPM stay writable to both. The scheduler cron runs as <code>www-data</code> for the same reason.</p>
+<h3>6. Importing a production dump</h3>
+<p>The dump was 1.1 GB, and about 1.2 GB of the database was a single log table that staging does not need. Skipping it is easy to get wrong: the dump format writes each table's rows across many lines, so dropping lines that start with <code>INSERT INTO</code> leaves orphaned rows and the import aborts with a syntax error. What works is dropping everything between the table's <code>DISABLE KEYS</code> and <code>ENABLE KEYS</code> markers:</p>
+<pre><code>awk -v skip="access_logs" '
+  BEGIN { n = split(skip, a, ","); for (i = 1; i &lt;= n; i++) s["`" a[i] "`"] = 1 }
+  skipping { if ($0 ~ /ENABLE KEYS/) { skipping = 0; print } ; next }
+  /ALTER TABLE .* DISABLE KEYS/ { if ($4 in s) skipping = 1; print; next }
+  { print }' dump.sql | mysql app</code></pre>
+<h3>7. Staging should not hold real customer data</h3>
+<p>Right after the import, an SQL script replaces customer emails and phone numbers with placeholders, clears password-reset tokens, and keeps the admin accounts so I can still log in. Payment and email keys stay empty, and the log mailer is on, so nothing real can be sent from staging. The dump itself lives outside the web root and is deleted once the import is done.</p>
+<h2>Verify like a user, not like a developer</h2>
+<p>The last script is a smoke test that requests the home page, a package page, the blog, the admin and its login route, a stylesheet, an uploaded PDF, and logs in through the API. Checking that <code>/backend/</code> returns 200 is not enough: refresh a deep admin link, request an uploaded file, and read one page's HTML for broken asset URLs. Most of the traps above only show up there.</p>
+<h2>What I would still do differently</h2>
+<ul>
+<li><strong>Add backups</strong> before real data lands on the box. A staging database can be rebuilt from a dump, but anything created on the server is gone with it.</li>
+<li><strong>Pin versions deliberately.</strong> Ubuntu 24.04 ships PHP 8.3 and MySQL 8.0, which are stable but not the newest. Match whatever production runs, not whatever is newest.</li>
+<li><strong>Test the destructive steps on a copy.</strong> Before importing prices or running a migration, dump the affected tables first. It takes seconds.</li>
+</ul>
+<h2>Working with me</h2>
+<p>I am a freelance Laravel and PHP developer based in Karachi, working remotely with clients worldwide. If you need a Laravel app deployed, hardened or debugged on a VPS, see my <a href="/services/production-debugging">production debugging</a> service and <a href="/projects">case studies</a>, or <a href="/contact">get in touch</a>.</p>
+
+          <p class="post-note">Original article written by Saad Ali Khan. Code samples are illustrative and free to adapt in your own projects.</p>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card side-cta"><h3>Need help with this?</h3><p>Freelance full stack development (React, Laravel and PHP), remote and worldwide.</p><a href="/contact" class="btn btn-primary btn-sm">Start a Project</a></div>
+          <div class="side-card"><h3>Related</h3><ul class="link-list"><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li><li><a href="/projects/practical-meal-subscription-backend">Case study: PractiCal</a></li></ul></div>
+          <div class="side-card"><h3>More articles</h3><ul class="link-list"><li><a href="/blog/idempotent-payment-webhooks-laravel">How to Handle Payment Webhooks in Laravel Without Double-Processing</a></li><li><a href="/blog/wallet-ledger-design-mysql-laravel">Designing a Wallet Ledger in MySQL and Laravel: Integers, Transactions and Locks</a></li><li><a href="/blog/laravel-rest-api-design-checklist">A Practical Checklist for Designing a Laravel REST API</a></li><li><a href="/blog/fix-n-plus-one-queries-laravel">How to Find and Fix N+1 Queries in Laravel</a></li><li><a href="/blog/how-to-hire-a-laravel-developer">How to Hire a Freelance Laravel Developer: What to Check Before You Commit</a></li><li><a href="/blog/optimistic-ui-react-rollback-laravel">Optimistic UI in React With Rollback (Against a Laravel API)</a></li><li><a href="/blog/kanban-ordering-laravel-transactions">Keeping Kanban Card Positions Consistent in Laravel</a></li><li><a href="/blog/accessible-sortable-table-react">Building an Accessible, Sortable Data Table in React</a></li><li><a href="/blog/react-api-adapters-mock-laravel">One Typed API Interface, Two Adapters: Developing React Against a Mock or Laravel</a></li><li><a href="/blog/ssrf-safe-url-fetching-php">SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP</a></li><li><a href="/blog/single-send-gate-automated-email">One Send Gate: Making Automated Email Safe by Design in Laravel</a></li><li><a href="/blog/symfony-workflow-state-machine-sla-helpdesk">A Symfony State Machine and SLA Clock for Helpdesk Tickets</a></li></ul></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Want this done right in your project?</h2>
+          <p>Send a short description and I&#x27;ll reply by email with questions or a suggested approach.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a></li><li><a href="/projects/versereel-poem-video-toolkit">versereel (PyPI)</a></li><li><a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight (PyPI)</a></li><li><a href="/projects/quote-vetter-mcp-server">quote-vetter (PyPI)</a></li><li><a href="/projects/mcp-ship-check-mcp-server">mcp-ship-check (PyPI)</a></li><li><a href="/projects/oauth-token-doctor-claude-skill">oauth-token-doctor</a></li><li><a href="/projects/laravel-lemp-staging-kit">Laravel LEMP staging kit</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

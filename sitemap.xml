@@ -121,6 +121,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://saadconsulting.tech/projects/fincore-wallet-ledger-api</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
@@ -236,6 +242,12 @@
   </url>
   <url>
     <loc>https://saadconsulting.tech/projects/oauth-token-doctor-claude-skill</loc>
+    <lastmod>2026-11-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://saadconsulting.tech/projects/laravel-lemp-staging-kit</loc>
     <lastmod>2026-11-03</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

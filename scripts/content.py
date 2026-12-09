@@ -771,6 +771,41 @@ PROJECTS = [
     ),
 
     dict(
+        slug="laravel-lemp-staging-kit",
+        cover="laravel-code", short="Laravel LEMP staging kit", title="Laravel LEMP Staging Kit: Deploy a Laravel + Angular App to a 4 GB VPS With Six Bash Scripts",
+        kind="open", repo=GITHUB + "/laravel-lemp-staging-kit",
+        cat="DevOps / Laravel / nginx / MySQL",
+        meta="Case study: an MIT-licensed set of bash scripts that provisions Ubuntu 24.04 with nginx, PHP-FPM and MySQL, deploys a Laravel app with a built Angular admin, and loads an anonymised database dump.",
+        lead="A staging server for a Laravel and Angular platform had to be repeatable, cheap and safe to hand over. I turned the deployment into six small scripts, rehearsed them in a clean Ubuntu container before the server existed, and published the generic version as open source.",
+        facts=[("6", "bash scripts, no Docker or CI"), ("7", "deployment traps handled and documented"), ("6", "script bugs caught by the container rehearsal"), ("4 GB", "RAM budget on a single VPS")],
+        challenge=[
+            "The app is a Laravel backend that renders the public site and serves a JSON API, plus an Angular admin built into the public folder. It had to run on one small VPS with staging data taken from a production dump.",
+            "Several things quietly break this kind of app on a fresh server: cached config with direct env() calls, blank environment values, relative upload paths, missing git-ignored folders and a dump with one huge table.",
+        ],
+        approach=[
+            ("One server, one nginx site", "The Angular admin is static files served by the same nginx, with a refresh-safe fallback, so nothing has to be split across hosts. No Docker, Redis or CI: a plain LEMP stack is enough for staging."),
+            ("Scripts instead of a checklist", "Provision, sync, deploy, load data, TLS and a smoke test are separate scripts. Deploys are idempotent and never touch the server's .env, storage or vendor folders."),
+            ("Rehearse before the server exists", "Every script ran end to end in a fresh Ubuntu 24.04 container, with a real dump, uploads and a smoke test. That found six bugs in the scripts themselves, such as a PHP-FPM check failing before the app folder existed and a duplicated try_files."),
+            ("Safe staging data", "The importer drops the rows of chosen large tables by skipping the whole block between DISABLE KEYS and ENABLE KEYS, then runs an anonymise SQL file. Integration keys stay empty and mail goes to the log."),
+        ],
+        stack=["Bash", "nginx", "PHP-FPM 8.3", "MySQL 8", "Laravel", "Angular", "Ubuntu 24.04", "Let's Encrypt"],
+        did=[
+            "Designed the stack, the scripts and the runbook, and wrote the article that explains each trap.",
+            "Tested the scripts in a clean container against a real Laravel app and database dump, then fixed what broke.",
+            "Generalised the scripts into a public kit with the client, data and credentials removed.",
+        ],
+        tradeoffs=[
+            "Firewall, swap, systemd units, certbot and DNS cannot be tested in a container, so those steps are kept short and need checking on the real server.",
+            "No backups, monitoring or zero-downtime releases: it is a staging kit, and each of those can be added when needed.",
+            "Ubuntu 24.04 ships PHP 8.3 and MySQL 8.0, which are stable but not the newest, so the kit lets you set the PHP version.",
+        ],
+        proves=["Production deployment and hardening of a Laravel app on a small VPS", "Debugging environment-specific failures that only appear after deploy", "Handling production data safely for staging"],
+        related=["oauth-token-doctor-claude-skill", "freelance-growth-engine-laravel"],
+        services=["production-debugging", "laravel-development"],
+        note="MIT licensed. Read the full write-up in the article: Deploying a Laravel + Angular App to a 4 GB VPS.",
+    ),
+
+    dict(
         slug="kairos-fashion-shopify-theme",
         cover="shopify-kairos", short="KAIROS Fashion Store", title="KAIROS: Editorial Fashion Storefront on Shopify",
         kind="showcase", store="https://showroom-fashion.myshopify.com/", store_pw="doffai", repo=SHOWROOM_REPO + "/tree/main/themes/fashion",
