@@ -661,9 +661,9 @@ PROJECTS = [
         cover="quote-vetter", short="quote-vetter (PyPI)", title="quote-vetter: Check a Quote Is Real and Public Domain Before You Publish It",
         kind="open", repo=GITHUB + "/quote-vetter", pypi="https://pypi.org/project/quote-vetter/",
         cat="Python / MCP / Claude skill / Copyright-safe publishing",
-        meta="Case study: quote-vetter, an MIT-licensed, dependency-free Python tool that vets a quote or poem before publishing: public-domain maths, known misattributions, a Wikiquote source check and a credit line.",
+        meta="Case study: quote-vetter, an MIT-licensed, dependency-free Python tool that vets a quote or poem before publishing: public-domain maths, known misattributions, a Wikiquote and Wikisource source check and a credit line.",
         lead="An open-source tool I built for my own quote and poetry Shorts. Before a quote goes into a video it answers three questions: is it public domain where I publish, did that person really say it, and what credit line should I add. It returns safe, review or avoid with every reason, as a CLI, an MCP server and a Claude Code skill, and it reads versereel poem specs directly.",
-        facts=[("24", "automated tests, CI on Python 3.10 and 3.13"), ("3", "copyright profiles: life + 70, life + 50 and the US publication rule"), ("12", "curated well-known misattributions, checked offline"), ("0", "runtime dependencies for the CLI")],
+        facts=[("28", "automated tests, CI on Python 3.10 and 3.13"), ("3", "copyright profiles: life + 70, life + 50 and the US publication rule"), ("12", "curated well-known misattributions, checked offline"), ("0", "runtime dependencies for the CLI")],
         challenge=[
             "Quote channels run into two quiet problems: popular quotes credited to the wrong person, and newer authors who are still under copyright. Checking by hand works for a handful of quotes and does not scale to a batch of thirty.",
             "A tool that claims to check truth has to be careful not to overclaim, so the design question was what the word safe is allowed to mean.",
@@ -679,12 +679,14 @@ PROJECTS = [
         did=[
             "Wrote down the plan and the honesty rule before any code, then built in phases: core logic, online sources, MCP server and skill.",
             "Curated a short list of well-known misattributions, each with a note and where to check it, and kept it deliberately small rather than pretending to be exhaustive.",
-            "Wrote 24 tests including boundary years, true-source handling, network failure and the MCP tools.",
+            "Wrote 28 tests including boundary years, true-source handling, network failure and the MCP tools.",
             "Ran my own mcp-ship-check against it in CI, and fixed the CI matrix when that tool correctly needed Python 3.11.",
             "Published to PyPI, tagged a release and submitted the listing to the MCP directories.",
+            "Shipped 0.2.0 after finding that poems were the weak spot: Wikiquote rarely has them, so the tool now also searches the full text on Wikisource, and counts it as verified only when the wording is exact and the page names the author.",
         ],
         tradeoffs=[
-            "The Wikiquote lookup follows the page layout Wikiquote documents and is tested against fixtures in that layout. I could not verify it on live pages from my development machine, so the README marks it as beta.",
+            "The Wikisource check is verified live (an exact Dickinson poem comes back safe, one changed word comes back review). The Wikiquote lookup follows the page layout Wikiquote documents and is tested on fixtures only: that host did not resolve on my development machine, so the README marks that half as beta.",
+            "Wikisource's plain-text extract is empty for poem pages, which I only found by running the check against the real site; the tool reads the rendered page instead. A slightly altered quote is not found by its exact-phrase search and is reported as unverified, never as safe.",
             "The US rule uses the publication date only; renewal rules for 1931 to 1977 works are not modelled.",
             "It is a screen, not legal advice: copyright terms vary by country and by work.",
         ],
