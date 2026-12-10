@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline</title>
+  <meta name="description" content="The uploads playlist omits videos, videos.update clears fields you leave out, a flag you cannot read is not a flag that is lost, and a token refresh can narrow.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Saad Ali Khan: Engineering Blog" href="/feed.xml">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta property="article:modified_time" content="2026-12-09">
+  <meta property="article:author" content="https://saadconsulting.tech/about">
+  <meta property="article:section" content="Automation">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline">
+  <meta property="og:description" content="The uploads playlist omits videos, videos.update clears fields you leave out, a flag you cannot read is not a flag that is lost, and a token refresh can narrow.">
+  <meta property="og:url" content="https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/blog-youtube-data-api-traps-uploads-playlist-videos-update.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline">
+  <meta name="twitter:title" content="Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline">
+  <meta name="twitter:description" content="The uploads playlist omits videos, videos.update clears fields you leave out, a flag you cannot read is not a flag that is lost, and a token refresh can narrow.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/blog-youtube-data-api-traps-uploads-playlist-videos-update.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saadconsulting.tech/blog"}, {"@type": "ListItem", "position": 3, "name": "Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline", "item": "https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline", "description": "The uploads playlist omits videos, videos.update clears fields you leave out, a flag you cannot read is not a flag that is lost, and a token refresh can narrow your saved scopes. What each one cost me and the check that catches it.", "url": "https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update", "mainEntityOfPage": "https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update", "image": {"@type": "ImageObject", "url": "https://saadconsulting.tech/assets/images/og/blog-youtube-data-api-traps-uploads-playlist-videos-update.png", "width": 1200, "height": 630}, "inLanguage": "en", "datePublished": "2026-12-10", "dateModified": "2026-12-09", "articleSection": "Automation", "wordCount": 966, "keywords": "Automation, PHP, Saad Ali Khan", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "publisher": {"@id": "https://saadconsulting.tech/#person"}, "copyrightHolder": {"@id": "https://saadconsulting.tech/#person"}, "copyrightYear": 2026, "isPartOf": {"@type": "Blog", "url": "https://saadconsulting.tech/blog"}}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link">Services</a><a href="/projects" class="nav-link">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link active">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog">Blog</a><span class="sep">/</span><span aria-current="page">Automation article</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// AUTOMATION</span>
+            <h1 class="page-title">Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline</h1>
+            <p class="page-lead">I run a small YouTube channel through a queue file, an hourly cron job and the Data API v3. Over six weeks it uploaded 197 videos, and four things about the API cost me time. One of them made me raise a false alarm, which I tell here because it is the useful part.</p>
+            <div class="chip-row"><span class="badge badge-cyan">6 min read</span><span class="badge badge-cyan">By Saad Ali Khan</span><span class="badge badge-cyan">Dec 2026</span></div>
+            
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/n8n-flow.svg" width="1200" height="675" alt="Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+
+<p>The setup: a JSON queue of videos, a script that uploads them on a schedule from a small server, and a handful of audit scripts that compare the queue with what YouTube actually holds. Everything below is from that pipeline. Where I rely on the API reference rather than my own observation, I say so.</p>
+<h2>1. The uploads playlist is not a complete list of your videos</h2>
+<p>Every channel has an uploads playlist, and it looks like the obvious way to list every video. Mine returned 197 entries across four pages, but only 138 distinct video ids: some entries were duplicates and some videos were simply absent.</p>
+<p>I trusted the list. A script compared the 106 videos my queue said were uploaded with it and reported 47 as missing. I decided they had gone to a different channel, wrote that up and told the channel's owner. It was wrong. Asking YouTube for the 106 ids directly with <code>videos.list</code> returned all of them, on the right channel. The owner had counted 188 Shorts and 9 videos in Studio, which is the 197 the playlist reported, and that mismatch with my 138 was the clue I walked past.</p>
+<pre><code># Prove a video exists by asking for it, not by looking for it in a list.
+ids = queue_video_ids                      # up to 50 per call
+found = set()
+for i in range(0, len(ids), 50):
+    r = youtube.videos().list(part="id,status", id=",".join(ids[i:i+50])).execute()
+    found |= {v["id"] for v in r.get("items", [])}
+missing = set(ids) - found                 # only these are really missing</code></pre>
+<p><strong>The check:</strong> to prove a video exists, look up its id. Treat the playlist as a convenience view, and reconcile any count that does not match before drawing a conclusion. I fixed my own audit tool the same way: it now looks queue ids up directly and says when the playlist listing is incomplete.</p>
+<h2>2. <code>videos.update</code> clears what you leave out</h2>
+<p>The reference for <a href="https://developers.google.com/youtube/v3/docs/videos/update" rel="noopener">videos.update</a> is explicit about this, and it is easy to skim past. When you update a part, properties you omit are cleared or reset: <code>snippet.description</code> and <code>snippet.tags</code> are cleared, <code>snippet.defaultAudioLanguage</code> goes back to a default, and in <code>status</code> the <code>embeddable</code> and <code>publicStatsViewable</code> flags reset to false and the licence resets to the standard one. Updating the snippet also requires both <code>title</code> and <code>categoryId</code>.</p>
+<p>So to change one field you read the whole part, change that field, send the whole part back and read it again to compare.</p>
+<pre><code>v = youtube.videos().list(part="snippet", id=video_id).execute()["items"][0]["snippet"]
+keep = ("title", "description", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage")
+snippet = {k: v[k] for k in keep if k in v}
+snippet["tags"] = new_tags                 # the one thing I mean to change
+youtube.videos().update(part="snippet", body={"id": video_id, "snippet": snippet}).execute()</code></pre>
+<p>I used this recipe to add tags to five Shorts. Afterwards the title, description, category, visibility, schedule and made-for-kids setting were all unchanged. One more detail: my first read-back showed no tags at all. The change appeared on a second read about twenty seconds later, so compare after a short wait, not immediately.</p>
+<h2>3. A field you cannot read is not necessarily a field you lost</h2>
+<p><code>status.containsSyntheticMedia</code>, the &ldquo;altered or synthetic content&rdquo; disclosure that Studio now shows under <strong>AI use</strong>, is in the video resource but never came back on any read I made. My audit compared the queue (which marked 81 videos as synthetic) with YouTube and reported 81 mismatches. That was the API's silence, not a finding.</p>
+<p>I then talked myself into a worse story: an old rescheduling script had rebuilt the <code>status</code> part from a read, and since the read never contains the flag, the script must have wiped it. It had not. The reference says that omitting <code>status.containsSyntheticMedia</code> preserves the existing value (the same goes for <code>privacyStatus</code> and <code>selfDeclaredMadeForKids</code>), and the channel owner checked two videos in Studio, one old and one I had set deliberately. Both showed <strong>AI use: Yes</strong>.</p>
+<p><strong>The lesson is narrower than &ldquo;be careful&rdquo;:</strong> I had the right worry and the wrong evidence. The reference answered the question in one paragraph, and a two-minute look in Studio confirmed it. Read the update-semantics paragraph before inventing a failure mode, and check a sample in the real UI for anything the API will not show you.</p>
+<h2>4. A token refresh can quietly narrow your saved scopes</h2>
+<p>My app stores an OAuth token file with the scopes it was authorised for. A read-only script loaded that file asking for narrower scopes, and on the next token refresh the library saved those narrower scopes back over the file. The scope needed to edit video metadata silently disappeared, and the next write was refused. This is what I saw in my setup with the standard Google auth library, so test it in yours.</p>
+<p>The fix is to keep the scopes recorded at authorisation whenever a refresh rewrites the file, and to cover it with a regression test: refresh a token requested with fewer scopes, then assert the saved file still lists the original ones.</p>
+<h2>What these have in common</h2>
+<p>Three of the four are the same mistake: treating silence as an answer. A video absent from a list, a field absent from a response, a scope absent from a file. In each case the right move was a direct check of the specific thing: look up the id, read the reference, open Studio, assert on the saved file.</p>
+<p>I turned the checks I wished I had had into a free tool, <a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight</a>, which includes a read-only channel audit that looks ids up directly. The code for the examples above is small enough to copy; the habit is the valuable part.</p>
+<h2>Working with me</h2>
+<p>I build and audit automation around APIs like this one, including queues, schedulers and the checks that stop them lying to you. See my <a href="/services/workflow-automation">workflow automation service</a> and my <a href="/projects">open-source projects</a>, or <a href="/contact">get in touch</a>.</p>
+
+          <p class="post-note">Original article written by Saad Ali Khan. Code samples are illustrative and free to adapt in your own projects.</p>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card side-cta"><h3>Need help with this?</h3><p>Freelance full stack development (React, Laravel and PHP), remote and worldwide.</p><a href="/contact" class="btn btn-primary btn-sm">Start a Project</a></div>
+          <div class="side-card"><h3>Related</h3><ul class="link-list"><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/projects/yt-preflight-youtube-upload-linter">Case study: yt-preflight (PyPI)</a></li></ul></div>
+          <div class="side-card"><h3>More articles</h3><ul class="link-list"><li><a href="/blog/idempotent-payment-webhooks-laravel">How to Handle Payment Webhooks in Laravel Without Double-Processing</a></li><li><a href="/blog/wallet-ledger-design-mysql-laravel">Designing a Wallet Ledger in MySQL and Laravel: Integers, Transactions and Locks</a></li><li><a href="/blog/laravel-rest-api-design-checklist">A Practical Checklist for Designing a Laravel REST API</a></li><li><a href="/blog/fix-n-plus-one-queries-laravel">How to Find and Fix N+1 Queries in Laravel</a></li><li><a href="/blog/how-to-hire-a-laravel-developer">How to Hire a Freelance Laravel Developer: What to Check Before You Commit</a></li><li><a href="/blog/optimistic-ui-react-rollback-laravel">Optimistic UI in React With Rollback (Against a Laravel API)</a></li><li><a href="/blog/kanban-ordering-laravel-transactions">Keeping Kanban Card Positions Consistent in Laravel</a></li><li><a href="/blog/accessible-sortable-table-react">Building an Accessible, Sortable Data Table in React</a></li><li><a href="/blog/react-api-adapters-mock-laravel">One Typed API Interface, Two Adapters: Developing React Against a Mock or Laravel</a></li><li><a href="/blog/ssrf-safe-url-fetching-php">SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP</a></li><li><a href="/blog/single-send-gate-automated-email">One Send Gate: Making Automated Email Safe by Design in Laravel</a></li><li><a href="/blog/symfony-workflow-state-machine-sla-helpdesk">A Symfony State Machine and SLA Clock for Helpdesk Tickets</a></li><li><a href="/blog/deploy-laravel-angular-vps-lemp-runbook">Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite</a></li></ul></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Want this done right in your project?</h2>
+          <p>Send a short description and I&#x27;ll reply by email with questions or a suggested approach.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a></li><li><a href="/projects/versereel-poem-video-toolkit">versereel (PyPI)</a></li><li><a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight (PyPI)</a></li><li><a href="/projects/quote-vetter-mcp-server">quote-vetter (PyPI)</a></li><li><a href="/projects/mcp-ship-check-mcp-server">mcp-ship-check (PyPI)</a></li><li><a href="/projects/oauth-token-doctor-claude-skill">oauth-token-doctor</a></li><li><a href="/projects/laravel-lemp-staging-kit">Laravel LEMP staging kit</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

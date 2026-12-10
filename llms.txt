@@ -53,6 +53,7 @@ All articles, also available as RSS: https://saadconsulting.tech/feed.xml
 - One send gate for automated email in Laravel: https://saadconsulting.tech/blog/single-send-gate-automated-email
 - Symfony state machine and SLA clock for helpdesk tickets: https://saadconsulting.tech/blog/symfony-workflow-state-machine-sla-helpdesk
 - Deploying a Laravel and Angular app to a 4 GB VPS (LEMP runbook and common traps): https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook
+- Four YouTube Data API traps (incomplete uploads playlist, videos.update clearing omitted fields, unreadable flags, scope narrowing on refresh): https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update
 
 ## Contact
 - Email: saadalikhan0210@gmail.com

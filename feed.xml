@@ -8,6 +8,14 @@
   <language>en</language>
   <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0000</lastBuildDate>
   <item>
+    <title>Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline</title>
+    <link>https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update</guid>
+    <pubDate>Thu, 10 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Automation</category>
+    <description>The uploads playlist omits videos, videos.update clears fields you leave out, a flag you cannot read is not a flag that is lost, and a token refresh can narrow your saved scopes. What each one cost me and the check that catches it.</description>
+  </item>
+  <item>
     <title>Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite</title>
     <link>https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook</link>
     <guid isPermaLink="true">https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook</guid>

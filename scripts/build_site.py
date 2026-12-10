@@ -23,6 +23,7 @@ POST_DATES = {
     "react-api-adapters-mock-laravel": "2026-10-30", "ssrf-safe-url-fetching-php": "2026-11-25",
     "single-send-gate-automated-email": "2026-11-25", "symfony-workflow-state-machine-sla-helpdesk": "2026-11-25",
     "deploy-laravel-angular-vps-lemp-runbook": "2026-12-09",
+    "youtube-data-api-traps-uploads-playlist-videos-update": "2026-12-10",
 }
 
 

@@ -235,3 +235,5 @@ from blog_backend import POSTS as _BACKEND  # noqa: E402
 POSTS += _BACKEND
 from blog_devops import POSTS as _DEVOPS  # noqa: E402
 POSTS += _DEVOPS
+from blog_youtube import POSTS as _YOUTUBE  # noqa: E402
+POSTS += _YOUTUBE
