@@ -10,12 +10,13 @@
 - [Projects and case studies](https://saadconsulting.tech/projects)
 - [Shopify storefronts](https://saadconsulting.tech/shopify): four original custom Shopify themes
 - [Certifications](https://saadconsulting.tech/certifications): 24 verified certificates (AI agents, Claude Code, MCP, RAG, prompt engineering, n8n)
-- [Blog](https://saadconsulting.tech/blog): articles on Laravel, Symfony, React, payments, wallet ledgers, API design, SSRF-safe fetching, safe automated email and accessibility
+- [Blog](https://saadconsulting.tech/blog): articles on Laravel, Symfony, React, payments, wallet ledgers, API design, SSRF-safe fetching, safe automated email, WhatsApp Web automation and accessibility
 - [Contact](https://saadconsulting.tech/contact)
 
 ## Projects
 - DevDesk: open-source Symfony 7.4 helpdesk (voters, ticket state machine, SLA tracking, token API, Messenger, PHPStan level 8, CI), live demo: https://saadconsulting.tech/projects/devdesk-symfony-helpdesk | code: https://github.com/ali-saad-khan/devdesk-symfony
 - Freelance Growth Engine: private Laravel 13 platform with an SSRF-safe website scanner, a single send gate for all email, IMAP reply sync, queues and 610 passing Pest tests: https://saadconsulting.tech/projects/freelance-growth-engine-laravel
+- WhatsApp bridges: open-source whatsapp-web.js sender with reply capture and scheduled anonymous, auto-closing polls (idempotent, systemd), with two upstream pull requests: https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges
 - Pulseboard: React + TypeScript dashboard with live demo: https://saadconsulting.tech/projects/pulseboard-react-dashboard
 - Jamaat Tracker: offline-first React Native and Expo mobile app (SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode, 72 tests): https://saadconsulting.tech/projects/jamaat-tracker-mobile-app | code: https://github.com/ali-saad-khan/jamaat-tracker-app
 - TaskFlow Mobile: React Native and Expo Android client for a Laravel Kanban API with a demo mode, offline cache and write queue, 66 tests and a live-API contract check in CI: https://saadconsulting.tech/projects/taskflow-mobile-app | code: https://github.com/ali-saad-khan/taskflow-fullstack/tree/main/mobile
@@ -54,6 +55,9 @@ All articles, also available as RSS: https://saadconsulting.tech/feed.xml
 - Symfony state machine and SLA clock for helpdesk tickets: https://saadconsulting.tech/blog/symfony-workflow-state-machine-sla-helpdesk
 - Deploying a Laravel and Angular app to a 4 GB VPS (LEMP runbook and common traps): https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook
 - Four YouTube Data API traps (incomplete uploads playlist, videos.update clearing omitted fields, unreadable flags, scope narrowing on refresh): https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update
+- whatsapp-web.js sendMessage() returns undefined but the message was sent: https://saadconsulting.tech/blog/whatsapp-web-js-sendmessage-returns-undefined
+- Anonymous, auto-closing WhatsApp polls with whatsapp-web.js: https://saadconsulting.tech/blog/anonymous-auto-closing-whatsapp-polls-whatsapp-web-js
+- Keeping a whatsapp-web.js session alive on a small VPS: https://saadconsulting.tech/blog/keep-whatsapp-web-js-session-alive-vps
 
 ## Contact
 - Email: saadalikhan0210@gmail.com

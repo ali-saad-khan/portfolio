@@ -6,7 +6,31 @@
   <atom:link href="https://saadconsulting.tech/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Original articles on Laravel, Symfony, React, payments, APIs and security.</description>
   <language>en</language>
-  <lastBuildDate>Wed, 09 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Fri, 11 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>whatsapp-web.js: sendMessage() Returns undefined but the Message Was Sent</title>
+    <link>https://saadconsulting.tech/blog/whatsapp-web-js-sendmessage-returns-undefined</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/whatsapp-web-js-sendmessage-returns-undefined</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Node.js</category>
+    <description>whatsapp-web.js 1.34 can deliver a message and still return undefined from client.sendMessage(). Why it happens with @lid ids and how to send and verify reliably.</description>
+  </item>
+  <item>
+    <title>Anonymous, Auto-Closing WhatsApp Polls with whatsapp-web.js (hideVoterNames and endTime)</title>
+    <link>https://saadconsulting.tech/blog/anonymous-auto-closing-whatsapp-polls-whatsapp-web-js</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/anonymous-auto-closing-whatsapp-polls-whatsapp-web-js</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Node.js</category>
+    <description>whatsapp-web.js cannot hide voter names or set a poll end time. How I found the two hidden WhatsApp Web fields, patched them, verified the result and proposed both upstream.</description>
+  </item>
+  <item>
+    <title>Keeping a whatsapp-web.js Session Alive on a Small VPS: Unattended Upgrades, SIGKILL and the 4-Device Limit</title>
+    <link>https://saadconsulting.tech/blog/keep-whatsapp-web-js-session-alive-vps</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/keep-whatsapp-web-js-session-alive-vps</guid>
+    <pubDate>Fri, 11 Dec 2026 08:00:00 +0000</pubDate>
+    <category>DevOps</category>
+    <description>Why an unattended whatsapp-web.js bridge loses its linked session: needrestart, short stop timeouts and re-link device clutter, and the systemd settings that stop it.</description>
+  </item>
   <item>
     <title>Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline</title>
     <link>https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update</link>

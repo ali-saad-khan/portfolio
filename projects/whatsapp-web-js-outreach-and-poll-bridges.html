@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls</title>
+  <meta name="description" content="Case study: two local whatsapp-web.js bridges: a reliable one-message-at-a-time sender with reply capture, and scheduled anonymous polls that close.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Saad Ali Khan: Engineering Blog" href="/feed.xml">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls">
+  <meta property="og:description" content="Case study: two local whatsapp-web.js bridges: a reliable one-message-at-a-time sender with reply capture, and scheduled anonymous polls that close.">
+  <meta property="og:url" content="https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/whatsapp-web-js-outreach-and-poll-bridges.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls">
+  <meta name="twitter:title" content="WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls">
+  <meta name="twitter:description" content="Case study: two local whatsapp-web.js bridges: a reliable one-message-at-a-time sender with reply capture, and scheduled anonymous polls that close.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/whatsapp-web-js-outreach-and-poll-bridges.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://saadconsulting.tech/projects"}, {"@type": "ListItem", "position": 3, "name": "WhatsApp bridges", "item": "https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls", "description": "Case study: two local whatsapp-web.js bridges: a reliable one-message-at-a-time sender with reply capture, and scheduled anonymous polls that close automatically.", "image": "https://saadconsulting.tech/assets/images/og/whatsapp-web-js-outreach-and-poll-bridges.png", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "datePublished": "2026-12-11", "dateModified": "2026-12-11", "mainEntityOfPage": "https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges", "publisher": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "WhatsApp bridges", "codeRepository": "https://github.com/ali-saad-khan/whatsapp-web-js-bridges", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "description": "Two small Node.js bridges around one linked WhatsApp Web session: one sends outreach messages and collects replies for a Laravel application, the other posts a scheduled daily poll that hides voter names and closes at a set time. The interesting part was not the sending. It was everything that quietly breaks afterwards.", "programmingLanguage": "Node.js", "url": "https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges"}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link">Services</a><a href="/projects" class="nav-link active">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/projects">Projects</a><span class="sep">/</span><span aria-current="page">WhatsApp bridges</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// CASE STUDY</span>
+            <h1 class="page-title">WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls</h1>
+            <p class="page-lead">Two small Node.js bridges around one linked WhatsApp Web session: one sends outreach messages and collects replies for a Laravel application, the other posts a scheduled daily poll that hides voter names and closes at a set time. The interesting part was not the sending. It was everything that quietly breaks afterwards.</p>
+            <div class="chip-row"><span class="badge badge-cyan">Open source</span><span class="badge badge-cyan">Node.js</span></div>
+            <div class="hero-actions"><a href="https://github.com/ali-saad-khan/whatsapp-web-js-bridges" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a><a href="/contact" class="btn btn-secondary">Start a Project</a></div>
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/whatsapp-bridges.svg" width="1200" height="675" alt="Illustration of the WhatsApp bridges project" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container">
+        <div class="fact-grid reveal"><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">2 bridges</div><div class="stat-label">sender and poll scheduler</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">127.0.0.1 only</div><div class="stat-label">token on every request</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">2 upstream PRs</div><div class="stat-label">hideVoterNames and endTime</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">0 duplicates</div><div class="stat-label">idempotent daily posting</div></div></div>
+      </div>
+    </section>
+    
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+          <h2>The challenge</h2>
+          <p>I needed WhatsApp as a second channel for a personal outreach tool, and a daily check-in poll for a private group that members could answer anonymously and only until a set time. WhatsApp's official Business API did not fit a one-person tool, so both run on whatsapp-web.js, an unofficial library driving a real WhatsApp Web session in headless Chrome.</p><p>That choice moves the risk from "how do I call an API" to "how do I keep a browser session honest and alive": messages that are delivered but reported as failed, features the library does not expose, sessions lost when the server updates itself, and a hard limit of four linked devices.</p>
+          <h2>How I approached it</h2>
+          <ol class="approach-list"><li class="approach-item"><span class="approach-num">01</span><div><h3>Send in the page, verify in the chat</h3><p>client.sendMessage() returned undefined for messages that had been delivered, because WhatsApp now answers with privacy ids. The sender calls the page helper directly, addresses the chat by plain number, and reads the outcome (including the ack level) from the chat's own message list, so a retry only happens when the message is demonstrably missing.</p></div></li><li class="approach-item"><span class="approach-num">02</span><div><h3>A bridge that owns nothing but the session</h3><p>The outreach bridge listens on 127.0.0.1 with a token, sends one message at a time and buffers text replies. The application decides pacing, limits, windows and the kill switch, and keeps only replies from people it actually messaged. The bridge never logs message text or numbers.</p></div></li><li class="approach-item"><span class="approach-num">03</span><div><h3>Anonymous polls: finding the hidden field</h3><p>A read-only inspection of WhatsApp Web's own poll builder showed a pollHideVoterNames property the library never sets. An idempotent patch script fills it in and fails loudly if the library changes underneath it.</p></div></li><li class="approach-item"><span class="approach-num">04</span><div><h3>Time-sensitive polls: pollEndTime</h3><p>The same inspection found the end time WhatsApp Web already supports. The bridge accepts a plain "close at 05:00" in a configured time zone (daylight-saving safe) and reads the sent poll back to confirm it really carries both settings.</p></div></li><li class="approach-item"><span class="approach-num">05</span><div><h3>Exactly one poll per day, even with retries</h3><p>A per-poll, per-day key stops duplicates, which is what makes a two-hour retry window safe when a session needs re-linking.</p></div></li><li class="approach-item"><span class="approach-num">06</span><div><h3>Operating it unattended</h3><p>A missed poll traced back to Ubuntu's unattended-upgrades and needrestart restarting the service and SIGKILLing Chrome mid-write. Auto-restarts are off, the stop timeout is 90 seconds, status is exposed on a token-protected endpoint, and re-linking is a one-minute routine.</p></div></li><li class="approach-item"><span class="approach-num">07</span><div><h3>Upstream contribution</h3><p>Both patches are proposed to whatsapp-web.js as small pull requests (hideVoterNames and endTime). They were still open when this was written.</p></div></li></ol>
+          <h2>Deliberate trade-offs</h2><ul class="check-list"><li>whatsapp-web.js is unofficial. WhatsApp can restrict an automated account, so volume is low and paced, messaging is to people who would expect it, and opt-outs are honoured. It is not a bulk-messaging tool.</li><li>The bridges depend on WhatsApp Web internals that can change without notice, which is why the patch refuses to apply to a library it does not recognise.</li><li>A linked session is as sensitive as a logged-in phone. It lives in a protected directory on a private network interface, and the bridge has no remote access of its own.</li></ul>
+          <h2>What I built</h2>
+          <ul class="check-list"><li>Built the local sender and reply inbox with a token, one-at-a-time sending and delivery confirmation read from the chat.</li><li>Reverse-engineered the poll fields (anonymous voting and end time) from WhatsApp Web itself and wrote an idempotent patch for them.</li><li>Built the scheduled poll bridge with a time-zone-aware end time, readback verification and per-day idempotency.</li><li>Diagnosed a lost-session outage to unattended upgrades plus a short stop timeout, and fixed it in the service configuration.</li><li>Published the sanitised code as open source and wrote three technical articles about the problems.</li><li>Opened two upstream pull requests so nobody else needs the patch.</li></ul>
+          <div class="callout">The bridges were built for my own tools, not for a client. The sanitised code, systemd units and notes are public; the application that calls the sender is private (see the Freelance Growth Engine case study).</div>
+          <h2>What this project demonstrates</h2>
+          <ul class="check-list"><li>Reverse-engineering an undocumented behaviour from a live web app and shipping a safe patch</li><li>Treating an automation as an operations problem: idempotency, retries, visible state</li><li>Debugging a production outage down to the operating-system level</li><li>Contributing fixes upstream</li></ul>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card"><h3>Tech stack</h3><div class="project-tags"><span class="project-tag">Node.js</span><span class="project-tag">whatsapp-web.js 1.34</span><span class="project-tag">Puppeteer / headless Chrome</span><span class="project-tag">systemd (service and timer)</span><span class="project-tag">Bash + curl + jq</span><span class="project-tag">Laravel (the calling application)</span><span class="project-tag">Ubuntu on Oracle Cloud free tier</span></div></div>
+          <div class="side-card"><h3>Related services</h3><ul class="link-list"><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li><li><a href="/services/rest-api-development">REST API Development</a></li></ul></div>
+          <div class="side-card side-cta"><h3>Need something similar?</h3><p>I take on freelance and contract projects.</p><a href="/contact" class="btn btn-primary btn-sm">Get in touch</a></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag">// MORE WORK</span><h2 class="section-title">Related case studies</h2></div>
+        <div class="projects-grid"><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/freelance-growth-engine-laravel" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/growth-engine.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Laravel 13 / PHP 8.4 / MySQL / Queues</span><span class="badge badge-cyan">Personal platform (private code)</span></div>
+    <h3 class="project-title"><a href="/projects/freelance-growth-engine-laravel">Freelance Growth Engine: A Queue-Driven Laravel 13 Outreach Platform</a></h3>
+    <p class="project-description">A personal single-user platform that finds businesses, scans their public websites for concrete problems, matches those problems to services, and drafts honest emails for my approval. Nothing is emailed until I switch live sending on, and every send passes through one gate.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/freelance-growth-engine-laravel" class="btn btn-primary btn-sm">Read case study</a>
+    
+    
+    
+    
+    
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/laravel-lemp-staging-kit" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/laravel-code.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">DevOps / Laravel / nginx / MySQL</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/laravel-lemp-staging-kit">Laravel LEMP Staging Kit: Deploy a Laravel + Angular App to a 4 GB VPS With Six Bash Scripts</a></h3>
+    <p class="project-description">A staging server for a Laravel and Angular platform had to be repeatable, cheap and safe to hand over. I turned the deployment into six small scripts, rehearsed them in a clean Ubuntu container before the server existed, and published the generic version as open source.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/laravel-lemp-staging-kit" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/laravel-lemp-staging-kit" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    
+    
+    
+  </div>
+</article></div>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Have a project like this in mind?</h2>
+          <p>Tell me what you&#x27;re building. I&#x27;ll reply by email with questions or a suggested approach.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/whatsapp-web-js-outreach-and-poll-bridges">WhatsApp bridges</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a></li><li><a href="/projects/versereel-poem-video-toolkit">versereel (PyPI)</a></li><li><a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight (PyPI)</a></li><li><a href="/projects/quote-vetter-mcp-server">quote-vetter (PyPI)</a></li><li><a href="/projects/mcp-ship-check-mcp-server">mcp-ship-check (PyPI)</a></li><li><a href="/projects/oauth-token-doctor-claude-skill">oauth-token-doctor</a></li><li><a href="/projects/laravel-lemp-staging-kit">Laravel LEMP staging kit</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
