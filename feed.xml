@@ -6,7 +6,15 @@
   <atom:link href="https://saadconsulting.tech/feed.xml" rel="self" type="application/rss+xml"/>
   <description>Original articles on Laravel, Symfony, React, payments, APIs and security.</description>
   <language>en</language>
-  <lastBuildDate>Sat, 12 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <lastBuildDate>Sun, 13 Dec 2026 08:00:00 +0000</lastBuildDate>
+  <item>
+    <title>QR Code Registration Form to Google Sheets: Next.js and Apps Script, Done Safely</title>
+    <link>https://saadconsulting.tech/blog/qr-registration-form-nextjs-google-sheets-apps-script</link>
+    <guid isPermaLink="true">https://saadconsulting.tech/blog/qr-registration-form-nextjs-google-sheets-apps-script</guid>
+    <pubDate>Sun, 13 Dec 2026 08:00:00 +0000</pubDate>
+    <category>Next.js</category>
+    <description>Build a QR code registration form that saves to a private Google Sheet with Next.js and Apps Script: formula-injection protection, duplicate protection and honest rate limiting.</description>
+  </item>
   <item>
     <title>Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide</title>
     <link>https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide</link>

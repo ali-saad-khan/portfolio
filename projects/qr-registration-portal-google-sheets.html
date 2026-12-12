@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QR Registration Portal: Scan, Register, Saved to a Private Google Sheet</title>
+  <meta name="description" content="Case study: a QR code registration form built with Next.js and Google Apps Script that saves each signup to a private Google Sheet, with formula-injection and.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/projects/qr-registration-portal-google-sheets">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/projects/qr-registration-portal-google-sheets">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/projects/qr-registration-portal-google-sheets">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Saad Ali Khan: Engineering Blog" href="/feed.xml">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="QR Registration Portal: Scan, Register, Saved to a Private Google Sheet">
+  <meta property="og:description" content="Case study: a QR code registration form built with Next.js and Google Apps Script that saves each signup to a private Google Sheet, with formula-injection and.">
+  <meta property="og:url" content="https://saadconsulting.tech/projects/qr-registration-portal-google-sheets">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/qr-registration-portal-google-sheets.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="QR Registration Portal: Scan, Register, Saved to a Private Google Sheet">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="QR Registration Portal: Scan, Register, Saved to a Private Google Sheet">
+  <meta name="twitter:title" content="QR Registration Portal: Scan, Register, Saved to a Private Google Sheet">
+  <meta name="twitter:description" content="Case study: a QR code registration form built with Next.js and Google Apps Script that saves each signup to a private Google Sheet, with formula-injection and.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/qr-registration-portal-google-sheets.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Projects", "item": "https://saadconsulting.tech/projects"}, {"@type": "ListItem", "position": 3, "name": "QR registration portal", "item": "https://saadconsulting.tech/projects/qr-registration-portal-google-sheets"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "QR Registration Portal: Scan, Register, Saved to a Private Google Sheet", "description": "Case study: a QR code registration form built with Next.js and Google Apps Script that saves each signup to a private Google Sheet, with formula-injection and duplicate protection.", "image": "https://saadconsulting.tech/assets/images/og/qr-registration-portal-google-sheets.png", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "datePublished": "2026-12-13", "dateModified": "2026-12-13", "mainEntityOfPage": "https://saadconsulting.tech/projects/qr-registration-portal-google-sheets", "publisher": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": "QR registration portal", "codeRepository": "https://github.com/ali-saad-khan/gaming-zone-registration", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "description": "A QR code on the table opens a mobile form; each submission becomes one row in a private Google Sheet and the customer sees a thank-you page. No database, no login, no paid service. The work was in the details: nothing is reported as saved unless it is, duplicates and spreadsheet formulas are handled, and the setup is documented so an owner can run it themselves.", "programmingLanguage": "Next.js 15 (App Router)", "url": "https://saadconsulting.tech/projects/qr-registration-portal-google-sheets"}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link">Services</a><a href="/projects" class="nav-link active">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/projects">Projects</a><span class="sep">/</span><span aria-current="page">QR registration portal</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// CASE STUDY</span>
+            <h1 class="page-title">QR Registration Portal: Scan, Register, Saved to a Private Google Sheet</h1>
+            <p class="page-lead">A QR code on the table opens a mobile form; each submission becomes one row in a private Google Sheet and the customer sees a thank-you page. No database, no login, no paid service. The work was in the details: nothing is reported as saved unless it is, duplicates and spreadsheet formulas are handled, and the setup is documented so an owner can run it themselves.</p>
+            <div class="chip-row"><span class="badge badge-cyan">Open source</span><span class="badge badge-cyan">Next.js 15</span></div>
+            <div class="hero-actions"><a href="https://github.com/ali-saad-khan/gaming-zone-registration" target="_blank" rel="noopener noreferrer" class="btn btn-primary">View code on GitHub</a><a href="/contact" class="btn btn-secondary">Start a Project</a></div>
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/qr-registration.jpg" width="1200" height="675" alt="Illustration of the QR registration portal project" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container">
+        <div class="fact-grid reveal"><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">44 tests</div><div class="stat-label">Google mocked, lint and types clean</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">0 databases</div><div class="stat-label">Sheets + Apps Script</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">1 row</div><div class="stat-label">per registration, duplicates ignored</div></div><div class="stat-card"><div class="stat-number" style="font-size:1.6rem">2 layers</div><div class="stat-label">formula and duplicate protection</div></div></div>
+      </div>
+    </section>
+    
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+          <h2>The challenge</h2>
+          <p>A venue owner wants customers to register by scanning a QR code on the table, with the details landing in a Google Sheet the owner already knows how to use. The brief was small and the constraints were firm: a polished mobile form, no paid services, secrets kept off the client side, and no success message unless the row was really saved.</p><p>I built it as a reusable template (the venue name and logo are configuration), aimed at a gaming-zone style use case. It is my own demo so far, not a delivered client project.</p>
+          <h2>How I approached it</h2>
+          <ol class="approach-list"><li class="approach-item"><span class="approach-num">01</span><div><h3>Apps Script instead of the Sheets API</h3><p>For one form and one sheet, a script bound to the sheet and deployed as a web app needs far less setup than a service account and a private key, and the sheet stays private in the owner's own Google account.</p></div></li><li class="approach-item"><span class="approach-num">02</span><div><h3>A public endpoint protected by a secret</h3><p>A web app has to be reachable by "Anyone" so the server can call it, so the script refuses any request without a shared secret (compared in constant time) and reveals nothing on a plain GET. The secret lives only in server-side environment variables.</p></div></li><li class="approach-item"><span class="approach-num">03</span><div><h3>Success only after a confirmed save</h3><p>The form posts to the app's own route handler, which validates and answers success only when the script confirms the write. The thank-you page is gated by an HttpOnly cookie set after the save, and no personal data ever appears in a URL.</p></div></li><li class="approach-item"><span class="approach-num">04</span><div><h3>Formula injection handled twice</h3><p>Values starting with =, +, - or @ are neutralised on the server, and the script writes the columns as plain text. I verified on the live deployment that a name of =HYPERLINK(...) shows up as text.</p></div></li><li class="approach-item"><span class="approach-num">05</span><div><h3>Duplicates handled in two layers</h3><p>A disabled button, a per-form token and a short in-memory record catch the obvious cases; a dedupe key stored in Apps Script's cache makes a retry safe across serverless instances. The same form sent twice produced one row.</p></div></li><li class="approach-item"><span class="approach-num">06</span><div><h3>Honest rate limiting</h3><p>The in-memory limiter slows casual spam but is per server instance, not a global limit, and the README says so. It is set high enough (30 per ten minutes) that customers sharing a venue's Wi-Fi are not locked out.</p></div></li><li class="approach-item"><span class="approach-num">07</span><div><h3>A QR generator that refuses mistakes</h3><p>It builds a print-ready SVG and a 2000 px PNG and refuses localhost, private addresses and plain http, so a development link never gets printed.</p></div></li></ol>
+          <h2>Deliberate trade-offs</h2><ul class="check-list"><li>Apps Script adds one to three seconds per submission and has quotas. That suits a venue's volume, not a high-traffic campaign.</li><li>The "Anyone" web app is protected only by the shared secret, so the secret must be kept private and rotated if it leaks.</li><li>The rate limiter is not global on a serverless host. Global limits need shared storage such as Redis, which I deliberately left out of a free-tier MVP.</li><li>Collecting personal data carries obligations. The consent box is unchecked by default and nothing personal is logged, but the venue must provide its own privacy notice and honour deletion requests.</li></ul>
+          <h2>What I built</h2>
+          <ul class="check-list"><li>Designed and built the mobile-first form, thank-you flow and server route handler.</li><li>Wrote the Apps Script backend: secret check, lock, dedupe cache, plain-text columns, generic errors.</li><li>Implemented shared validation (browser and server), formula-injection and duplicate protection, and the rate limiter.</li><li>Wrote 44 tests with Google mocked, and ran lint, type checking and a production build clean.</li><li>Deployed to Vercel, connected a real Sheet and tested a live registration end to end, then cleared the test rows.</li><li>Wrote the README: setup, security notes, troubleshooting, limits and how to hand the project over to a client.</li></ul>
+          <div class="callout">This is a template and demo built on my own time, not a delivered client project. The code is open source (MIT). Read the <a href="/blog/qr-registration-form-nextjs-google-sheets-apps-script">design write-up</a> for the reasoning behind each decision.</div>
+          <h2>What this project demonstrates</h2>
+          <ul class="check-list"><li>Scoping a small client brief and shipping it end to end, from code to a tested live deployment</li><li>Designing a public endpoint with realistic security trade-offs rather than pretending they do not exist</li><li>Writing tests that mock external services and never touch real data</li><li>Documenting a project so a non-technical owner can take it over</li></ul>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card"><h3>Tech stack</h3><div class="project-tags"><span class="project-tag">Next.js 15 (App Router)</span><span class="project-tag">TypeScript (strict)</span><span class="project-tag">Tailwind CSS</span><span class="project-tag">Google Apps Script</span><span class="project-tag">Google Sheets</span><span class="project-tag">Vitest</span><span class="project-tag">Vercel</span><span class="project-tag">node-qrcode</span></div></div>
+          <div class="side-card"><h3>Related services</h3><ul class="link-list"><li><a href="/services/qr-registration-forms">QR Registration Forms</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li></ul></div>
+          <div class="side-card side-cta"><h3>Need something similar?</h3><p>I take on freelance and contract projects.</p><a href="/contact" class="btn btn-primary btn-sm">Get in touch</a></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag">// MORE WORK</span><h2 class="section-title">Related case studies</h2></div>
+        <div class="projects-grid"><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/whatsapp-web-js-outreach-and-poll-bridges" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/whatsapp-bridges.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Node.js / whatsapp-web.js / systemd</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/whatsapp-web-js-outreach-and-poll-bridges">WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls</a></h3>
+    <p class="project-description">Two small Node.js bridges around one linked WhatsApp Web session: one sends outreach messages and collects replies for a Laravel application, the other posts a scheduled daily poll that hides voter names and closes at a set time. The interesting part was not the sending. It was everything that quietly breaks afterwards.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/whatsapp-web-js-outreach-and-poll-bridges" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/whatsapp-web-js-bridges" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    
+    
+    
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/freelance-growth-engine-laravel" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/growth-engine.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Laravel 13 / PHP 8.4 / MySQL / Queues</span><span class="badge badge-cyan">Personal platform (private code)</span></div>
+    <h3 class="project-title"><a href="/projects/freelance-growth-engine-laravel">Freelance Growth Engine: A Queue-Driven Laravel 13 Outreach Platform</a></h3>
+    <p class="project-description">A personal single-user platform that finds businesses, scans their public websites for concrete problems, matches those problems to services, and drafts honest emails for my approval. Nothing is emailed until I switch live sending on, and every send passes through one gate.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/freelance-growth-engine-laravel" class="btn btn-primary btn-sm">Read case study</a>
+    
+    
+    
+    
+    
+  </div>
+</article></div>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Have a project like this in mind?</h2>
+          <p>Tell me what you&#x27;re building. I&#x27;ll reply by email with questions or a suggested approach.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/whatsapp-automation">WhatsApp Automation</a></li><li><a href="/services/qr-registration-forms">QR Registration Forms</a></li><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/whatsapp-web-js-outreach-and-poll-bridges">WhatsApp bridges</a></li><li><a href="/projects/qr-registration-portal-google-sheets">QR registration portal</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a></li><li><a href="/projects/versereel-poem-video-toolkit">versereel (PyPI)</a></li><li><a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight (PyPI)</a></li><li><a href="/projects/quote-vetter-mcp-server">quote-vetter (PyPI)</a></li><li><a href="/projects/mcp-ship-check-mcp-server">mcp-ship-check (PyPI)</a></li><li><a href="/projects/oauth-token-doctor-claude-skill">oauth-token-doctor</a></li><li><a href="/projects/laravel-lemp-staging-kit">Laravel LEMP staging kit</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

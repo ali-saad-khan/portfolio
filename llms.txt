@@ -8,6 +8,7 @@
 - [Services](https://saadconsulting.tech/services)
 - [Mobile app development](https://saadconsulting.tech/services/mobile-app-development): React Native and Expo apps in TypeScript, offline-first, with the API behind them
 - [WhatsApp automation](https://saadconsulting.tech/services/whatsapp-automation): scheduled anonymous, auto-closing group polls, reminders and reply capture with whatsapp-web.js, deployed on your server
+- [QR registration forms](https://saadconsulting.tech/services/qr-registration-forms): QR code registration forms that save each submission to your own private Google Sheet, built with Next.js and Apps Script
 - [Projects and case studies](https://saadconsulting.tech/projects)
 - [Shopify storefronts](https://saadconsulting.tech/shopify): four original custom Shopify themes
 - [Certifications](https://saadconsulting.tech/certifications): 24 verified certificates (AI agents, Claude Code, MCP, RAG, prompt engineering, n8n)
@@ -17,6 +18,7 @@
 ## Projects
 - DevDesk: open-source Symfony 7.4 helpdesk (voters, ticket state machine, SLA tracking, token API, Messenger, PHPStan level 8, CI), live demo: https://saadconsulting.tech/projects/devdesk-symfony-helpdesk | code: https://github.com/ali-saad-khan/devdesk-symfony
 - Freelance Growth Engine: private Laravel 13 platform with an SSRF-safe website scanner, a single send gate for all email, IMAP reply sync, queues and 610 passing Pest tests: https://saadconsulting.tech/projects/freelance-growth-engine-laravel
+- QR registration portal: open-source Next.js and Apps Script template that saves QR-code registrations to a private Google Sheet, with formula-injection and duplicate protection: https://saadconsulting.tech/projects/qr-registration-portal-google-sheets
 - WhatsApp bridges: open-source whatsapp-web.js sender with reply capture and scheduled anonymous, auto-closing polls (idempotent, systemd), with two upstream pull requests: https://saadconsulting.tech/projects/whatsapp-web-js-outreach-and-poll-bridges
 - Pulseboard: React + TypeScript dashboard with live demo: https://saadconsulting.tech/projects/pulseboard-react-dashboard
 - Jamaat Tracker: offline-first React Native and Expo mobile app (SQLite, prayer-time reminders, streaks, Urdu right-to-left layout, dark mode, 72 tests): https://saadconsulting.tech/projects/jamaat-tracker-mobile-app | code: https://github.com/ali-saad-khan/jamaat-tracker-app
@@ -56,6 +58,7 @@ All articles, also available as RSS: https://saadconsulting.tech/feed.xml
 - Symfony state machine and SLA clock for helpdesk tickets: https://saadconsulting.tech/blog/symfony-workflow-state-machine-sla-helpdesk
 - Deploying a Laravel and Angular app to a 4 GB VPS (LEMP runbook and common traps): https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook
 - Four YouTube Data API traps (incomplete uploads playlist, videos.update clearing omitted fields, unreadable flags, scope narrowing on refresh): https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update
+- QR code registration form to Google Sheets with Next.js and Apps Script, done safely: https://saadconsulting.tech/blog/qr-registration-form-nextjs-google-sheets-apps-script
 - Automated WhatsApp polls with whatsapp-web.js, the complete case study and setup guide: https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide
 - whatsapp-web.js sendMessage() returns undefined but the message was sent: https://saadconsulting.tech/blog/whatsapp-web-js-sendmessage-returns-undefined
 - Anonymous, auto-closing WhatsApp polls with whatsapp-web.js: https://saadconsulting.tech/blog/anonymous-auto-closing-whatsapp-polls-whatsapp-web-js

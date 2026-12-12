@@ -241,3 +241,5 @@ from blog_whatsapp import POSTS as _WHATSAPP  # noqa: E402
 POSTS += _WHATSAPP
 from blog_whatsapp_guide import POSTS as _WHATSAPP_GUIDE  # noqa: E402
 POSTS += _WHATSAPP_GUIDE
+from blog_qr import POSTS as _QR  # noqa: E402
+POSTS += _QR
