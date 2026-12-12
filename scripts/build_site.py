@@ -689,7 +689,7 @@ def _month(d):
 
 def post_card(b):
     return f'''<article class="project-card media-card reveal">
-  <a class="card-media" href="/blog/{b["slug"]}" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/{b["cover"]}.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <a class="card-media" href="/blog/{b["slug"]}" tabindex="-1" aria-hidden="true"><img src="{cover_src(b["cover"])}" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
   <div class="project-top">
     <div class="project-meta"><span class="project-category">{e(b["tag"])}</span><span class="badge badge-cyan">{b["read"]} min read</span></div>
     <h3 class="project-title"><a href="/blog/{b["slug"]}">{e(b["title"])}</a></h3>
