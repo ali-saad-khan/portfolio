@@ -9,7 +9,7 @@ import certs as C
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-TODAY = "2026-12-11"
+TODAY = "2026-12-12"
 OLD = "2026-11-03"  # pages untouched since the November redesign keep this lastmod
 PMAP = {p["slug"]: p for p in PROJECTS}
 SMAP = {s["slug"]: s for s in SERVICES}
@@ -26,6 +26,7 @@ POST_DATES = {
     "youtube-data-api-traps-uploads-playlist-videos-update": "2026-12-10",
     "whatsapp-web-js-sendmessage-returns-undefined": "2026-12-11", "anonymous-auto-closing-whatsapp-polls-whatsapp-web-js": "2026-12-11",
     "keep-whatsapp-web-js-session-alive-vps": "2026-12-11",
+    "whatsapp-polls-whatsapp-web-js-complete-guide": "2026-12-12",
 }
 
 

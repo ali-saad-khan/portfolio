@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide</title>
+  <meta name="description" content="A start-to-finish case study and guide: schedule anonymous, auto-closing WhatsApp group polls with whatsapp-web.js, from setup and systemd to retries.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Saad Ali Khan: Engineering Blog" href="/feed.xml">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-12">
+  <meta property="article:modified_time" content="2026-12-12">
+  <meta property="article:author" content="https://saadconsulting.tech/about">
+  <meta property="article:section" content="Guide">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide">
+  <meta property="og:description" content="A start-to-finish case study and guide: schedule anonymous, auto-closing WhatsApp group polls with whatsapp-web.js, from setup and systemd to retries.">
+  <meta property="og:url" content="https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/blog-whatsapp-polls-whatsapp-web-js-complete-guide.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide">
+  <meta name="twitter:title" content="Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide">
+  <meta name="twitter:description" content="A start-to-finish case study and guide: schedule anonymous, auto-closing WhatsApp group polls with whatsapp-web.js, from setup and systemd to retries.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/blog-whatsapp-polls-whatsapp-web-js-complete-guide.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://saadconsulting.tech/blog"}, {"@type": "ListItem", "position": 3, "name": "Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide", "item": "https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide", "description": "A start-to-finish case study and guide: schedule anonymous, auto-closing WhatsApp group polls with whatsapp-web.js, from setup and systemd to retries, monitoring and troubleshooting.", "url": "https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide", "mainEntityOfPage": "https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide", "image": {"@type": "ImageObject", "url": "https://saadconsulting.tech/assets/images/og/blog-whatsapp-polls-whatsapp-web-js-complete-guide.png", "width": 1200, "height": 630}, "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "articleSection": "Guide", "wordCount": 1811, "keywords": "Guide, PHP, Saad Ali Khan", "author": {"@type": "Person", "@id": "https://saadconsulting.tech/#person", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "jobTitle": "Full Stack Software Engineer", "worksFor": {"@type": "Organization", "name": "Technyx"}, "email": "saadalikhan0210@gmail.com", "address": {"@type": "PostalAddress", "addressLocality": "Karachi", "addressCountry": "PK"}, "sameAs": ["https://github.com/ali-saad-khan", "https://www.linkedin.com/in/saad-ali-khan-01976124a/"], "knowsAbout": ["Laravel", "PHP", "Symfony", "MySQL", "PostgreSQL", "REST APIs", "Payment integrations", "Queues and schedulers", "SSRF-safe URL fetching", "Docker", "PHPUnit", "Pest", "WordPress", "Shopify", "Next.js", "React", "React Native", "Expo", "Mobile app development", "TypeScript", "Node.js", "Tailwind CSS", "n8n", "Workflow automation"]}, "publisher": {"@id": "https://saadconsulting.tech/#person"}, "copyrightHolder": {"@id": "https://saadconsulting.tech/#person"}, "copyrightYear": 2026, "isPartOf": {"@type": "Blog", "url": "https://saadconsulting.tech/blog"}}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link">Services</a><a href="/projects" class="nav-link">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link active">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/blog">Blog</a><span class="sep">/</span><span aria-current="page">Guide article</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// GUIDE</span>
+            <h1 class="page-title">Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide</h1>
+            <p class="page-lead">One page with everything: why I automated a daily group poll, how it is built, how to set it up yourself, how to keep it running, what broke and how to fix it, and the honest limits of the approach.</p>
+            <div class="chip-row"><span class="badge badge-cyan">14 min read</span><span class="badge badge-cyan">By Saad Ali Khan</span><span class="badge badge-cyan">Dec 2026</span></div>
+            
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/whatsapp-bridges.svg" width="1200" height="675" alt="Automated WhatsApp Polls with whatsapp-web.js: The Complete Case Study and Setup Guide" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+
+<h2>The case in one minute</h2>
+<p>A private WhatsApp group runs a daily check-in. Every evening, at a fixed time, it needs three short polls. Posting them by hand every day is the kind of task people forget, and the answers needed two properties WhatsApp's own apps support but automation libraries do not:</p>
+<ul>
+<li><strong>Anonymous.</strong> Members see counts, not who voted for what.</li>
+<li><strong>Time-limited.</strong> Votes count only until a set time the next morning.</li>
+</ul>
+<p>The result: three polls are posted by a small server at the same time every day, anonymous and closing at 05:00 local time, exactly once even when the job retries, with a two-hour retry window if the session needs attention. It runs on a small free-tier cloud VM and has been posting daily for weeks.</p>
+<p>This page is the whole story in one place. Each part has a deeper article if you want the code-level detail:</p>
+<ul>
+<li><a href="/blog/anonymous-auto-closing-whatsapp-polls-whatsapp-web-js">How the anonymous and auto-closing options were found and patched</a></li>
+<li><a href="/blog/keep-whatsapp-web-js-session-alive-vps">Keeping the session alive on a server (and the outage that taught me how)</a></li>
+<li><a href="/blog/whatsapp-web-js-sendmessage-returns-undefined">The sendMessage() bug behind the sender half of the project</a></li>
+<li><a href="https://github.com/ali-saad-khan/whatsapp-web-js-bridges" rel="noopener">The open-source code (MIT)</a></li>
+</ul>
+<h2>Is this the right approach for you?</h2>
+<p>Read this before you build anything. The approach uses <a href="https://github.com/wwebjs/whatsapp-web.js" rel="noopener">whatsapp-web.js</a>, an unofficial library that drives a real, logged-in WhatsApp Web session in headless Chrome.</p>
+<ul>
+<li><strong>Good fit:</strong> your own community, team, class or habit group; internal check-ins; low volume; people who expect the messages.</li>
+<li><strong>Poor fit:</strong> marketing blasts, cold outreach at scale, anything that depends on a guarantee. For a business messaging customers at volume, the official WhatsApp Business Platform is the right tool and costs money.</li>
+<li><strong>The risk is real:</strong> automating a personal account is against WhatsApp's terms and the number can be restricted. Use a number you can afford to lose, keep the volume tiny and never message people who did not ask for it.</li>
+</ul>
+<h2>Architecture</h2>
+<p>Four small parts, each doing one thing:</p>
+<pre><code>systemd timer (daily, fixed hour)
+      |
+poll-send.sh  --reads--&gt;  polls.json   (what to post, to whom, when it closes)
+      |  HTTP, token, 127.0.0.1 only
+poll bridge (Node.js)  --drives--&gt;  headless Chrome + WhatsApp Web  --&gt;  the group
+      |
+sent.json   (one key per group + question + day: the "already posted" memory)</code></pre>
+<ul>
+<li><strong>The bridge</strong> holds the one linked WhatsApp session. It exposes three endpoints: <code>/status</code>, <code>/groups</code> and <code>/poll</code>. It listens on <code>127.0.0.1</code> only and requires a token on every request.</li>
+<li><strong>The script</strong> reads a list of polls and posts each one, retrying until it succeeds or two hours have passed.</li>
+<li><strong>The timer</strong> starts the script at a fixed time.</li>
+<li><strong>The patch</strong> teaches the library two things it cannot do: hide voter names and set an end time.</li>
+</ul>
+<p>I run it on a separate small VM from my other applications, so a polling problem can never touch anything else.</p>
+<h2>Setup guide</h2>
+<h3>1. Prepare a server</h3>
+<p>Any small Linux VM works. You need a current Node.js LTS, Google Chrome (<code>/usr/bin/google-chrome</code>), <code>curl</code> and <code>jq</code>. Keep it modest: the bridge sets <code>MemoryHigh=700M</code>.</p>
+<h3>2. Get the code and install</h3>
+<pre><code>git clone https://github.com/ali-saad-khan/whatsapp-web-js-bridges.git
+cd whatsapp-web-js-bridges/poll-bridge
+cp .env.example .env     # set POLL_BRIDGE_TOKEN (32+ random characters) and POLL_TZ (e.g. Europe/London)
+npm install              # postinstall runs patch-wwebjs.js, which adds anonymous votes and end time</code></pre>
+<p>If <code>patch-wwebjs.js</code> prints "patch target not found", the library version changed. That is deliberate: it refuses to produce polls without the settings you asked for. Pin <code>whatsapp-web.js</code> to the version in <code>package.json</code> or check the open pull requests that add these options upstream.</p>
+<h3>3. Link the WhatsApp session</h3>
+<p>Run <code>node index.js</code>. The first start has no session, so the status becomes <code>qr</code>. Fetch the code from the local bridge (the token goes in the header or as <code>?t=</code>) and scan it in WhatsApp under <strong>Linked devices</strong>:</p>
+<pre><code>curl -s -H "x-bridge-token: $TOKEN" localhost:3200/status
+# {"state":"qr","number":null,...}
+# open  http://127.0.0.1:3200/qr?t=$TOKEN  through an SSH tunnel and scan it
+# when linked:  {"state":"ready","number":"&lt;your number&gt;"}</code></pre>
+<p>Alternatively set <code>PAIR_PHONE</code> in <code>.env</code> to link with a pairing code instead of a QR code. Never expose the bridge port to the internet; use an SSH tunnel (<code>ssh -L 3200:127.0.0.1:3200 server</code>) when you need to reach it from your laptop.</p>
+<h3>4. Find the exact group name</h3>
+<pre><code>curl -s -H "x-bridge-token: $TOKEN" localhost:3200/groups
+# {"groups":["Team check-in", ...]}</code></pre>
+<p>Targets are written as <code>group:&lt;exact name&gt;</code> and matched case-insensitively. A personal chat is just the phone number in digits.</p>
+<h3>5. Test with a throwaway group first</h3>
+<p>Create a group with only yourself, put a copy of your polls in <code>polls.test.json</code> pointing at it, and run the sender against that file:</p>
+<pre><code>POLL_FILE=polls.test.json ./poll-send.sh
+tail poll-send.log      # poll 1/3 attempt 1 http 200</code></pre>
+<p>Open WhatsApp and check three things on the phone: the poll is there, voter names are hidden, and the end time shows. Use <code>endsInMinutes: 2</code> on a test poll and confirm it shows as ended once the time passes.</p>
+<h3>6. Write the real polls</h3>
+<p>One entry per poll. All fields except <code>endsAt</code> and <code>endsInMinutes</code> are required:</p>
+<pre><code>[
+  {
+    "to": "group:Team check-in",
+    "question": "How did today go?",
+    "options": ["Great", "Okay", "Rough"],
+    "multi": false,
+    "anonymous": true,
+    "endsAt": "05:00"
+  }
+]</code></pre>
+<table class="spec-table">
+<thead><tr><th>Field</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td><code>to</code></td><td><code>group:&lt;exact name&gt;</code> or a phone number in digits</td></tr>
+<tr><td><code>question</code>, <code>options</code></td><td>The poll text and 2 to 12 options</td></tr>
+<tr><td><code>multi</code></td><td><code>true</code> lets members choose several options</td></tr>
+<tr><td><code>anonymous</code></td><td><code>true</code> hides voter names (group chats only)</td></tr>
+<tr><td><code>endsAt</code></td><td>"HH:MM" in <code>POLL_TZ</code>: the next time the clock reads that</td></tr>
+<tr><td><code>endsInMinutes</code></td><td>Close after N minutes instead</td></tr>
+<tr><td><code>force</code></td><td>Post again even if today's copy was already sent (for tests)</td></tr>
+</tbody></table>
+<h3>7. Schedule it</h3>
+<p>Copy the units from <code>poll-bridge/systemd/</code> to <code>/etc/systemd/system/</code>, edit the paths and user, then:</p>
+<pre><code>sudo systemctl daemon-reload
+sudo systemctl enable --now wwebjs-poll-bridge.service   # the always-on bridge
+sudo systemctl enable --now wwebjs-poll.timer            # the daily trigger
+systemctl list-timers wwebjs-poll.timer</code></pre>
+<p>The timer's <code>OnCalendar</code> is in UTC. Set it for the time you want the polls to appear; <code>endsAt</code> is separate and uses <code>POLL_TZ</code>.</p>
+<h2>How it stays reliable</h2>
+<h3>Exactly once per day</h3>
+<p>Every poll is keyed by target, question and date. The bridge writes the key after a successful post and answers <code>skipped: already_sent_today</code> on a repeat. That is what makes retries safe: a late re-link or a second timer run cannot double-post.</p>
+<h3>A two-hour retry window</h3>
+<p>The sender tries every 30 seconds for up to 240 attempts. If the bridge is restarting, or the session needs a human to scan a code, the polls still go out when the problem is fixed, as long as that is within two hours.</p>
+<h3>Verify, do not assume</h3>
+<p>After sending, the bridge reads the poll back out of the chat and logs what it actually carries: for example <code>delivered to chat (ack 1, hide voter names true, ends 2026-12-11T00:00:00.000Z)</code>. If the settings are missing, you see it in the log the same day.</p>
+<h3>Self-healing browser</h3>
+<p>If Chrome's page goes stale (<code>detached Frame</code>, <code>Target closed</code>), the bridge exits and systemd starts a fresh one. Requests are serialised so two never run against the page at once.</p>
+<h2>Running it: your daily and weekly routine</h2>
+<ul>
+<li><strong>Daily (30 seconds):</strong> look at <code>poll-send.log</code> for <code>http 200</code> lines, or just check the group.</li>
+<li><strong>When <code>/status</code> says <code>qr</code>:</strong> the session was lost. Open the QR page through your tunnel and scan it. Then run the sender again; the idempotency key prevents duplicates.</li>
+<li><strong>After every OS or Node update:</strong> run <code>node patch-wwebjs.js</code> again. It is idempotent.</li>
+<li><strong>After every re-link:</strong> open Linked devices on the phone and remove stale entries. WhatsApp allows four, and every re-link adds one.</li>
+</ul>
+<h2>Troubleshooting</h2>
+<table class="spec-table">
+<thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><code>/status</code> shows <code>qr</code></td><td>Session lost or never linked</td><td>Scan the QR (or use <code>PAIR_PHONE</code>)</td></tr>
+<tr><td>HTTP 503 <code>not_connected</code></td><td>Bridge not <code>ready</code> yet</td><td>Wait or check <code>journalctl -u wwebjs-poll-bridge</code>; the sender retries</td></tr>
+<tr><td>HTTP 404 <code>target_not_found</code></td><td>Group name does not match</td><td>Copy the exact name from <code>/groups</code></td></tr>
+<tr><td>Response says <code>skipped: already_sent_today</code></td><td>Today's copy already posted</td><td>Expected; use <code>force: true</code> only for tests</td></tr>
+<tr><td>HTTP 502 <code>not_delivered</code></td><td>Message not found in the chat afterwards</td><td>Check the bridge log, retry; restart if the page is stale</td></tr>
+<tr><td>Poll shows voter names or never closes</td><td>Patch not applied</td><td>Run <code>node patch-wwebjs.js</code>, restart, check the log line</td></tr>
+<tr><td>"patch target not found"</td><td>Library version changed</td><td>Pin the version or update the patch</td></tr>
+<tr><td>Session lost after a server update</td><td>needrestart restarted the service and Chrome was killed mid-write</td><td><code>$nrconf{restart} = 'l';</code> and <code>TimeoutStopSec=90</code></td></tr>
+<tr><td>Cannot link another device</td><td>Four-device limit reached</td><td>Remove stale linked devices on the phone</td></tr>
+<tr><td>Poll closes at the wrong time</td><td>Wrong <code>POLL_TZ</code></td><td>Set it in <code>.env</code> and restart the bridge</td></tr>
+</tbody></table>
+<h2>What went wrong, honestly</h2>
+<p>After a stretch of daily posting, one night in early December the polls did not post. The bridge was running and reachable, but its status was <code>qr</code>: the session had been lost. The cause was not my code. Ubuntu's automatic updates had restarted the service, and a short stop timeout let systemd kill Chrome while it was writing its profile, leaving the stored session unusable.</p>
+<p>I fixed it in four ways: automatic restarts of the service are switched off, the stop timeout is 90 seconds, the sender retries for two hours, and I wrote down the re-link routine so it takes a minute. I also found the device list full of dead entries from earlier re-links and cleaned them out. The full account is in <a href="/blog/keep-whatsapp-web-js-session-alive-vps">the operations article</a>.</p>
+<h2>Limits you should know about</h2>
+<ul>
+<li>It depends on WhatsApp Web's internals. An update can break it with no notice, which is why the patch fails loudly and the sender logs what the poll really carries.</li>
+<li>Anonymous voting works in group chats only.</li>
+<li>It is one session on one number. There is no failover; the retry window is the safety net.</li>
+<li>It is not an official integration and carries the account risk described above.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Can I post to several groups?</h3>
+<p>Yes. Add one entry per group and poll. The idempotency key includes the group, so the same question can go to different groups on the same day.</p>
+<h3>Can I use a personal number?</h3>
+<p>It works, but a restriction would affect that number. A spare number is the safer choice.</p>
+<h3>Do the polls need my phone to be online?</h3>
+<p>The linked session works while the phone has connected recently. Open WhatsApp on the phone from time to time; WhatsApp unlinks linked devices when the phone has stayed offline for a long time (around two weeks).</p>
+<h3>Does it work with the official WhatsApp Business API?</h3>
+<p>No. This is the unofficial route. The official platform has its own message templates, costs and approval process and is the right choice for a business at scale.</p>
+<h3>Why not a hosted tool?</h3>
+<p>A hosted tool is a fine answer when it exists for your case. For anonymous, auto-closing polls on a schedule I could not find one, which is why this exists.</p>
+<h2>Want this set up for your group or team?</h2>
+<p>I set up and hand over exactly this kind of system: the bridge, the schedule, the monitoring and a short runbook, running on your own server. See the <a href="/services/whatsapp-automation">WhatsApp automation service</a>, or the <a href="/projects/whatsapp-web-js-outreach-and-poll-bridges">project case study</a> for the wider build. The code is open source in <a href="https://github.com/ali-saad-khan/whatsapp-web-js-bridges" rel="noopener">whatsapp-web-js-bridges</a> if you would rather do it yourself, and I hope this page makes that easy.</p>
+
+          <p class="post-note">Original article written by Saad Ali Khan. Code samples are illustrative and free to adapt in your own projects.</p>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card side-cta"><h3>Need help with this?</h3><p>Freelance full stack development (React, Laravel and PHP), remote and worldwide.</p><a href="/contact" class="btn btn-primary btn-sm">Start a Project</a></div>
+          <div class="side-card"><h3>Related</h3><ul class="link-list"><li><a href="/services/whatsapp-automation">WhatsApp Automation</a></li><li><a href="/projects/whatsapp-web-js-outreach-and-poll-bridges">Case study: WhatsApp bridges</a></li></ul></div>
+          <div class="side-card"><h3>More articles</h3><ul class="link-list"><li><a href="/blog/idempotent-payment-webhooks-laravel">How to Handle Payment Webhooks in Laravel Without Double-Processing</a></li><li><a href="/blog/wallet-ledger-design-mysql-laravel">Designing a Wallet Ledger in MySQL and Laravel: Integers, Transactions and Locks</a></li><li><a href="/blog/laravel-rest-api-design-checklist">A Practical Checklist for Designing a Laravel REST API</a></li><li><a href="/blog/fix-n-plus-one-queries-laravel">How to Find and Fix N+1 Queries in Laravel</a></li><li><a href="/blog/how-to-hire-a-laravel-developer">How to Hire a Freelance Laravel Developer: What to Check Before You Commit</a></li><li><a href="/blog/optimistic-ui-react-rollback-laravel">Optimistic UI in React With Rollback (Against a Laravel API)</a></li><li><a href="/blog/kanban-ordering-laravel-transactions">Keeping Kanban Card Positions Consistent in Laravel</a></li><li><a href="/blog/accessible-sortable-table-react">Building an Accessible, Sortable Data Table in React</a></li><li><a href="/blog/react-api-adapters-mock-laravel">One Typed API Interface, Two Adapters: Developing React Against a Mock or Laravel</a></li><li><a href="/blog/ssrf-safe-url-fetching-php">SSRF-Safe URL Fetching in PHP: Validate Every Hop and Pin the IP</a></li><li><a href="/blog/single-send-gate-automated-email">One Send Gate: Making Automated Email Safe by Design in Laravel</a></li><li><a href="/blog/symfony-workflow-state-machine-sla-helpdesk">A Symfony State Machine and SLA Clock for Helpdesk Tickets</a></li><li><a href="/blog/deploy-laravel-angular-vps-lemp-runbook">Deploying a Laravel + Angular App to a 4 GB VPS: A LEMP Runbook and the Traps That Bite</a></li><li><a href="/blog/youtube-data-api-traps-uploads-playlist-videos-update">Four YouTube Data API Traps I Hit Running a Scheduled Upload Pipeline</a></li><li><a href="/blog/whatsapp-web-js-sendmessage-returns-undefined">whatsapp-web.js: sendMessage() Returns undefined but the Message Was Sent</a></li><li><a href="/blog/anonymous-auto-closing-whatsapp-polls-whatsapp-web-js">Anonymous, Auto-Closing WhatsApp Polls with whatsapp-web.js (hideVoterNames and endTime)</a></li><li><a href="/blog/keep-whatsapp-web-js-session-alive-vps">Keeping a whatsapp-web.js Session Alive on a Small VPS: Unattended Upgrades, SIGKILL and the 4-Device Limit</a></li></ul></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Want this done right in your project?</h2>
+          <p>Send a short description and I&#x27;ll reply by email with questions or a suggested approach.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/whatsapp-automation">WhatsApp Automation</a></li><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/whatsapp-web-js-outreach-and-poll-bridges">WhatsApp bridges</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a></li><li><a href="/projects/versereel-poem-video-toolkit">versereel (PyPI)</a></li><li><a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight (PyPI)</a></li><li><a href="/projects/quote-vetter-mcp-server">quote-vetter (PyPI)</a></li><li><a href="/projects/mcp-ship-check-mcp-server">mcp-ship-check (PyPI)</a></li><li><a href="/projects/oauth-token-doctor-claude-skill">oauth-token-doctor</a></li><li><a href="/projects/laravel-lemp-staging-kit">Laravel LEMP staging kit</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

@@ -7,6 +7,7 @@
 - [About](https://saadconsulting.tech/about)
 - [Services](https://saadconsulting.tech/services)
 - [Mobile app development](https://saadconsulting.tech/services/mobile-app-development): React Native and Expo apps in TypeScript, offline-first, with the API behind them
+- [WhatsApp automation](https://saadconsulting.tech/services/whatsapp-automation): scheduled anonymous, auto-closing group polls, reminders and reply capture with whatsapp-web.js, deployed on your server
 - [Projects and case studies](https://saadconsulting.tech/projects)
 - [Shopify storefronts](https://saadconsulting.tech/shopify): four original custom Shopify themes
 - [Certifications](https://saadconsulting.tech/certifications): 24 verified certificates (AI agents, Claude Code, MCP, RAG, prompt engineering, n8n)
@@ -55,6 +56,7 @@ All articles, also available as RSS: https://saadconsulting.tech/feed.xml
 - Symfony state machine and SLA clock for helpdesk tickets: https://saadconsulting.tech/blog/symfony-workflow-state-machine-sla-helpdesk
 - Deploying a Laravel and Angular app to a 4 GB VPS (LEMP runbook and common traps): https://saadconsulting.tech/blog/deploy-laravel-angular-vps-lemp-runbook
 - Four YouTube Data API traps (incomplete uploads playlist, videos.update clearing omitted fields, unreadable flags, scope narrowing on refresh): https://saadconsulting.tech/blog/youtube-data-api-traps-uploads-playlist-videos-update
+- Automated WhatsApp polls with whatsapp-web.js, the complete case study and setup guide: https://saadconsulting.tech/blog/whatsapp-polls-whatsapp-web-js-complete-guide
 - whatsapp-web.js sendMessage() returns undefined but the message was sent: https://saadconsulting.tech/blog/whatsapp-web-js-sendmessage-returns-undefined
 - Anonymous, auto-closing WhatsApp polls with whatsapp-web.js: https://saadconsulting.tech/blog/anonymous-auto-closing-whatsapp-polls-whatsapp-web-js
 - Keeping a whatsapp-web.js session alive on a small VPS: https://saadconsulting.tech/blog/keep-whatsapp-web-js-session-alive-vps

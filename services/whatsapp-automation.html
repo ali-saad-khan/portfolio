@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WhatsApp Automation: Scheduled Group Polls, Reminders and Reply Capture</title>
+  <meta name="description" content="WhatsApp automation with whatsapp-web.js: scheduled anonymous, auto-closing group polls, reminders and reply capture, deployed on your server with monitoring.">
+  <meta name="author" content="Saad Ali Khan">
+  <meta name="theme-color" content="#07080D">
+  <link rel="canonical" href="https://saadconsulting.tech/services/whatsapp-automation">
+  <meta name="google-site-verification" content="9KDuOrVRG-VaSCaI2UogYvvNn2mkYmluYzR9lXaMEKY" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta property="og:locale" content="en_US">
+  <link rel="alternate" hreflang="en" href="https://saadconsulting.tech/services/whatsapp-automation">
+  <link rel="alternate" hreflang="x-default" href="https://saadconsulting.tech/services/whatsapp-automation">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="Saad Ali Khan: Engineering Blog" href="/feed.xml">
+  <link rel="me" href="https://github.com/ali-saad-khan">
+  <link rel="me" href="https://www.linkedin.com/in/saad-ali-khan-01976124a/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Saad Ali Khan">
+  <meta property="og:title" content="WhatsApp Automation: Scheduled Group Polls, Reminders and Reply Capture">
+  <meta property="og:description" content="WhatsApp automation with whatsapp-web.js: scheduled anonymous, auto-closing group polls, reminders and reply capture, deployed on your server with monitoring.">
+  <meta property="og:url" content="https://saadconsulting.tech/services/whatsapp-automation">
+  <meta property="og:image" content="https://saadconsulting.tech/assets/images/og/whatsapp-automation.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="WhatsApp Automation: Scheduled Group Polls, Reminders and Reply Capture">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image:alt" content="WhatsApp Automation: Scheduled Group Polls, Reminders and Reply Capture">
+  <meta name="twitter:title" content="WhatsApp Automation: Scheduled Group Polls, Reminders and Reply Capture">
+  <meta name="twitter:description" content="WhatsApp automation with whatsapp-web.js: scheduled anonymous, auto-closing group polls, reminders and reply capture, deployed on your server with monitoring.">
+  <meta name="twitter:image" content="https://saadconsulting.tech/assets/images/og/whatsapp-automation.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://saadconsulting.tech/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://saadconsulting.tech/services"}, {"@type": "ListItem", "position": 3, "name": "WhatsApp Automation", "item": "https://saadconsulting.tech/services/whatsapp-automation"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "WhatsApp Automation", "description": "WhatsApp automation with whatsapp-web.js: scheduled anonymous, auto-closing group polls, reminders and reply capture, deployed on your server with monitoring and a runbook.", "url": "https://saadconsulting.tech/services/whatsapp-automation", "serviceType": "WhatsApp Automation", "areaServed": "Worldwide", "provider": {"@type": "ProfessionalService", "name": "Saad Ali Khan", "url": "https://saadconsulting.tech/", "email": "saadalikhan0210@gmail.com"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this allowed by WhatsApp?", "acceptedAnswer": {"@type": "Answer", "text": "Not officially. whatsapp-web.js is an unofficial library and automating a personal account can get the number restricted. That is why I recommend a spare number, low volume and only messaging people who expect to hear from you. For businesses messaging customers at scale, the official WhatsApp Business Platform is the right route."}}, {"@type": "Question", "name": "Have you done this for clients?", "acceptedAnswer": {"@type": "Answer", "text": "My WhatsApp work so far is my own: a daily group poll and an outreach sender for a personal tool, both documented in public. I am open about that, and the code, the case study and the guide are all there for you to judge before you hire me."}}, {"@type": "Question", "name": "Can you hide voter names and set an end time on polls?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The library does not support either, so I patch them in and read the sent poll back to confirm it carries both settings. The patch fails loudly if the library changes."}}, {"@type": "Question", "name": "What if the session drops?", "acceptedAnswer": {"@type": "Answer", "text": "The sender retries for up to two hours and posts each poll once per day, so a late re-link still posts the day's messages without duplicates. The session state is exposed so you can be alerted, and the runbook covers re-linking in about a minute."}}, {"@type": "Question", "name": "Will you send bulk or cold marketing messages?", "acceptedAnswer": {"@type": "Answer", "text": "No. That is the quickest way to lose a number and it is not what this approach is for."}}, {"@type": "Question", "name": "Where does it run, and who owns it?", "acceptedAnswer": {"@type": "Answer", "text": "On a server you control, with the code and the runbook handed over. I can host it on a small free-tier VM if that suits you."}}]}</script>
+  <script src="/js/theme-init.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/" class="nav-brand" aria-label="Saad Ali Khan Portfolio Home"><span class="brand-mark" aria-hidden="true">SK</span><span class="brand-name">Saad Ali Khan</span></a>
+      <div class="nav-right">
+        <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation"><a href="/" class="nav-link">Home</a><a href="/about" class="nav-link">About</a><a href="/services" class="nav-link active">Services</a><a href="/projects" class="nav-link">Projects</a><a href="/shopify" class="nav-link">Shopify</a><a href="/certifications" class="nav-link">Certifications</a><a href="/blog" class="nav-link">Blog</a><a href="/contact" class="nav-link">Contact</a></nav>
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Light and Dark Mode">
+          <svg class="icon-svg icon-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="icon-svg icon-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 100 10 5 5 0 000-10zM2 13h2a1 1 0 100-2H2a1 1 0 100 2zm18 0h2a1 1 0 100-2h-2a1 1 0 100 2zm-9 8h2a1 1 0 100-2h-2a1 1 0 100 2zm0-18h2a1 1 0 100-2h-2a1 1 0 100 2zM5.636 19.778l1.414-1.414a1 1 0 10-1.414-1.414L4.222 18.364a1 1 0 101.414 1.414zm14.142-14.142l-1.414 1.414a1 1 0 001.414 1.414l1.414-1.414a1 1 0 00-1.414-1.414zM4.222 5.636l1.414 1.414a1 1 0 001.414-1.414L5.636 4.222a1 1 0 00-1.414 1.414zm14.142 14.142l1.414-1.414a1 1 0 00-1.414-1.414l-1.414 1.414a1 1 0 001.414 1.414z"/></svg>
+        </button>
+        <a href="/contact" class="btn btn-primary btn-sm nav-cta">Hire Me</a>
+        <button class="mobile-toggle" aria-label="Toggle Mobile Navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/services">Services</a><span class="sep">/</span><span aria-current="page">WhatsApp Automation</span></nav>
+        <div class="page-hero-grid">
+          <div class="page-hero-text">
+            <span class="section-tag">// SERVICE</span>
+            <h1 class="page-title">WhatsApp Automation: Scheduled Group Polls, Reminders and Reply Capture</h1>
+            <p class="page-lead">I set up WhatsApp automations that keep working unattended: a daily poll that hides voter names and closes at a set time, scheduled messages to your own groups, and a local sender that collects replies for your application.</p>
+            
+            <div class="hero-actions"><a href="/contact" class="btn btn-primary">Get a Quote</a><a href="/projects" class="btn btn-secondary">See my work</a></div>
+          </div>
+          <figure class="cover-frame reveal"><img src="/assets/images/covers/whatsapp-bridges.svg" width="1200" height="675" alt="Illustration for WhatsApp Automation" fetchpriority="high"></figure>
+        </div>
+      </div>
+    </section>
+    <section class="section tight">
+      <div class="container article-grid">
+        <article class="prose">
+          <p>I build on whatsapp-web.js, which drives a real WhatsApp Web session on a server. The library cannot hide voter names or set a poll end time, so I added both with a small tested patch. The work is mostly the parts around the sending: posting exactly once per day even when a job retries, surviving a lost session, and telling you when a human is needed.</p><p>These are my own tools so far, not client engagements: a daily group poll that has run for weeks and an outreach sender for a personal platform. The code is open source with a complete written case study and setup guide, and I have proposed the poll features upstream. I apply the same engineering to client work, and I will tell you plainly if your idea is a poor fit.</p><p>The approach is unofficial. Automating a WhatsApp account is against WhatsApp's terms and the number can be restricted, so I use it for communities, teams, classes and internal check-ins where people expect the messages. I will not build bulk or unsolicited marketing. If you message customers at volume, the official WhatsApp Business Platform is the right tool and I will say so; I can help you choose.</p><p>A typical engagement is short and fixed in scope: agree the messages and schedule, build and test against a throwaway group, deploy to your server with the retry window and monitoring, then hand over a short runbook. Read the full <a href="/blog/whatsapp-polls-whatsapp-web-js-complete-guide">case study and setup guide</a> to see exactly what you would get.</p>
+          <h2>What you get</h2>
+          <ul class="check-list"><li>Scheduled polls and messages to groups or chats you own, on your timetable</li><li>Anonymous voting and poll end times, verified from the sent message</li><li>Exactly-once posting with a retry window, so an outage does not mean a missed day</li><li>A local-only sender with reply capture for your own application (Laravel, Node or any HTTP client)</li><li>Deployment on your server with systemd, monitoring of the session state and an alert path</li><li>A written runbook: re-linking, updates, linked-device clean-up and troubleshooting</li><li>Open-source, readable code you can keep and maintain</li></ul>
+          <h2>Frequently asked questions</h2>
+          <div class="faq"><details class="faq-item"><summary>Is this allowed by WhatsApp?</summary><p>Not officially. whatsapp-web.js is an unofficial library and automating a personal account can get the number restricted. That is why I recommend a spare number, low volume and only messaging people who expect to hear from you. For businesses messaging customers at scale, the official WhatsApp Business Platform is the right route.</p></details><details class="faq-item"><summary>Have you done this for clients?</summary><p>My WhatsApp work so far is my own: a daily group poll and an outreach sender for a personal tool, both documented in public. I am open about that, and the code, the case study and the guide are all there for you to judge before you hire me.</p></details><details class="faq-item"><summary>Can you hide voter names and set an end time on polls?</summary><p>Yes. The library does not support either, so I patch them in and read the sent poll back to confirm it carries both settings. The patch fails loudly if the library changes.</p></details><details class="faq-item"><summary>What if the session drops?</summary><p>The sender retries for up to two hours and posts each poll once per day, so a late re-link still posts the day's messages without duplicates. The session state is exposed so you can be alerted, and the runbook covers re-linking in about a minute.</p></details><details class="faq-item"><summary>Will you send bulk or cold marketing messages?</summary><p>No. That is the quickest way to lose a number and it is not what this approach is for.</p></details><details class="faq-item"><summary>Where does it run, and who owns it?</summary><p>On a server you control, with the code and the runbook handed over. I can host it on a small free-tier VM if that suits you.</p></details></div>
+        </article>
+        <aside class="side-card-wrap">
+          <div class="side-card side-cta"><h3>Let's talk about your project</h3><p>Freelance and contract work, remote and worldwide. Based in Karachi, Pakistan.</p><a href="/contact" class="btn btn-primary btn-sm">Start a Project</a></div>
+          <div class="side-card"><h3>Other services</h3><ul class="link-list"><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        </aside>
+      </div>
+    </section>
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal"><span class="section-tag">// PROOF</span><h2 class="section-title">Related case studies</h2><p class="section-subtitle">Real projects behind this service.</p></div>
+        <div class="projects-grid"><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/whatsapp-web-js-outreach-and-poll-bridges" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/whatsapp-bridges.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Node.js / whatsapp-web.js / systemd</span><span class="badge badge-green">Open Source</span></div>
+    <h3 class="project-title"><a href="/projects/whatsapp-web-js-outreach-and-poll-bridges">WhatsApp Web Automation: A Reliable Outreach Sender and Anonymous, Auto-Closing Polls</a></h3>
+    <p class="project-description">Two small Node.js bridges around one linked WhatsApp Web session: one sends outreach messages and collects replies for a Laravel application, the other posts a scheduled daily poll that hides voter names and closes at a set time. The interesting part was not the sending. It was everything that quietly breaks afterwards.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/whatsapp-web-js-outreach-and-poll-bridges" class="btn btn-primary btn-sm">Read case study</a>
+    <a href="https://github.com/ali-saad-khan/whatsapp-web-js-bridges" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">View code</a>
+    
+    
+    
+    
+  </div>
+</article><article class="project-card media-card reveal">
+  <a class="card-media" href="/projects/freelance-growth-engine-laravel" tabindex="-1" aria-hidden="true"><img src="/assets/images/covers/growth-engine.svg" width="1200" height="675" loading="lazy" decoding="async" alt=""></a>
+  <div class="project-top">
+    <div class="project-meta"><span class="project-category">Laravel 13 / PHP 8.4 / MySQL / Queues</span><span class="badge badge-cyan">Personal platform (private code)</span></div>
+    <h3 class="project-title"><a href="/projects/freelance-growth-engine-laravel">Freelance Growth Engine: A Queue-Driven Laravel 13 Outreach Platform</a></h3>
+    <p class="project-description">A personal single-user platform that finds businesses, scans their public websites for concrete problems, matches those problems to services, and drafts honest emails for my approval. Nothing is emailed until I switch live sending on, and every send passes through one gate.</p>
+  </div>
+  <div class="project-bottom">
+    <a href="/projects/freelance-growth-engine-laravel" class="btn btn-primary btn-sm">Read case study</a>
+    
+    
+    
+    
+    
+  </div>
+</article></div>
+      </div>
+    </section>
+    <section class="section cta-section">
+      <div class="container">
+        <div class="cta-band reveal">
+          <h2>Ready to get started?</h2>
+          <p>Send a short description of what you need and I&#x27;ll reply by email.</p>
+          <div class="hero-actions" style="justify-content:center">
+            <a href="/contact" class="btn btn-primary">Start a Project</a>
+            <a href="mailto:saadalikhan0210@gmail.com?subject=Project%20inquiry" class="btn btn-secondary">Email Me</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <div class="footer-brand"><span class="brand-mark" aria-hidden="true">SK</span>Saad Ali Khan</div>
+          <p>Laravel &amp; PHP engineer in Karachi, Pakistan. I build secure backends, REST APIs, payment systems and e-commerce platforms for clients worldwide.</p>
+          <a href="mailto:saadalikhan0210@gmail.com" class="footer-link">saadalikhan0210@gmail.com</a>
+        </div>
+        <div><h4 class="footer-heading">Pages</h4><ul><li><a href="/">Home</a></li><li><a href="/about">About</a></li><li><a href="/services">Services</a></li><li><a href="/projects">Projects</a></li><li><a href="/shopify">Shopify</a></li><li><a href="/certifications">Certifications</a></li><li><a href="/blog">Blog</a></li><li><a href="/contact">Contact</a></li></ul></div>
+        <div><h4 class="footer-heading">Services</h4><ul><li><a href="/services/whatsapp-automation">WhatsApp Automation</a></li><li><a href="/services/laravel-development">Laravel Development</a></li><li><a href="/services/mobile-app-development">Mobile App Development</a></li><li><a href="/services/frontend-development">Frontend Development</a></li><li><a href="/services/workflow-automation">n8n Workflow Automation</a></li><li><a href="/services/rest-api-development">REST API Development</a></li><li><a href="/services/payment-gateway-integration">Payment Gateway Integration</a></li><li><a href="/services/database-engineering">Database Engineering</a></li><li><a href="/services/wordpress-development">WordPress Development</a></li><li><a href="/services/ecommerce-development">E-commerce Development</a></li><li><a href="/services/production-debugging">Production Debugging &amp; Maintenance</a></li></ul></div>
+        <div><h4 class="footer-heading">Case studies</h4><ul><li><a href="/projects/fincore-wallet-ledger-api">FinCore</a></li><li><a href="/projects/my-store-ecommerce-platform">my-store</a></li><li><a href="/projects/devdesk-symfony-helpdesk">DevDesk</a></li><li><a href="/projects/freelance-growth-engine-laravel">Growth Engine</a></li><li><a href="/projects/whatsapp-web-js-outreach-and-poll-bridges">WhatsApp bridges</a></li><li><a href="/projects/pulseboard-react-dashboard">Pulseboard</a></li><li><a href="/projects/taskflow-laravel-react-app">TaskFlow</a></li><li><a href="/projects/n8n-automation-showcase">n8n Workflows</a></li><li><a href="/projects/launchpad-nextjs-saas">Launchpad</a></li><li><a href="/projects/practical-meal-subscription-backend">PractiCal</a></li><li><a href="/projects/enterprise-wordpress-revamp">WordPress Revamp</a></li><li><a href="/projects/shopify-store-customization">Shopify Store</a></li><li><a href="/projects/payment-gateway-integrations">Payment Integrations</a></li><li><a href="/projects/scroll-buddy-npm-package">scroll-buddy (npm)</a></li><li><a href="/projects/jamaat-tracker-mobile-app">Jamaat Tracker (mobile)</a></li><li><a href="/projects/taskflow-mobile-app">TaskFlow Mobile</a></li><li><a href="/projects/versereel-poem-video-toolkit">versereel (PyPI)</a></li><li><a href="/projects/yt-preflight-youtube-upload-linter">yt-preflight (PyPI)</a></li><li><a href="/projects/quote-vetter-mcp-server">quote-vetter (PyPI)</a></li><li><a href="/projects/mcp-ship-check-mcp-server">mcp-ship-check (PyPI)</a></li><li><a href="/projects/oauth-token-doctor-claude-skill">oauth-token-doctor</a></li><li><a href="/projects/laravel-lemp-staging-kit">Laravel LEMP staging kit</a></li><li><a href="/shopify">Shopify storefronts</a></li></ul></div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">&copy; <span id="current-year">2026</span> Saad Ali Khan. All rights reserved.</div>
+        <div class="footer-links">
+          <a href="https://github.com/ali-saad-khan" target="_blank" rel="noopener noreferrer" class="footer-link">GitHub</a>
+          <a href="https://www.linkedin.com/in/saad-ali-khan-01976124a/" target="_blank" rel="noopener noreferrer" class="footer-link">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>

@@ -205,10 +205,10 @@ PROJECTS = [
             "The bridges depend on WhatsApp Web internals that can change without notice, which is why the patch refuses to apply to a library it does not recognise.",
             "A linked session is as sensitive as a logged-in phone. It lives in a protected directory on a private network interface, and the bridge has no remote access of its own.",
         ],
-        note="The bridges were built for my own tools, not for a client. The sanitised code, systemd units and notes are public; the application that calls the sender is private (see the Freelance Growth Engine case study).",
+        note="The bridges were built for my own tools, not for a client. The sanitised code, systemd units and notes are public; the application that calls the sender is private (see the Freelance Growth Engine case study). The complete poll story, with a step-by-step setup guide, is in <a href=\"/blog/whatsapp-polls-whatsapp-web-js-complete-guide\">the case study and guide</a>.",
         proves=["Reverse-engineering an undocumented behaviour from a live web app and shipping a safe patch", "Treating an automation as an operations problem: idempotency, retries, visible state", "Debugging a production outage down to the operating-system level", "Contributing fixes upstream"],
         related=["freelance-growth-engine-laravel", "laravel-lemp-staging-kit"],
-        services=["workflow-automation", "production-debugging", "rest-api-development"],
+        services=["whatsapp-automation", "workflow-automation", "production-debugging"],
     ),
     dict(
         slug="pulseboard-react-dashboard",
@@ -1032,6 +1032,39 @@ PROJECTS = [
 ]
 
 SERVICES = [
+    dict(
+        slug="whatsapp-automation",
+        cover="whatsapp-bridges",
+        name="WhatsApp Automation",
+        title="WhatsApp Automation: Scheduled Group Polls, Reminders and Reply Capture",
+        meta="WhatsApp automation with whatsapp-web.js: scheduled anonymous, auto-closing group polls, reminders and reply capture, deployed on your server with monitoring and a runbook.",
+        short="Scheduled anonymous polls, reminders and reply capture for groups and chats you own, deployed on your server with retries, monitoring and a runbook.",
+        lead="I set up WhatsApp automations that keep working unattended: a daily poll that hides voter names and closes at a set time, scheduled messages to your own groups, and a local sender that collects replies for your application.",
+        body=[
+            "I build on whatsapp-web.js, which drives a real WhatsApp Web session on a server. The library cannot hide voter names or set a poll end time, so I added both with a small tested patch. The work is mostly the parts around the sending: posting exactly once per day even when a job retries, surviving a lost session, and telling you when a human is needed.",
+            "These are my own tools so far, not client engagements: a daily group poll that has run for weeks and an outreach sender for a personal platform. The code is open source with a complete written case study and setup guide, and I have proposed the poll features upstream. I apply the same engineering to client work, and I will tell you plainly if your idea is a poor fit.",
+            "The approach is unofficial. Automating a WhatsApp account is against WhatsApp's terms and the number can be restricted, so I use it for communities, teams, classes and internal check-ins where people expect the messages. I will not build bulk or unsolicited marketing. If you message customers at volume, the official WhatsApp Business Platform is the right tool and I will say so; I can help you choose.",
+            "A typical engagement is short and fixed in scope: agree the messages and schedule, build and test against a throwaway group, deploy to your server with the retry window and monitoring, then hand over a short runbook. Read the full <a href=\"/blog/whatsapp-polls-whatsapp-web-js-complete-guide\">case study and setup guide</a> to see exactly what you would get.",
+        ],
+        points=[
+            "Scheduled polls and messages to groups or chats you own, on your timetable",
+            "Anonymous voting and poll end times, verified from the sent message",
+            "Exactly-once posting with a retry window, so an outage does not mean a missed day",
+            "A local-only sender with reply capture for your own application (Laravel, Node or any HTTP client)",
+            "Deployment on your server with systemd, monitoring of the session state and an alert path",
+            "A written runbook: re-linking, updates, linked-device clean-up and troubleshooting",
+            "Open-source, readable code you can keep and maintain",
+        ],
+        cases=["whatsapp-web-js-outreach-and-poll-bridges", "freelance-growth-engine-laravel"],
+        faqs=[
+            ("Is this allowed by WhatsApp?", "Not officially. whatsapp-web.js is an unofficial library and automating a personal account can get the number restricted. That is why I recommend a spare number, low volume and only messaging people who expect to hear from you. For businesses messaging customers at scale, the official WhatsApp Business Platform is the right route."),
+            ("Have you done this for clients?", "My WhatsApp work so far is my own: a daily group poll and an outreach sender for a personal tool, both documented in public. I am open about that, and the code, the case study and the guide are all there for you to judge before you hire me."),
+            ("Can you hide voter names and set an end time on polls?", "Yes. The library does not support either, so I patch them in and read the sent poll back to confirm it carries both settings. The patch fails loudly if the library changes."),
+            ("What if the session drops?", "The sender retries for up to two hours and posts each poll once per day, so a late re-link still posts the day's messages without duplicates. The session state is exposed so you can be alerted, and the runbook covers re-linking in about a minute."),
+            ("Will you send bulk or cold marketing messages?", "No. That is the quickest way to lose a number and it is not what this approach is for."),
+            ("Where does it run, and who owns it?", "On a server you control, with the code and the runbook handed over. I can host it on a small free-tier VM if that suits you."),
+        ],
+    ),
     dict(
         slug="laravel-development", cover="laravel-code", name="Laravel Development",
         title="Laravel Developer for Hire (Karachi & Remote)",
